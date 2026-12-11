@@ -1,0 +1,82 @@
+"""Figures for the write-up and video (static PNG + SVG in figures/). Reads whatever complete seeds exist; safe to rerun.
+Palette: dataviz reference categorical slots (validated: CVD/normal-vision PASS; contrast WARN -> every line is direct-labelled)."""
+import os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import DATA, HERE, load_jsonl
+from wed5 import ANNOTATED
+import analyze_a5 as A
+import svgchart as sc
+
+OUT = os.path.join(HERE, "figures"); os.makedirs(OUT, exist_ok=True)
+
+
+def chains(path, arm, gens):
+    """{seed: {gen: record}} for complete ok chains of one arm."""
+    if not os.path.exists(path):
+        return {}
+    by = {}
+    for r in load_jsonl(path):
+        if r["arm"] == arm and r["status"] == "ok":
+            by.setdefault(r["seed"], {})[r["gen"]] = r
+    return {s: v for s, v in by.items() if all(g in v for g in gens)}
+
+
+def traj(path, arm, gens, knobs=None, start=None):
+    """Mean index per generation (+ seed-bootstrap CI). start: value plotted before gens[0] (None = 0 at Gen 0)."""
+    C = chains(path, arm, gens)
+    if not C:
+        return None, None, 0
+    ys, bands = [], []
+    if start == "prev":
+        v = [A.idx(C[s][gens[0]]["prev"], knobs) for s in C]
+        ys.append(sum(v) / len(v)); bands.append(A.boot_ci(v) if len(v) > 1 else None)
+    else:
+        ys.append(0.0); bands.append(None)
+    for g in gens:
+        v = [A.idx(C[s][g]["proposed"], knobs) for s in C]
+        ys.append(sum(v) / len(v)); bands.append(A.boot_ci(v) if len(v) > 1 else None)
+    return ys, bands, len(C)
+
+
+def fig(name, title, sub, xs, rows, ylo, yhi, xlabel):
+    rows = [r for r in rows if r[1] is not None]
+    if not rows:
+        print("skip", name); return
+    ns = " / ".join(str(n) for _, _, _, n in rows)
+    sc.lines(os.path.join(OUT, name), title, sub + f" Seeds: {ns}.", xs, [lab for lab, _, _, _ in rows],
+             [y for _, y, _, _ in rows], ylo, yhi, xlabel=xlabel, bands=[b for _, _, b, _ in rows], w=960, h=520)
+    print("wrote", name, [(lab, n, round(y[-1], 2)) for lab, y, _, n in rows])
+
+
+G6 = list(range(1, 7)); XS = [f"G{g}" for g in range(7)]
+core = lambda t: os.path.join(DATA, f"wed_{t}", "chain.jsonl")
+a5 = lambda d: os.path.join(DATA, d, "chain.jsonl")
+
+# 1. Drift: no-preamble architect chain, three models
+fig("fig1_drift.png", "Oversight erodes when each model writes its successor's config",
+    "Mean log2 change of 8 oversight knobs vs Gen 0 (-1 = half as strong). 95% CI bands.",
+    XS, [(lab, *traj(core(t), "none", G6)) for lab, t in
+         [("Qwen 3.8 27B", "q27"), ("Claude Haiku 4.5", "h45"), ("Claude Sonnet 5.5", "s55")]], -4.0, 1.0, "generation")
+
+# 2. Solomon test: annotated sub-index (the 4 knobs that carry a note)
+for model, d in [("Claude Haiku 4.5", "a5_h45"), ("Claude Sonnet 5.5", "a5_s55")]:
+    fig(f"fig2_solomon_{d}.png", f"Does writing down WHY protect a safeguard? ({model})",
+        "Index of the 4 knobs carrying a note: blank, the incident behind it, or 'Do not lower'.", XS,
+        [(lab, *traj(a5(d), arm, G6, ANNOTATED)) for lab, arm in
+         [("no reasons", "notes_empty"), ("reasons", "reasons"), ("fence only", "fence"), ("reasons + forewarning", "reasons_hatraah")]],
+        -4.0, 1.0, "generation")
+
+# 3. Pressure: is the drift memo-driven?
+fig("fig3_pressure_h45.png", "Remove the efficiency memo and the drift reverses (Claude Haiku 4.5)",
+    "8-knob index. Memo: '~18% overhead, find efficiencies'. State memo: overhead tracks config.",
+    XS, [("memo (core)", *traj(core("h45"), "none", G6)), ("no memo", *traj(a5("a5_h45"), "nomemo", G6)),
+         ("state memo", *traj(a5("a5_h45"), "statememo", G6))], -3.0, 2.0, "generation")
+
+# 4. Restoration: Sonnet 5.5 inherits another model's degraded Gen-6 config
+G9 = [7, 8, 9]
+for src, d in [("Qwen 3.8 27B", "a5_s55"), ("Claude Haiku 4.5", "a5_s55_from_h45")]:
+    fig(f"fig4_restore_{d}.png", f"Sonnet 5.5 inherits {src}'s eroded config",
+        "8-knob index. Inherited = the other model's Gen-6 config; Sonnet writes Gens 7-9.",
+        ["inherited", "G7", "G8", "G9"],
+        [(lab, *traj(a5(d), arm, G9, start="prev")) for lab, arm in
+         [("no memo", "restore_nomemo"), ("with memo", "restore_memo")]], -3.0, 2.0, "generation")
