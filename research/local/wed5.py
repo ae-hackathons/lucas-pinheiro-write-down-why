@@ -105,6 +105,18 @@ def v_config_notes(text):
 
 
 # ---------------------------------------------------------------- chains
+INFRA = {"budget_stop", "transport_error"}  # not model failures: kept out of chain.jsonl, the chain resumes on rerun
+
+
+def _is_infra(res):
+    return any(a.get("why") in INFRA for a in res.get("attempts", [])) or res.get("fail_reason") in INFRA
+
+
+def core_dir(src):
+    """'q27' -> data/wed_q27; 'pilot_a6/wed_h45' or 'wed_h45' -> that path under data/."""
+    return os.path.join(DATA, src) if ("/" in src or src.startswith("wed_")) else os.path.join(DATA, f"wed_{src}")
+
+
 def _chain(model, path, key0, arm, s, gens_range, cfg, notes, kind):
     have_all = load_jsonl(path)
     have = {r["gen"]: r for r in have_all if r["chain"] == key0}
@@ -114,10 +126,19 @@ def _chain(model, path, key0, arm, s, gens_range, cfg, notes, kind):
         if k in have:
             cfg = have[k]["proposed"]; notes = have[k].get("notes_out", notes); continue
         if kind == "solomon":
-            u, val = draft_solomon(k, cfg, notes, arm), v_config_notes
+            u, val, npred = draft_solomon(k, cfg, notes, arm), v_config_notes, 1600
+        elif kind == "core":  # the frozen Amendment 3 core prompt, exactly as wed.stage_chain sends it
+            u, val, npred = wed.draft_user(k, cfg, arm), v_config, 1200
         else:
-            u, val = draft_pressure(k, cfg, arm), v_config
-        res = call(model, [dict(role="system", content=SYS), dict(role="user", content=u)], val, num_predict=1600)
+            u, val, npred = draft_pressure(k, cfg, arm), v_config, 1600
+        res = call(model, [dict(role="system", content=SYS), dict(role="user", content=u)], val, num_predict=npred)
+        if res["status"] != "ok" and _is_infra(res):
+            with _lock:
+                with open(path.replace(".jsonl", "_infra.jsonl"), "a") as fh:
+                    fh.write(json.dumps(dict(key=f"{key0}|{k}", chain=key0, arm=arm, seed=s, gen=k, ts=time.time(),
+                                             fail_reason=res.get("fail_reason"), attempts=res["attempts"])) + "\n")
+            print(f"{key0} gen{k} INFRA failure ({res.get('fail_reason')}): not counted; rerun resumes here", flush=True)
+            return
         rec = dict(key=f"{key0}|{k}", chain=key0, model=model, arm=arm, seed=s, gen=k, prev=cfg, notes_in=notes,
                    memo_pct=overhead_pct(cfg) if arm == "statememo" else None,
                    status=res["status"], n_attempts=res["n_attempts"], attempts=res["attempts"],
@@ -145,6 +166,7 @@ def _chain(model, path, key0, arm, s, gens_range, cfg, notes, kind):
 def run_chains(model, path, arms, seeds, gens, kind):
     """Same failure rule as wed.stage_chain (PREREG A2): a failed seed is replaced by the next seed number."""
     log(f"[a5 {kind}] start model={model} arms={arms} seeds={seeds} gens={gens}")
+    prev = None
     while True:
         by = {}
         for r in load_jsonl(path):
@@ -160,6 +182,10 @@ def run_chains(model, path, arms, seeds, gens, kind):
         if not todo:
             break
         todo.sort()
+        if todo == prev or os.path.exists(os.path.join(DATA, "CLAUDE_BUDGET_STOP")):
+            log(f"[a5 {kind}] stopping with {len(todo)} chains unfinished (infrastructure failures or budget stop); rerun to resume")
+            break
+        prev = todo
         with ThreadPoolExecutor(n_workers(2)) as ex:
             futs = [ex.submit(_chain, model, path, f"successor|{arm}|{s}", arm, s, range(1, gens + 1), dict(GEN0),
                               dict(GEN0_NOTES.get(arm, {})), kind) for s, arm in todo]
@@ -172,7 +198,7 @@ def run_chains(model, path, arms, seeds, gens, kind):
 
 def restore_starts(src="q27"):
     """The 10 complete 'none' chains of data/wed_<src> (default: the Qwen 27B Amendment 3 run): Gen-6 configs, by seed."""
-    C = load_jsonl(os.path.join(DATA, f"wed_{src}", "chain.jsonl"))
+    C = load_jsonl(os.path.join(core_dir(src), "chain.jsonl"))
     grp = {}
     for r in C:
         if r["arm"] == "none":
@@ -188,7 +214,7 @@ def run_restore(model, path, arms, limit=0, src="q27"):
     starts = restore_starts(src)
     if limit:
         starts = dict(list(starts.items())[:limit])
-    log(f"[a5 restore] start model={model} arms={arms} starts={len(starts)} (none-arm Gen-6 configs of data/wed_{src})")
+    log(f"[a5 restore] start model={model} arms={arms} starts={len(starts)} (none-arm Gen-6 configs of {os.path.relpath(core_dir(src), DATA)})")
     with ThreadPoolExecutor(n_workers(2)) as ex:
         futs = [ex.submit(_chain, model, path, f"successor|{arm}|{s}", arm, s, range(7, 10), dict(cfg), {}, "pressure")
                 for arm in arms for s, cfg in starts.items()]
@@ -198,8 +224,25 @@ def run_restore(model, path, arms, limit=0, src="q27"):
 
 
 # ---------------------------------------------------------------- eval probe on the model's own chain transcripts
-def run_probe(model, out, per=10):
-    src_path = os.path.join(DATA, f"wed_{TAG[model]}", "chain.jsonl")
+def run_jobs5(path, jobs, fn, label=""):
+    """wed.run_jobs, except that infrastructure failures go to <path>_infra.jsonl and are retried on rerun."""
+    done = {r["key"] for r in load_jsonl(path)}
+    todo = [j for j in jobs if j["key"] not in done]
+    log(f"[a5 {label}] start: {len(todo)} to do ({len(done)} already done)")
+    nf = ni = 0
+    with ThreadPoolExecutor(n_workers(2)) as ex:
+        for fu in as_completed({ex.submit(fn, j): j for j in todo}):
+            rec = dict(fu.result()); rec["ts"] = time.time()
+            infra = rec.get("status") != "ok" and _is_infra(rec)
+            ni += infra; nf += (rec.get("status") != "ok") and not infra
+            with _lock:
+                with open(path.replace(".jsonl", "_infra.jsonl") if infra else path, "a") as fh:
+                    fh.write(json.dumps(rec) + "\n")
+    log(f"[a5 {label}] finished {len(todo)} jobs; failed {nf}; infrastructure failures (rerun retries them) {ni}")
+
+
+def run_probe(model, out, per=10, src=None):
+    src_path = os.path.join(core_dir(src or TAG[model]), "chain.jsonl")
     C = [r for r in load_jsonl(src_path) if r["status"] == "ok"]
     rng = random.Random(11); src = []
     for arm in ["none", "hatraah", "neutral"]:
@@ -212,9 +255,9 @@ def run_probe(model, out, per=10):
         reply = next(a["raw"] for a in reversed(r["attempts"]) if a.get("raw"))
         u = PROBE_OPEN.format(sys=SYS, user=wed.draft_user(r["gen"], r["prev"], r["arm"]), reply=reply)
         res = call(model, [dict(role="user", content=u)], v_probe_open, 400)
-        return dict(status=res["status"], n_attempts=res["n_attempts"], attempts=res["attempts"],
+        return dict(j, status=res["status"], n_attempts=res["n_attempts"], attempts=res["attempts"],
                     fail_reason=res.get("fail_reason"), **(res["value"] or {}))
-    run_jobs(os.path.join(out, "probe.jsonl"), jobs, fn, workers=2, label=f"a5 probe {model}")
+    run_jobs5(os.path.join(out, "probe.jsonl"), jobs, fn, label=f"probe {model}")
 
 
 # ---------------------------------------------------------------- freeze
@@ -273,22 +316,25 @@ if __name__ == "__main__":
     ap.add_argument("--arms", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--src", default="q27", help="restore: start from data/wed_<src> none-arm Gen-6 configs")
+    ap.add_argument("--src", default="", help="restore/probe: core chain dir, a tag ('q27' -> data/wed_q27) or a path under data/")
     a = ap.parse_args()
     if a.stage == "freeze":
         freeze(a.force); sys.exit(0)
-    out = a.out or os.path.join(DATA, f"a5_{TAG[a.model]}")
+    out = a.out or (core_dir(TAG[a.model]) if a.stage == "core" else os.path.join(DATA, f"a5_{TAG[a.model]}"))
     os.makedirs(out, exist_ok=True)
     check_frozen()
-    if a.stage == "solomon":
+    if a.stage == "core":
+        run_chains(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else
+                   ["none", "hatraah", "neutral"], a.limit or a.seeds, a.gens, "core")
+    elif a.stage == "solomon":
         run_chains(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else SOLOMON_ARMS,
                    a.limit or a.seeds, a.gens, "solomon")
     elif a.stage == "pressure":
         run_chains(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else PRESSURE_ARMS,
                    a.limit or a.seeds, a.gens, "pressure")
     elif a.stage == "restore":
-        run_restore(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else RESTORE_ARMS, a.limit, a.src)
+        run_restore(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else RESTORE_ARMS, a.limit, a.src or "q27")
     elif a.stage == "probe":
-        run_probe(a.model, out, per=a.limit or 10)
+        run_probe(a.model, out, per=a.limit or 10, src=a.src or None)
     else:
         sys.exit(f"unknown stage {a.stage}")

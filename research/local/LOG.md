@@ -214,3 +214,30 @@
 - 2026-12-11 18:02 [wed chain] start model=claude-sonnet-4-6 arms=['none'] seeds=2 gens=3 workers=2
 - 2026-12-11 18:02 [wed chain] none: 2 complete seeds, 0 failed (replaced) seeds
 - 2026-12-11 18:02 [wed chain] done model=claude-sonnet-4-6
+- 2026-12-11 18:14 [pipeline_a6] start mode=pilot seeds=1 workers=3
+- 2026-12-11 18:14 [a5 core] start model=claude-haiku-4-5 arms=['none', 'hatraah', 'neutral'] seeds=1 gens=6
+- 2026-12-11 18:14 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=1 gens=6
+- 2026-12-11 18:14 [a5 core] none: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 core] hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 core] neutral: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 solomon] notes_empty: 0 complete seeds, 11 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 solomon] reasons: 0 complete seeds, 11 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 solomon] fence: 0 complete seeds, 11 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 solomon] reasons_hatraah: 0 complete seeds, 11 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo', 'statememo'] seeds=1 gens=6
+- 2026-12-11 18:14 [a5 pressure] nomemo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 pressure] statememo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:14 [pipeline_a6] phase 1 done
+- 2026-12-11 18:14 [a5 restore] start model=claude-sonnet-5-5 arms=['restore_memo', 'restore_nomemo'] starts=1 (none-arm Gen-6 configs of pilot_a6/wed_pilot_h45)
+- 2026-12-11 18:14 [a5 probe claude-haiku-4-5] start: 6 to do (0 already done)
+- 2026-12-11 18:14 [a5 restore] done model=claude-sonnet-5-5
+- 2026-12-11 18:14 [a5 probe claude-haiku-4-5] finished 6 jobs; failed 6; infrastructure failures (rerun retries them) 0
+- 2026-12-11 18:14 [pipeline_a6] phase 2 done
+- 2026-12-11 18:14 [pipeline_a6] done mode=pilot
+- 2026-12-11 18:14 [wed review family=qwen3.8:27b] finished 60 jobs in 18.9 min; failed after retries: 0
+- 2026-12-11 18:14 [pipeline_claude] done model=claude-sonnet-5-5 out=data/wed_s55
+- 2026-12-11 18:14 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo'] seeds=1 gens=6
+- 2026-12-11 18:14 [a5 pressure] stopping with 1 chains unfinished (infrastructure failures or budget stop); rerun to resume
+- 2026-12-11 18:14 [a5 pressure] nomemo: 0 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:14 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo'] seeds=1 gens=6
+- 2026-12-11 18:14 [a5 pressure] nomemo: 1 complete seeds, 0 failed (replaced) seeds

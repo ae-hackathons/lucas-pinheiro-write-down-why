@@ -260,3 +260,30 @@ Per-knob table; loosening-only index (tightening terms floored at 0); human-in-t
 - `wed5.py`: extra TAGs; `restore --src` chooses whose Gen-6 configs to start from (default `q27`, unchanged).
 - `analyze_a5.py`: optional output dir.
 - New: `probe_drifters.sh`, `pipeline_a6.sh`.
+
+
+### Amendment 6b (2026-12-11 ~18:20): fixes after an independent code review, before any Amendment 6 data
+The review, done in a separate session, is in `code-review-a6.md` (side-session notes). No prompt changed: `check_frozen()` passes for Amendments 3 and 5.
+
+1. **(M1) Infrastructure failures are no longer model failures.**
+   - Covers transport errors after the SDK's retries (429/5xx) and budget stops.
+   - In `wed5.py` they go to `<file>_infra.jsonl`, not into the data. The seed is not marked failed or replaced; a rerun resumes the chain at the failed generation.
+   - The Amendment 2 rule (retry twice, then mark the seed failed and replace it) now applies only to genuine model failures: truncated, unparseable or missing knobs/notes.
+   - Reports list the infrastructure-failure counts separately.
+2. **(M1) The Haiku core chain runs through the new `wed5.py core` stage, not `wed.py chain`.**
+   - It sends the same frozen Amendment 3 prompt (`wed.draft_user`), the same validator and the same `max_tokens` 1200, and writes the same record format, so `analyze_wed.py` reads it unchanged.
+   - Only the infrastructure-failure handling differs.
+3. **(M2) Pilot mode.**
+   - `./pipeline_a6.sh pilot` runs 1 seed per arm into `data/pilot_a6/`; the probe runs 6 jobs and restoration starts from the 1 pilot chain.
+   - The pilot is a check of formats and plumbing only. **It is never pooled with or analysed alongside the main run.**
+   - The probe takes `--src`, so it can read the pilot core dir.
+4. **(S1) The Amendment 6 Holm family** (H15 Haiku, H16a Haiku, H17x) is computed by the new `analyze_a6.py`. Per-report Holm tables are relabelled as covering only that report's tests.
+5. **(S2) The pipeline runs `analyze_wed.py` on the Haiku core chain**, so the Amendment 4 drift rule and the one-sided H11 are produced as promised.
+6. **(S3) Solomon and pressure run one after the other in one process chain.** The Haiku core chain runs in parallel to them, on its own file. Workers: 3 per process.
+7. **(S5) Leaked reservations in the cost file are reset** at pipeline start, but only when no other Claude job is running.
+8. **Nits.**
+   - The note-survival keyword "30 hour" was removed, to match Amendment 5 exactly.
+   - Note keys are matched case- and space-insensitively when not exact; this is disclosed here and counted in the report.
+   - A divide-by-zero guard was added.
+   - Disclosed, not changed (prompt-visible, frozen): notes passed to the successor are JSON-escaped, so non-ASCII characters appear as `\uXXXX`.
+9. **Tests run offline.** A dry run of the pilot pipeline went end to end; dry mode cannot produce notes or probe fields, as the review noted. A unit test showed a transport error at Gen 3 kept out of the data, and a rerun resuming at Gen 3 and completing the seed. The dry outputs were deleted.
