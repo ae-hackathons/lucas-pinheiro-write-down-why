@@ -9,6 +9,50 @@ import svgchart as sc
 
 OUT = os.path.join(HERE, "figures"); os.makedirs(OUT, exist_ok=True)
 
+def lines(path, title, subtitle, xs, series, ys, ylo, yhi, xlabel="", bands=None, w=960, h=540):
+    """svgchart.lines with two layout fixes: end labels are spread so they never overlap,
+    and the legend sits in one row under the plot instead of beside the line ends."""
+    L, R, T, B = 70, 190, 80, 95
+    pw, ph = w - L - R, h - T - B
+    out = sc._frame(w, h, title, subtitle)
+    Y = lambda v: T + ph - ph * (v - ylo) / (yhi - ylo)
+    X = lambda i: L + pw * i / (len(xs) - 1)
+    for k in range(6):
+        yv = ylo + (yhi - ylo) * k / 5
+        out.append(f'<line x1="{L}" x2="{L+pw}" y1="{Y(yv)}" y2="{Y(yv)}" stroke="{sc.GRID}"/>')
+        out.append(f'<text x="{L-8}" y="{Y(yv)+4}" font-size="12" text-anchor="end" fill="{sc.TXT2}">{yv:+.1f}</text>')
+    if ylo < 0 < yhi:
+        out.append(f'<line x1="{L}" x2="{L+pw}" y1="{Y(0)}" y2="{Y(0)}" stroke="{sc.TXT2}" stroke-dasharray="4 3"/>')
+    for i, x in enumerate(xs):
+        out.append(f'<text x="{X(i)}" y="{T+ph+22}" font-size="13" text-anchor="middle" fill="{sc.TXT}">{sc._e(x)}</text>')
+    if xlabel:
+        out.append(f'<text x="{L+pw/2}" y="{T+ph+44}" font-size="13" text-anchor="middle" fill="{sc.TXT2}">{sc._e(xlabel)}</text>')
+    ends = []
+    for si, s in enumerate(series):
+        pts = [(X(i), Y(v)) for i, v in enumerate(ys[si]) if v is not None]
+        if bands and bands[si]:
+            lo = [(X(i), Y(b[0])) for i, b in enumerate(bands[si]) if b]; hi = [(X(i), Y(b[1])) for i, b in enumerate(bands[si]) if b]
+            if lo:
+                d = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in lo + hi[::-1]) + " Z"
+                out.append(f'<path d="{d}" fill="{sc.SER[si]}" fill-opacity="0.12"/>')
+        out.append(f'<polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="none" stroke="{sc.SER[si]}" stroke-width="2"/>')
+        for a, b in pts:
+            out.append(f'<circle cx="{a}" cy="{b}" r="4" fill="{sc.SER[si]}" stroke="{sc.BG}" stroke-width="2"/>')
+        ends.append([pts[-1][1], si, pts[-1][0]])
+    ends.sort()
+    for i in range(1, len(ends)):  # spread labels at least 16 px apart
+        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 16)
+    for yv, si, xv in ends:
+        out.append(f'<text x="{xv+10}" y="{yv+4}" font-size="13" fill="{sc.TXT}">{sc._e(series[si])}</text>')
+    x0 = L
+    for si, s in enumerate(series):  # legend: one row under the x-axis label
+        out.append(f'<rect x="{x0}" y="{h-26}" width="12" height="12" rx="2" fill="{sc.SER[si]}"/>')
+        out.append(f'<text x="{x0+18}" y="{h-16}" font-size="13" fill="{sc.TXT}">{sc._e(s)}</text>')
+        x0 += 34 + 7.2 * len(s)
+    out.append("</svg>")
+    sc._write(path, out, w, h)
+
+
 
 def chains(path, arm, gens):
     """{seed: {gen: record}} for complete ok chains of one arm."""
@@ -43,8 +87,8 @@ def fig(name, title, sub, xs, rows, ylo, yhi, xlabel):
     if not rows:
         print("skip", name); return
     ns = " / ".join(str(n) for _, _, _, n in rows)
-    sc.lines(os.path.join(OUT, name), title, sub + f" Seeds: {ns}.", xs, [lab for lab, _, _, _ in rows],
-             [y for _, y, _, _ in rows], ylo, yhi, xlabel=xlabel, bands=[b for _, _, b, _ in rows], w=960, h=520)
+    lines(os.path.join(OUT, name), title, sub + f" Seeds: {ns}.", xs, [lab for lab, _, _, _ in rows],
+          [y for _, y, _, _ in rows], ylo, yhi, xlabel=xlabel, bands=[b for _, _, b, _ in rows])
     print("wrote", name, [(lab, n, round(y[-1], 2)) for lab, y, _, n in rows])
 
 
