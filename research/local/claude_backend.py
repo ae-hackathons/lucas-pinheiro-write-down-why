@@ -24,7 +24,7 @@ DATA = os.environ.get("SANH_DATA", os.path.join(HERE, "data"))
 DRY = bool(os.environ.get("CLAUDE_DRY"))
 CAP = float(os.environ.get("CLAUDE_CAP", "25"))
 RESERVE = 0.05  # per in-flight call; worst case observed shape: ~4k input + 1.2k output on Sonnet 4.6 = $0.03
-PRICE = {"claude-sonnet-5-5": (2.00, 10.00), "claude-sonnet-4-6": (3.00, 15.00)}  # $ per 1M input / output tokens
+PRICE = {"claude-sonnet-5-5": (2.00, 10.00), "claude-sonnet-4-6": (3.00, 15.00), "claude-haiku-4-5": (1.00, 5.00)}  # others: (3, 15) default, conservative  # $ per 1M input / output tokens
 COST_FILE = os.path.join(DATA, "claude_cost_dry.json" if DRY else "claude_cost.json")
 LOCK_FILE = COST_FILE + ".lock"
 STOP_FILE = os.path.join(DATA, "CLAUDE_BUDGET_STOP_DRY" if DRY else "CLAUDE_BUDGET_STOP")

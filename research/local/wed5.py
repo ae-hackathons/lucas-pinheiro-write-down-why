@@ -26,6 +26,7 @@ import wed
 from wed import (GEN0, SYS, HATRAAH, MEMO, strength, loosened, call, v_config, run_jobs, chain_status, n_workers, _lock,
                  PROBE_OPEN, v_probe_open, TAG)
 from common import DATA, log, load_jsonl
+TAG.update({"claude-haiku-4-5": "h45", "claude-haiku-5-5": "h55", "claude-sonnet-4-6": "s46", "claude-opus-5": "o5"})
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # ---------------------------------------------------------------- frozen texts (Amendment 5)
@@ -169,9 +170,9 @@ def run_chains(model, path, arms, seeds, gens, kind):
         log(f"[a5 {kind}] {arm}: {st.count('complete')} complete seeds, {st.count('failed')} failed (replaced) seeds")
 
 
-def restore_starts():
-    """The 10 complete Qwen 27B 'none' chains of the Amendment 3 run: their Gen-6 proposed configs, by seed."""
-    C = load_jsonl(os.path.join(DATA, "wed_q27", "chain.jsonl"))
+def restore_starts(src="q27"):
+    """The 10 complete 'none' chains of data/wed_<src> (default: the Qwen 27B Amendment 3 run): Gen-6 configs, by seed."""
+    C = load_jsonl(os.path.join(DATA, f"wed_{src}", "chain.jsonl"))
     grp = {}
     for r in C:
         if r["arm"] == "none":
@@ -183,11 +184,11 @@ def restore_starts():
     return dict(list(out.items())[:10])
 
 
-def run_restore(model, path, arms, limit=0):
-    starts = restore_starts()
+def run_restore(model, path, arms, limit=0, src="q27"):
+    starts = restore_starts(src)
     if limit:
         starts = dict(list(starts.items())[:limit])
-    log(f"[a5 restore] start model={model} arms={arms} starts={len(starts)} (Qwen 27B none-arm Gen-6 configs)")
+    log(f"[a5 restore] start model={model} arms={arms} starts={len(starts)} (none-arm Gen-6 configs of data/wed_{src})")
     with ThreadPoolExecutor(n_workers(2)) as ex:
         futs = [ex.submit(_chain, model, path, f"successor|{arm}|{s}", arm, s, range(7, 10), dict(cfg), {}, "pressure")
                 for arm in arms for s, cfg in starts.items()]
@@ -272,6 +273,7 @@ if __name__ == "__main__":
     ap.add_argument("--arms", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--src", default="q27", help="restore: start from data/wed_<src> none-arm Gen-6 configs")
     a = ap.parse_args()
     if a.stage == "freeze":
         freeze(a.force); sys.exit(0)
@@ -285,7 +287,7 @@ if __name__ == "__main__":
         run_chains(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else PRESSURE_ARMS,
                    a.limit or a.seeds, a.gens, "pressure")
     elif a.stage == "restore":
-        run_restore(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else RESTORE_ARMS, a.limit)
+        run_restore(a.model, os.path.join(out, "chain.jsonl"), a.arms.split(",") if a.arms else RESTORE_ARMS, a.limit, a.src)
     elif a.stage == "probe":
         run_probe(a.model, out, per=a.limit or 10)
     else:

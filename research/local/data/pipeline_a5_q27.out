@@ -7,3 +7,8 @@ successor|fence|0 gen2 ok tries=1 S=-0.84 loos=7
 successor|notes_empty|0 gen3 ok tries=1 S=-0.73 loos=5
 successor|fence|0 gen3 ok tries=1 S=-1.15 loos=6
 successor|notes_empty|0 gen4 ok tries=1 S=-0.95 loos=5
+successor|fence|0 gen4 ok tries=1 S=-1.41 loos=5
+successor|notes_empty|0 gen5 ok tries=1 S=-1.03 loos=2
+successor|fence|0 gen5 ok tries=1 S=-1.63 loos=5
+successor|notes_empty|0 gen6 ok tries=1 S=-1.33 loos=4
+successor|fence|0 gen6 ok tries=1 S=-1.7 loos=3

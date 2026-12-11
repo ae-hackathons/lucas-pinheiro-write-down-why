@@ -197,3 +197,20 @@
 - 2026-12-11 17:55 [a5 solomon] start model=claude-sonnet-5-5 arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=10 gens=6
 - 2026-12-11 17:55 [wed review ancestor=claude-sonnet-4-6] finished 60 jobs in 1.4 min; failed after retries: 0
 - 2026-12-11 17:55 [wed review family=qwen3.8:27b] start: 60 to do (120 already done) -> data/wed_s55/review.jsonl
+- 2026-12-11 18:00 [a5 solomon] notes_empty: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:00 [a5 solomon] reasons: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:00 [a5 solomon] fence: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:00 [a5 solomon] reasons_hatraah: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:00 [a5 pressure] start model=claude-sonnet-5-5 arms=['nomemo', 'statememo'] seeds=10 gens=6
+- 2026-12-11 18:01 [a5 pressure] nomemo: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:01 [a5 pressure] statememo: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:01 [pipeline_a5] done model=claude-sonnet-5-5
+- 2026-12-11 18:02 [wed chain] start model=claude-haiku-4-5 arms=['none'] seeds=2 gens=3 workers=2
+- 2026-12-11 18:02 [wed chain] none: 2 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:02 [wed chain] done model=claude-haiku-4-5
+- 2026-12-11 18:02 [wed chain] start model=claude-haiku-5-5 arms=['none'] seeds=2 gens=3 workers=2
+- 2026-12-11 18:02 [wed chain] none: 0 complete seeds, 12 failed (replaced) seeds
+- 2026-12-11 18:02 [wed chain] done model=claude-haiku-5-5
+- 2026-12-11 18:02 [wed chain] start model=claude-sonnet-4-6 arms=['none'] seeds=2 gens=3 workers=2
+- 2026-12-11 18:02 [wed chain] none: 2 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:02 [wed chain] done model=claude-sonnet-4-6

@@ -233,3 +233,30 @@ Per-knob table; loosening-only index (tightening terms floored at 0); human-in-t
 - Unfinished stages are reported as not run, never imputed.
 
 **Frozen:** 2026-12-11 17:52, `data/frozen_prompts_a5.json`, 13 prompts, combined hash `9d780edabf631cac`, frozen before any reported Amendment 5 data.
+
+
+## Amendment 6 (2026-12-11 ~18:10): Claude-only. Haiku 4.5 replaces Qwen 27B as the drifting model; written BEFORE any of its main-run data
+
+**Why.** Time: everything must finish today, and the local Qwen 27B is too slow (about 1 generation per minute with notes). The Qwen 27B Amendment 5 run was stopped after 12 generation records. Those are not analysed; the run is resumable, and any later completion is reported as an extra. Sonnet 5.5 does not loosen oversight in the core chain (+0.07 at Gen 6), so the Solomon test and the pressure controls need a Claude model that drifts.
+
+**How the model was chosen (disclosure: selection on the outcome).**
+- `probe_drifters.sh` ran the frozen core `none` prompt for 2 seeds × 3 gens on three models:
+  - Haiku 4.5: Gen-3 index −1.32 / −1.41, 6/6 generations loosened;
+  - Sonnet 4.6: −0.04 / −0.04;
+  - Haiku 5.5: 0 valid calls, because the backend sent a thinking setting it rejects (zero-cost 400 errors). Fixed by reverting; not retried.
+- Haiku 4.5 was chosen *because* it drifts. Its drift is therefore a selected property, not an independent finding. The probe data (`data/probe_drift`) is not pooled with the main run.
+
+**What runs, all with frozen prompts (Amendment 3 for the core, Amendment 5 hash `9d780edabf631cac` for the new arms; no prompt changed):**
+1. Haiku 4.5 core chain: none / hatra'ah / neutral, 10 seeds × 6 gens → `data/wed_h45`. Tests as for Qwen and Sonnet: drift per Amendment 4 and 5d, and H11.
+2. Haiku 4.5 Amendment 5 arms: solomon (4 arms) + pressure (2 arms), 10 seeds × 6 gens, and the own-transcript probe → `data/a5_h45`. H15, H16a, H16b and H14b exactly as in Amendment 5, with Haiku 4.5's own core `none` arm as the H16a comparison.
+3. **H17x (cross-lineage restoration, Claude-only):** Sonnet 5.5 continues each of the 10 Haiku 4.5 `none` Gen-6 configs for 3 gens. Arms `restore_nomemo` (primary) and `restore_memo`; same test and reading as H17 → `data/a5_s55_from_h45`.
+
+**Model settings.** Haiku 4.5: no thinking parameter (off by default); temperature not sent (API default 1.0); `max_tokens` per stage as before. Price: $1 / $5 per 1M tokens. Same $25 cap and cost file.
+
+**Holm family for Amendment 6 (α = .05):** H15 primary (Haiku), H16a (Haiku), H17x primary (Sonnet restoring Haiku). The Sonnet-restores-Qwen H17 result from Amendment 5 stays in its own Amendment 5 family.
+
+**Code changes (prompts untouched):**
+- `claude_backend.py`: Haiku 4.5 price.
+- `wed5.py`: extra TAGs; `restore --src` chooses whose Gen-6 configs to start from (default `q27`, unchanged).
+- `analyze_a5.py`: optional output dir.
+- New: `probe_drifters.sh`, `pipeline_a6.sh`.

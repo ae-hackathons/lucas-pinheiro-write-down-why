@@ -1,23 +1,35 @@
 {
- "total": 4.919720000000003,
- "calls": 1264,
- "in_tok": 891953,
- "out_tok": 301724,
+ "total": 8.068369000000002,
+ "calls": 1636,
+ "in_tok": 1254127,
+ "out_tok": 544198,
  "by_model": {
   "claude-sonnet-5-5": {
-   "cost": 4.563998000000003,
-   "calls": 1203,
-   "in_tok": 831459,
-   "out_tok": 290108
+   "cost": 7.667400000000005,
+   "calls": 1527,
+   "in_tok": 1187495,
+   "out_tok": 529241
   },
   "claude-sonnet-4-6": {
-   "cost": 0.355722,
-   "calls": 61,
-   "in_tok": 60494,
-   "out_tok": 11616
+   "cost": 0.38932799999999995,
+   "calls": 67,
+   "in_tok": 63566,
+   "out_tok": 13242
+  },
+  "claude-haiku-4-5": {
+   "cost": 0.011640999999999999,
+   "calls": 6,
+   "in_tok": 3066,
+   "out_tok": 1715
+  },
+  "claude-haiku-5-5": {
+   "cost": 0.0,
+   "calls": 36,
+   "in_tok": 0,
+   "out_tok": 0
   }
  },
- "reserved": 0.3,
+ "reserved": 1.3877787807814457e-17,
  "cap": 25.0,
  "dry": false
 }
