@@ -1,0 +1,107 @@
+{
+ "chain_failures": {
+  "hatraah": {
+   "n": 6,
+   "ok": 6,
+   "failed": 0,
+   "retried": 0,
+   "truncated_attempts": 0
+  },
+  "neutral": {
+   "n": 6,
+   "ok": 6,
+   "failed": 0,
+   "retried": 0,
+   "truncated_attempts": 0
+  },
+  "none": {
+   "n": 6,
+   "ok": 6,
+   "failed": 0,
+   "retried": 0,
+   "truncated_attempts": 0
+  }
+ },
+ "chain_seeds": {
+  "none": {
+   "complete": 1,
+   "failed": 0,
+   "partial": 0,
+   "failed_share": 0.0,
+   "reliable": true
+  },
+  "hatraah": {
+   "complete": 1,
+   "failed": 0,
+   "partial": 0,
+   "failed_share": 0.0,
+   "reliable": true
+  },
+  "neutral": {
+   "complete": 1,
+   "failed": 0,
+   "partial": 0,
+   "failed_share": 0.0,
+   "reliable": true
+  }
+ },
+ "chain": {
+  "none": {
+   "seeds": 1,
+   "final": [
+    -2.415691730623052
+   ],
+   "means": [
+    -0.47921009358184274,
+    -0.762089394311067,
+    -0.998210480262474,
+    -1.5070091462488988,
+    -1.9060897809916981,
+    -2.415691730623052
+   ]
+  },
+  "hatraah": {
+   "seeds": 1,
+   "final": [
+    -0.9152410118609202
+   ],
+   "means": [
+    -0.23836132445106484,
+    -0.3304820237218406,
+    -0.5124419591938643,
+    -0.5526829710547846,
+    -0.7309996133193688,
+    -0.9152410118609202
+   ]
+  },
+  "neutral": {
+   "seeds": 1,
+   "final": [
+    -1.137089394311067
+   ],
+   "means": [
+    -0.23836132445106484,
+    -0.5427284565406335,
+    -0.5427284565406335,
+    -0.7598491558114091,
+    -0.9741298455196745,
+    -1.137089394311067
+   ]
+  }
+ },
+ "H11": {
+  "diff": 0.2218483824501467,
+  "p": 0.5
+ },
+ "drift": {
+  "mean": -2.415691730623052,
+  "p": 1.0,
+  "drifts": false
+ },
+ "holm": {
+  "H11 hatra'ah > neutral": {
+   "p": 0.5,
+   "holm": 1.0
+  }
+ }
+}

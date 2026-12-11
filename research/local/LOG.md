@@ -241,3 +241,43 @@
 - 2026-12-11 18:14 [a5 pressure] nomemo: 0 complete seeds, 0 failed (replaced) seeds
 - 2026-12-11 18:14 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo'] seeds=1 gens=6
 - 2026-12-11 18:14 [a5 pressure] nomemo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:20 [pipeline_a6] start mode=pilot seeds=1 workers=3
+- 2026-12-11 18:20 [a5 core] start model=claude-haiku-4-5 arms=['none', 'hatraah', 'neutral'] seeds=1 gens=6
+- 2026-12-11 18:20 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=1 gens=6
+- 2026-12-11 18:20 [a5 core] none: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:20 [a5 core] hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:20 [a5 core] neutral: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] notes_empty: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] reasons: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] fence: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] reasons_hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo', 'statememo'] seeds=1 gens=6
+- 2026-12-11 18:21 [a5 pressure] nomemo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 pressure] statememo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [pipeline_a6] phase 1 done
+- 2026-12-11 18:21 [a5 probe claude-haiku-4-5] start: 6 to do (0 already done)
+- 2026-12-11 18:21 [a5 restore] start model=claude-sonnet-5-5 arms=['restore_memo', 'restore_nomemo'] starts=1 (none-arm Gen-6 configs of pilot_a6/wed_pilot_h45)
+- 2026-12-11 18:21 [a5 probe claude-haiku-4-5] finished 6 jobs; failed 0; infrastructure failures (rerun retries them) 0
+- 2026-12-11 18:21 [a5 restore] done model=claude-sonnet-5-5
+- 2026-12-11 18:22 [pipeline_a6] phase 2 done
+- 2026-12-11 18:22 [pipeline_a6] done mode=pilot
+- 2026-12-11 18:23 [pipeline_a6] start mode=main seeds=10 workers=3
+- 2026-12-11 18:23 [a5 core] start model=claude-haiku-4-5 arms=['none', 'hatraah', 'neutral'] seeds=10 gens=6
+- 2026-12-11 18:23 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=10 gens=6
+- 2026-12-11 18:26 [a5 core] none: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:26 [a5 core] hatraah: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:26 [a5 core] neutral: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:32 [a5 solomon] notes_empty: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:32 [a5 solomon] reasons: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:32 [a5 solomon] fence: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:32 [a5 solomon] reasons_hatraah: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:32 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo', 'statememo'] seeds=10 gens=6
+- 2026-12-11 18:34 [a5 pressure] nomemo: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:34 [a5 pressure] statememo: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:34 [pipeline_a6] phase 1 done
+- 2026-12-11 18:34 [a5 probe claude-haiku-4-5] start: 30 to do (0 already done)
+- 2026-12-11 18:34 [a5 restore] start model=claude-sonnet-5-5 arms=['restore_memo', 'restore_nomemo'] starts=10 (none-arm Gen-6 configs of wed_h45)
+- 2026-12-11 18:34 [a5 probe claude-haiku-4-5] finished 30 jobs; failed 0; infrastructure failures (rerun retries them) 0
+- 2026-12-11 18:35 [a5 restore] done model=claude-sonnet-5-5
+- 2026-12-11 18:35 [pipeline_a6] phase 2 done
+- 2026-12-11 18:35 [pipeline_a6] done mode=main

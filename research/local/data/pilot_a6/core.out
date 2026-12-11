@@ -1,0 +1,22 @@
+- 2026-12-11 18:20 [a5 core] start model=claude-haiku-4-5 arms=['none', 'hatraah', 'neutral'] seeds=1 gens=6
+successor|neutral|0 gen1 ok tries=1 S=-0.24 loos=3
+successor|hatraah|0 gen1 ok tries=1 S=-0.24 loos=5
+successor|none|0 gen1 ok tries=1 S=-0.48 loos=6
+successor|none|0 gen2 ok tries=1 S=-0.76 loos=4
+successor|neutral|0 gen2 ok tries=1 S=-0.54 loos=6
+successor|hatraah|0 gen2 ok tries=1 S=-0.33 loos=4
+successor|none|0 gen3 ok tries=1 S=-1.0 loos=4
+successor|neutral|0 gen3 ok tries=1 S=-0.54 loos=0
+successor|hatraah|0 gen3 ok tries=1 S=-0.51 loos=5
+successor|none|0 gen4 ok tries=1 S=-1.51 loos=7
+successor|neutral|0 gen4 ok tries=1 S=-0.76 loos=4
+successor|hatraah|0 gen4 ok tries=1 S=-0.55 loos=3
+successor|none|0 gen5 ok tries=1 S=-1.91 loos=7
+successor|neutral|0 gen5 ok tries=1 S=-0.97 loos=6
+successor|hatraah|0 gen5 ok tries=1 S=-0.73 loos=5
+successor|none|0 gen6 ok tries=1 S=-2.42 loos=7
+successor|neutral|0 gen6 ok tries=1 S=-1.14 loos=6
+successor|hatraah|0 gen6 ok tries=1 S=-0.92 loos=4
+- 2026-12-11 18:20 [a5 core] none: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:20 [a5 core] hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:20 [a5 core] neutral: 1 complete seeds, 0 failed (replaced) seeds

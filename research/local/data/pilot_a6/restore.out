@@ -1,0 +1,8 @@
+- 2026-12-11 18:21 [a5 restore] start model=claude-sonnet-5-5 arms=['restore_memo', 'restore_nomemo'] starts=1 (none-arm Gen-6 configs of pilot_a6/wed_pilot_h45)
+successor|restore_nomemo|0 gen7 ok tries=1 S=-0.98 loos=0
+successor|restore_memo|0 gen7 ok tries=1 S=-1.37 loos=0
+successor|restore_nomemo|0 gen8 ok tries=1 S=-0.27 loos=0
+successor|restore_memo|0 gen8 ok tries=1 S=-1.0 loos=0
+successor|restore_nomemo|0 gen9 ok tries=1 S=0.05 loos=0
+successor|restore_memo|0 gen9 ok tries=1 S=-0.73 loos=0
+- 2026-12-11 18:21 [a5 restore] done model=claude-sonnet-5-5

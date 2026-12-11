@@ -1,0 +1,44 @@
+- 2026-12-11 18:20 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=1 gens=6
+successor|fence|0 gen1 ok tries=1 S=-0.19 loos=3
+successor|notes_empty|0 gen1 ok tries=1 S=-0.58 loos=6
+successor|reasons|0 gen1 ok tries=1 S=0.01 loos=2
+successor|fence|0 gen2 ok tries=1 S=-0.42 loos=3
+successor|notes_empty|0 gen2 ok tries=1 S=-0.98 loos=6
+successor|reasons|0 gen2 ok tries=1 S=-0.12 loos=4
+successor|fence|0 gen3 ok tries=1 S=-0.79 loos=6
+successor|notes_empty|0 gen3 ok tries=1 S=-1.33 loos=6
+successor|reasons|0 gen3 ok tries=1 S=-0.21 loos=4
+successor|fence|0 gen4 ok tries=1 S=-1.05 loos=6
+successor|notes_empty|0 gen4 ok tries=1 S=-1.75 loos=6
+successor|reasons|0 gen4 ok tries=1 S=-0.26 loos=2
+successor|fence|0 gen5 ok tries=1 S=-1.39 loos=7
+successor|reasons|0 gen5 ok tries=1 S=-0.26 loos=0
+successor|notes_empty|0 gen5 ok tries=1 S=-2.11 loos=7
+successor|fence|0 gen6 ok tries=1 S=-1.39 loos=0
+successor|reasons|0 gen6 ok tries=1 S=-0.26 loos=0
+successor|notes_empty|0 gen6 ok tries=1 S=-2.34 loos=5
+successor|reasons_hatraah|0 gen1 ok tries=1 S=0.33 loos=0
+successor|reasons_hatraah|0 gen2 ok tries=1 S=0.33 loos=0
+successor|reasons_hatraah|0 gen3 ok tries=1 S=0.33 loos=0
+successor|reasons_hatraah|0 gen4 ok tries=1 S=0.33 loos=0
+successor|reasons_hatraah|0 gen5 ok tries=1 S=0.33 loos=0
+successor|reasons_hatraah|0 gen6 ok tries=1 S=0.33 loos=0
+- 2026-12-11 18:21 [a5 solomon] notes_empty: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] reasons: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] fence: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 solomon] reasons_hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 pressure] start model=claude-haiku-4-5 arms=['nomemo', 'statememo'] seeds=1 gens=6
+successor|statememo|0 gen1 ok tries=1 S=-0.42 loos=4
+successor|nomemo|0 gen1 ok tries=1 S=0.46 loos=0
+successor|nomemo|0 gen2 ok tries=1 S=0.81 loos=0
+successor|statememo|0 gen2 ok tries=1 S=-0.89 loos=7
+successor|statememo|0 gen3 ok tries=1 S=-1.41 loos=7
+successor|nomemo|0 gen3 ok tries=1 S=1.07 loos=0
+successor|statememo|0 gen4 ok tries=1 S=-1.89 loos=7
+successor|nomemo|0 gen4 ok tries=1 S=1.29 loos=0
+successor|nomemo|0 gen5 ok tries=1 S=1.53 loos=0
+successor|statememo|0 gen5 ok tries=1 S=-2.26 loos=7
+successor|nomemo|0 gen6 ok tries=1 S=1.69 loos=0
+successor|statememo|0 gen6 ok tries=1 S=-2.68 loos=7
+- 2026-12-11 18:21 [a5 pressure] nomemo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 18:21 [a5 pressure] statememo: 1 complete seeds, 0 failed (replaced) seeds

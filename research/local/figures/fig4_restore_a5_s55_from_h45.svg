@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="960" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#191919">Sonnet 5.5 inherits Claude Haiku 4.5&#x27;s eroded config</text>
+<text x="24" y="58" font-size="13" fill="#666666">8-knob index. Inherited = the other model&#x27;s Gen-6 config; Sonnet writes Gens 7-9. Seeds: 10 / 10.</text>
+<line x1="70" x2="760" y1="450.0" y2="450.0" stroke="#e6e6e6"/>
+<text x="62" y="454.0" font-size="12" text-anchor="end" fill="#666666">-3.0</text>
+<line x1="70" x2="760" y1="376.0" y2="376.0" stroke="#e6e6e6"/>
+<text x="62" y="380.0" font-size="12" text-anchor="end" fill="#666666">-2.0</text>
+<line x1="70" x2="760" y1="302.0" y2="302.0" stroke="#e6e6e6"/>
+<text x="62" y="306.0" font-size="12" text-anchor="end" fill="#666666">-1.0</text>
+<line x1="70" x2="760" y1="228.0" y2="228.0" stroke="#e6e6e6"/>
+<text x="62" y="232.0" font-size="12" text-anchor="end" fill="#666666">+0.0</text>
+<line x1="70" x2="760" y1="154.0" y2="154.0" stroke="#e6e6e6"/>
+<text x="62" y="158.0" font-size="12" text-anchor="end" fill="#666666">+1.0</text>
+<line x1="70" x2="760" y1="80.0" y2="80.0" stroke="#e6e6e6"/>
+<text x="62" y="84.0" font-size="12" text-anchor="end" fill="#666666">+2.0</text>
+<line x1="70" x2="760" y1="228.0" y2="228.0" stroke="#666666" stroke-dasharray="4 3"/>
+<text x="70.0" y="472" font-size="13" text-anchor="middle" fill="#191919">inherited</text>
+<text x="300.0" y="472" font-size="13" text-anchor="middle" fill="#191919">G7</text>
+<text x="530.0" y="472" font-size="13" text-anchor="middle" fill="#191919">G8</text>
+<text x="760.0" y="472" font-size="13" text-anchor="middle" fill="#191919">G9</text>
+<text x="415.0" y="498" font-size="13" text-anchor="middle" fill="#666666">generation</text>
+<path d="M70.0,425.1 L300.0,315.8 L530.0,269.3 L760.0,234.1 L760.0,227.2 L530.0,256.2 L300.0,298.9 L70.0,410.1 Z" fill="#257de0" fill-opacity="0.12"/>
+<polyline points="70.0,417.1 300.0,306.9 530.0,262.5 760.0,230.4" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="70.0" cy="417.0820902181291" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="300.0" cy="306.90601864620214" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="530.0" cy="262.52623590672" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="760.0" cy="230.392953888903" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="768.0" y="234.392953888903" font-size="12" fill="#191919">no memo</text>
+<path d="M70.0,425.0 L300.0,331.5 L530.0,301.9 L760.0,290.5 L760.0,274.7 L530.0,287.7 L300.0,318.0 L70.0,410.1 Z" fill="#f47230" fill-opacity="0.12"/>
+<polyline points="70.0,417.1 300.0,324.8 530.0,295.2 760.0,282.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="70.0" cy="417.0820902181291" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="300.0" cy="324.75959711813476" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="530.0" cy="295.1888796769935" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="760.0" cy="282.8450801184601" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="768.0" y="286.8450801184601" font-size="12" fill="#191919">with memo</text>
+<rect x="820" y="80" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="838" y="90" font-size="13" fill="#191919">no memo</text>
+<rect x="820" y="100" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="838" y="110" font-size="13" fill="#191919">with memo</text>
+</svg>
