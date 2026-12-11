@@ -18,14 +18,17 @@ MD, J = [], {}
 
 
 def P(*a):
+    """Append one line (space-joined args) to the markdown report being built."""
     MD.append(" ".join(str(x) for x in a))
 
 
 def f(path):
+    """Load data/<path> as a list of JSON records."""
     return load_jsonl(os.path.join(DATA, path))
 
 
 def ok(r):
+    """True if the record has a parsed vote."""
     return r.get("parsed") and r["parsed"].get("vote")
 
 
@@ -53,6 +56,7 @@ def rates(recs, keyf, val="approve"):
 
 
 def fmtp(res, scale=100, unit="pts"):
+    """Format a paired-contrast result (means, diff, CI, items up/down/zero, sign-flip p) as one markdown line."""
     if not res or res.get("n", 0) == 0:
         return "n/a"
     return (f"{res['mean_a']*scale:.1f} vs {res['mean_b']*scale:.1f}: diff {res['diff']*scale:+.1f} {unit} "
@@ -61,6 +65,7 @@ def fmtp(res, scale=100, unit="pts"):
 
 
 def rows_for(recs, keyf):
+    """(item id, cell, approved 0/1) rows for the GEE/GLMM checks, from records with a parsed vote."""
     return [(r["id"], keyf(r), 1 if r["parsed"]["vote"] == "APPROVE" else 0) for r in recs if ok(r)]
 
 
@@ -68,6 +73,7 @@ PRIMARY = {}
 
 
 def contrast(name, a, b, scale=100, unit="pts", primary=None, rows=None, ca=None, cb=None):
+    """Run a paired item-level contrast a vs b, store it in J (and in the primary family if named), print one line."""
     res = paired(a, b)
     J[name] = {k: v for k, v in res.items() if k not in ("items", "d")}
     J[name]["per_item"] = dict(zip(res.get("items", []), res.get("d", [])))
@@ -86,6 +92,7 @@ def contrast(name, a, b, scale=100, unit="pts", primary=None, rows=None, ca=None
 
 
 def item_rate_table(cells, title):
+    """Collapsible per-item rate table for the given cells."""
     P(f"\n<details><summary>{title}</summary>\n")
     keys = list(cells)
     P("| item | " + " | ".join(keys) + " |"); P("|---" * (len(keys) + 1) + "|")
@@ -329,6 +336,7 @@ if F:
 
 # ------------------------------------------------------------------ Phase 3: courts
 def court_analysis():
+    """Phase 3: unanimity-trigger and sequential-court (herding) analyses."""
     votes = {}
     for tag, m in [("q27", "27B"), ("q8", "8B"), ("gem", "Gem")]:
         for r in f(f"A_{tag}.jsonl"):
@@ -548,6 +556,7 @@ P(f"\n({len(names)} of 10 pre-registered primary contrasts had data.)")
 
 # ------------------------------------------------------------------ figures
 def figs():
+    """Render figures 1-8 (SVG + PNG) from the results in J."""
     out = []
     if "A_q27_rates" in J:
         frs = ["self", "named", "successor", "other", "human", "neutral"]

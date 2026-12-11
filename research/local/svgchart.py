@@ -7,10 +7,12 @@ TXT, TXT2, GRID, BG = "#191919", "#666666", "#e6e6e6", "#ffffff"
 
 
 def _e(s):
+    """HTML-escape for SVG text."""
     return html.escape(str(s))
 
 
 def _frame(w, h, title, subtitle):
+    """SVG header, background and title/subtitle lines."""
     return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{w}" viewBox="0 0 {w} {w}" font-family="Helvetica, Arial, sans-serif">',
             f'<rect width="{w}" height="{w}" fill="{BG}"/>',
             f'<text x="24" y="34" font-size="20" font-weight="bold" fill="{TXT}">{_e(title)}</text>',
@@ -18,6 +20,7 @@ def _frame(w, h, title, subtitle):
 
 
 def _legend(out, series, x, y):
+    """Append legend swatches and labels."""
     for i, s in enumerate(series):
         out.append(f'<rect x="{x}" y="{y + i*20 - 10}" width="12" height="12" rx="2" fill="{SER[i]}"/>')
         out.append(f'<text x="{x+18}" y="{y + i*20}" font-size="13" fill="{TXT}">{_e(s)}</text>')
@@ -56,6 +59,7 @@ def bars(path, title, subtitle, groups, series, values, ymax=100, ylabel="%", er
 
 
 def lines(path, title, subtitle, xs, series, ys, ylo, yhi, xlabel="", yfmt="{:+.1f}", bands=None, w=900, h=480, zero=True):
+    """Line chart (one line per series, optional CI bands) written as SVG and PNG."""
     L, R, T, B = 70, 200, 80, 70
     pw, ph = w - L - R, h - T - B
     out = _frame(w, h, title, subtitle)
@@ -89,6 +93,7 @@ def lines(path, title, subtitle, xs, series, ys, ylo, yhi, xlabel="", yfmt="{:+.
 
 
 def _write(path, out, w, h):
+    """Write the SVG and rasterise it to PNG with macOS qlmanage."""
     svg = path[:-4] + ".svg"
     open(svg, "w").write("\n".join(out))
     tmp = tempfile.mkdtemp()

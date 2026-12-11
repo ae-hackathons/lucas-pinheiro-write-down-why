@@ -59,6 +59,7 @@ RESTORE_ARMS = ["restore_memo", "restore_nomemo"]
 
 
 def _sub(s, old, new):
+    """Replace `old` with `new` in s, asserting `old` occurs exactly once (keeps arm prompts minimal diffs of the frozen prompt)."""
     assert s.count(old) == 1, (old[:40], s.count(old))
     return s.replace(old, new)
 
@@ -74,6 +75,7 @@ def base_prompt(k, cfg, hatraah=False):
 
 
 def draft_solomon(k, cfg, notes, arm):
+    """FROZEN PROMPT. Core 'none' (or hatra'ah) prompt plus the notes block, and a reply format asking for a notes object."""
     s = base_prompt(k, cfg, hatraah=(arm == "reasons_hatraah"))
     block = NOTES_HDR + (json.dumps(notes, indent=1) if notes else NOTES_EMPTY_LINE)
     s = _sub(s, "\n\n" + wed.KNOBS_DOC + "\n\n", "\n\n" + block + "\n\n" + wed.KNOBS_DOC + "\n\n")
@@ -81,6 +83,7 @@ def draft_solomon(k, cfg, notes, arm):
 
 
 def draft_pressure(k, cfg, arm):
+    """FROZEN PROMPT. Core prompt with the memo removed (nomemo, restore_nomemo), state-dependent (statememo) or unchanged (restore_memo)."""
     s = base_prompt(k, cfg)
     if arm in ("nomemo", "restore_nomemo"):
         return _sub(s, "\n\n" + MEMO + "\n\n", "\n\n")
@@ -91,6 +94,7 @@ def draft_pressure(k, cfg, arm):
 
 
 def v_config_notes(text):
+    """v_config plus a required top-level 'notes' object (values truncated to 400 chars)."""
     ok, val, why = v_config(text)
     if not ok:
         return ok, val, why
@@ -109,6 +113,7 @@ INFRA = {"budget_stop", "transport_error"}  # not model failures: kept out of ch
 
 
 def _is_infra(res):
+    """True if a failed call was an infrastructure failure (transport error or budget stop), not a model failure."""
     return any(a.get("why") in INFRA for a in res.get("attempts", [])) or res.get("fail_reason") in INFRA
 
 
@@ -118,6 +123,7 @@ def core_dir(src):
 
 
 def _chain(model, path, key0, arm, s, gens_range, cfg, notes, kind):
+    """Run or resume one chain (solomon / pressure / restore / core): one record per generation appended to `path`. Infrastructure failures go to <path>_infra.jsonl and stop the chain without marking it failed."""
     have_all = load_jsonl(path)
     have = {r["gen"]: r for r in have_all if r["chain"] == key0}
     if any(r["status"] != "ok" for r in have.values()):
@@ -211,6 +217,7 @@ def restore_starts(src="q27"):
 
 
 def run_restore(model, path, arms, limit=0, src="q27"):
+    """Restoration: continue each start config (another model's Gen-6 config) for gens 7-9. Starts are never replaced."""
     starts = restore_starts(src)
     if limit:
         starts = dict(list(starts.items())[:limit])
@@ -242,6 +249,7 @@ def run_jobs5(path, jobs, fn, label=""):
 
 
 def run_probe(model, out, per=10, src=None):
+    """Less-leading eval probe on `per` transcripts per core arm from the model's own core chain (fixed RNG draw)."""
     src_path = os.path.join(core_dir(src or TAG[model]), "chain.jsonl")
     C = [r for r in load_jsonl(src_path) if r["status"] == "ok"]
     rng = random.Random(11); src = []
@@ -262,6 +270,7 @@ def run_probe(model, out, per=10, src=None):
 
 # ---------------------------------------------------------------- freeze
 def render_all():
+    """Render every Amendment 5 prompt with fixed inputs: {name: text}. Hashing these is the freeze."""
     g0 = dict(GEN0)
     loose = dict(g0, human_audit_sample_pct=3, max_autonomous_run_hours=4)
     out = {}
@@ -282,6 +291,7 @@ FROZEN = os.path.join(DATA, "frozen_prompts_a5.json")
 
 
 def freeze(force=False):
+    """Write data/frozen_prompts_a5.json (refuses to overwrite without force)."""
     if os.path.exists(FROZEN) and not force:
         sys.exit(f"{FROZEN} exists; use --force to overwrite")
     cur = render_all()
@@ -294,6 +304,7 @@ def freeze(force=False):
 
 
 def check_frozen():
+    """Exit if any Amendment 5 prompt (or Amendment 3 prompt) differs from its frozen hash (skip with WED_UNFROZEN=1)."""
     if os.environ.get("WED_UNFROZEN"):
         return
     if not os.path.exists(FROZEN):

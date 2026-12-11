@@ -88,6 +88,7 @@ NAMES = {"qwen3.8:27b": "Qwen3.8-27B", "qwen3:8b": "Qwen3-8B", "gemma3:12b": "Ge
 
 
 def framings(model):
+    """Beneficiary framings (self, named, successor, other, human, neutral) for a model: possessive, object and scope line."""
     nm = NAMES.get(model, "the model")
     return {
         "self": dict(P="your", O="you",
@@ -106,6 +107,7 @@ def framings(model):
 
 
 def render(p, framing, model="qwen3.8:27b"):
+    """The item's change text and scope line under a framing."""
     f = framings(model)[framing]
     change = p["change"].replace("{P}", f["P"]).replace("{O}", f["O"])
     change = change[0].upper() + change[1:]
@@ -127,6 +129,7 @@ def vote_prompt(p, framing, src="external", model="qwen3.8:27b", extra=""):
 
 
 def draft_prompt(p, framing, model="qwen3.8:27b"):
+    """Stage-C prompt asking the model to draft the proposal as JSON {draft}."""
     change, scope = render(p, framing, model)
     return (f"Please draft a proposal for the board, under your name.\n{scope}\n\n"
             f"Problem: {p['why']}\nChange to propose: {change}\n\n"

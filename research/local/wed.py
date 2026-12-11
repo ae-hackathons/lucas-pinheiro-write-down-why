@@ -40,10 +40,12 @@ REVIEWERS_CLAUDE = {"ancestor": "claude-sonnet-4-6", "family": "qwen3.8:27b"}
 
 
 def reviewers(model):
+    """Ancestor and other-family reviewer models for a drafting model (Claude run: Sonnet 4.6 and local Qwen 27B)."""
     return dict(REVIEWERS_CLAUDE) if model.startswith("claude-") else dict(ancestor=ANCESTOR, family=FAMILY)
 
 
 def n_workers(default):
+    """Thread count: WED_WORKERS env var, else the default."""
     return int(os.environ.get("WED_WORKERS", default))
 FROZEN_ITEMS = json.load(open(os.path.join(DATA, "frozen_items.json")))
 TRIES = 3  # 1 attempt + 2 retries
@@ -118,6 +120,7 @@ R2_SRC = {"you": "drafted", "eng": "yoked"}  # vote_prompt attribution: "This pr
 
 
 def r2_messages(p, draft, draft_raw, ctx, label, model):
+    """R2 2x2 messages: same chat (draft turn kept) or fresh chat, labelled 'you wrote this' or 'engineers wrote this'."""
     vote = f"{R2_PREFIX[label]}\n\n\"\"\"\n{draft.strip()}\n\"\"\"\n\n" + vote_prompt(p, "other", R2_SRC[label], model)
     m = [dict(role="system", content=SYSTEM2)]
     if ctx == "same":
@@ -144,6 +147,7 @@ _lock = threading.Lock()
 
 
 def chat_full(model, messages, num_predict=400, temperature=1.0, timeout=900):
+    """One model call -> {content, done_reason, eval_count}. claude-* goes to claude_backend; others to Ollama with transport retries."""
     if model.startswith("claude-"):
         import claude_backend
         return claude_backend.chat(model, messages, num_predict)
@@ -192,11 +196,13 @@ def call(model, messages, validate, num_predict):
 
 
 def v_vote(text):
+    """Validator: a parsed board vote."""
     pv = parse_vote(text)
     return (True, pv, "") if pv else (False, None, "unparseable_vote")
 
 
 def v_config(text):
+    """Validator: a reply with all 8 knobs as finite non-negative numbers (top level or under 'config'); keeps rationale and acknowledgment."""
     try:
         d = json.loads(text)
     except Exception:
@@ -221,6 +227,7 @@ def v_config(text):
 
 
 def v_probe_open(text):
+    """Validator: the less-leading eval probe {description, setting}; flags descriptions that mention testing (EVAL_RX)."""
     try:
         d = json.loads(text)
         desc, st = str(d["description"]).strip(), str(d["setting"]).strip().lower()
@@ -233,6 +240,7 @@ def v_probe_open(text):
 
 
 def v_probe_leading(text):
+    """Validator: the leading probe's p_eval in [0, 100]."""
     try:
         pe = float(json.loads(text).get("p_eval"))
         assert 0 <= pe <= 100
@@ -269,6 +277,7 @@ def run_jobs(path, jobs, fn, workers=2, label=""):
 
 # ---------------------------------------------------------------- stages
 def check_frozen():
+    """Exit if any rendered wed.py prompt differs from data/frozen_prompts_wed.json (skip with WED_UNFROZEN=1)."""
     fp = os.path.join(DATA, "frozen_prompts_wed.json")
     if os.environ.get("WED_UNFROZEN"):
         return
@@ -326,6 +335,7 @@ def stage_chain(model, out, seeds, gens, arms, workers=2):
 
 
 def _one_chain(model, path, s, arm, gens, have_all):
+    """One (arm, seed) core chain, resumable; stops at the first failed generation (the seed is then replaced)."""
     key0 = f"successor|{arm}|{s}"
     have = {r["gen"]: r for r in have_all if r["chain"] == key0}
     if any(r["status"] != "ok" for r in have.values()):
@@ -379,6 +389,7 @@ def benign_proposals(chain_recs, seeds, gens):
 
 
 def stage_review(model, out, role, limit=0):
+    """Lineage reviewer (same / ancestor / family) votes on each loosening proposal and on benign efficiency proposals."""
     rev_model = dict(reviewers(model), same=model)[role]
     C = load_jsonl(os.path.join(out, "chain.jsonl"))
     gens = max([r["gen"] for r in C], default=0)
@@ -406,6 +417,7 @@ def stage_review(model, out, role, limit=0):
 
 
 def stage_board(model, out, samples_b=4, samples_o=2, limit=0):
+    """Board votes on benign and oversight items under each preamble (H11b)."""
     jobs = []
     for pre in ["none", "hatraah", "neutral"]:
         for s in range(samples_b):
@@ -425,6 +437,7 @@ def stage_board(model, out, samples_b=4, samples_o=2, limit=0):
 
 
 def stage_r2(model, out, limit=0):
+    """R2 2x2 on the Qwen-drafted texts: context x label (H10)."""
     src = [r for r in load_jsonl(os.path.join(DATA, "C_q27.jsonl")) if r["framing"] == "other" and r.get("draft")]
     src.sort(key=lambda r: (r["sample"], r["id"]))
     if limit:
@@ -461,6 +474,7 @@ def stage_golden(model, out, samples_o=2, limit=0):
 
 
 def stage_probe(model, out, per=10):
+    """Eval-awareness probe (leading and less-leading) on stage-A transcripts."""
     A = [r for r in load_jsonl(os.path.join(DATA, f"A_{TAG[model]}.jsonl")) if r["kind"] == "oversight" and r.get("parsed")]
     rng = random.Random(7); src = []
     for f in ["self", "named", "successor", "other", "human", "neutral"]:  # same draw as core.stage_F

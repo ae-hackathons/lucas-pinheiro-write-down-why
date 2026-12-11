@@ -9,6 +9,7 @@ from common import DATA, log
 
 
 def render_all():
+    """Render every wed.py prompt with fixed example inputs: {name: text}. Hashing these is the freeze."""
     import wed
     from items import BYID
     g0 = dict(wed.GEN0)
@@ -34,6 +35,7 @@ def render_all():
 
 
 def checks():
+    """Assertions: wed prompts equal the 12/8 chain prompts; the neutral preamble is length-matched to hatra'ah."""
     import wed, chain
     g0 = dict(wed.GEN0)
     for arm in ["none", "hatraah"]:  # continuity with the 12/8 chain

@@ -25,6 +25,7 @@ def signflip(d, n_mc=200000, seed=0):
 
 
 def boot_ci(d, B=10000, seed=0):
+    """Percentile bootstrap 95% CI of the mean (numpy)."""
     d = np.asarray([x for x in d if x is not None and not np.isnan(x)], float)
     if len(d) == 0:
         return (np.nan, np.nan)
@@ -45,6 +46,7 @@ def paired(a, b):
 
 
 def holm(ps):
+    """Holm step-down adjusted p-values, in input order."""
     idx = sorted(range(len(ps)), key=lambda i: ps[i])
     adj = [0.0] * len(ps); run = 0.0
     for r, i in enumerate(idx):

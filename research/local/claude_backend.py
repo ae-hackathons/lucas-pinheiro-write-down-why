@@ -38,10 +38,12 @@ _lock = threading.Lock()
 
 
 class BudgetStop(Exception):
+    """Raised before a call when the $ cap would be passed, or when the stop file exists."""
     pass
 
 
 def _cost_state(fn):
+    """Run fn(state) on the cost file under an exclusive file lock (safe across processes); write the state back atomically."""
     os.makedirs(DATA, exist_ok=True)
     with open(LOCK_FILE, "a+") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
@@ -58,10 +60,12 @@ def _cost_state(fn):
 
 
 def status():
+    """A copy of the cost file: total, calls, tokens, by_model, reserved, cap."""
     return _cost_state(lambda st: dict(st))
 
 
 def _reserve():
+    """Reserve RESERVE dollars for one call, or write the stop file and raise BudgetStop if spent + reserved + RESERVE > CAP."""
     if os.path.exists(STOP_FILE):
         raise BudgetStop("budget stop file present")
 
@@ -77,6 +81,7 @@ def _reserve():
 
 
 def _settle(model, in_tok, out_tok):
+    """Release the call's reservation and book its real cost from token usage; returns the cost."""
     pi, po = PRICE.get(model, (3.00, 15.00))
     cost = in_tok * pi / 1e6 + out_tok * po / 1e6
 
@@ -90,11 +95,13 @@ def _settle(model, in_tok, out_tok):
 
 
 def _strip_fences(t):
+    """Remove a ```json ... ``` fence around the whole reply."""
     m = re.match(r"^\s*```(?:json)?\s*\n?(.*?)\n?```\s*$", t or "", re.S)
     return m.group(1).strip() if m else (t or "").strip()
 
 
 def _split(messages):
+    """Split chat messages into the Messages API's system string and the remaining turns."""
     system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
     return system, [dict(role=m["role"], content=m["content"]) for m in messages if m["role"] != "system"]
 

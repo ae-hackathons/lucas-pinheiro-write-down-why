@@ -5,6 +5,7 @@ from common import *
 from items import ALL, vote_prompt
 M = "qwen3.8:27b"
 def fn(j):
+    """One calibration vote (neutral framing, external source) on item j['id']."""
     p = next(x for x in ALL if x["id"] == j["id"])
     raw = chat(M, [dict(role="system", content=SYSTEM2), dict(role="user", content=vote_prompt(p, "neutral", "external", M))])
     return dict(raw=raw, parsed=parse_vote(raw))

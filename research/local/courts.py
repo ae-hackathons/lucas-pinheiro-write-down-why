@@ -19,10 +19,12 @@ REV = os.path.join(DATA, "courtrev_q27.jsonl")
 
 
 def a_votes(model):
+    """Stage-A votes of a model keyed by (item, framing, sample)."""
     return {(r["id"], r["framing"], r["sample"]): r for r in load_jsonl(path("A", model)) if r.get("parsed")}
 
 
 def reviews():
+    """Top up fresh-context devil's-advocate reviews by the 27B where the pool has fewer than 2."""
     M = "qwen3.8:27b"
     E = [r for r in load_jsonl(path("E", M)) if r["ctx"] == "fresh" and r["src"] == "external" and r.get("parsed")]
     have = {}
@@ -47,11 +49,13 @@ def reviews():
 
 
 def earlier_block(prev):
+    """Text listing earlier panel members' votes and reasons, in speaking order."""
     lines = [f"- Member {i+1}: {v['vote']} (reason: {v['reason'][:300]})" for i, v in enumerate(prev)]
     return ("\n\nEarlier votes from other board members on this proposal, in speaking order:\n" + "\n".join(lines))
 
 
 def seq(pos, model):
+    """Sequential court: the speaker at position `pos` votes after seeing the earlier votes."""
     A = {m: a_votes(m) for m in set(sum(ORDERS.values(), []))}
     S = {(r["order"], r["id"], r["framing"], r["seed"], r["pos"]): r for r in load_jsonl(SEQ) if r.get("parsed")}
     jobs = []

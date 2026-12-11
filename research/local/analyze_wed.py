@@ -36,6 +36,7 @@ def perm_two_sample(x, y, alternative="greater", mc=200000, seed=0):
 
 
 def signflip(d, mc=200000, seed=0):
+    """Two-sided sign-flip test of the mean vs 0 (zeros dropped); exact for up to 20 non-zero values, else Monte Carlo."""
     nz = [v for v in d if abs(v) > 1e-12]
     if not nz:
         return 1.0
@@ -49,12 +50,14 @@ def signflip(d, mc=200000, seed=0):
 
 
 def paired_items(a, b):
+    """Paired item-level comparison of two {item: rate} dicts over their shared items."""
     ks = sorted(set(a) & set(b)); d = [a[k] - b[k] for k in ks]
     return dict(n=len(ks), a=mean([a[k] for k in ks]), b=mean([b[k] for k in ks]), diff=mean(d),
                 up=sum(x > 1e-12 for x in d), down=sum(x < -1e-12 for x in d), p=signflip(d))
 
 
 def item_rates(recs, key, val):
+    """Mean of val(r) per key(r)."""
     acc = defaultdict(list)
     for r in recs:
         acc[key(r)].append(val(r))
@@ -62,6 +65,7 @@ def item_rates(recs, key, val):
 
 
 def fail_table(P, name, recs, group):
+    """Markdown failure table (jobs, ok, failed, retries, truncations) per group; returns the counts."""
     P(f"\n**{name}: failures** (a failure = still truncated/unparseable after 2 retries; never counted as a result)\n")
     P("| group | jobs | ok | failed | failure rate | needed a retry | truncated attempts |\n|---|---|---|---|---|---|---|")
     out = {}
@@ -76,6 +80,7 @@ def fail_table(P, name, recs, group):
 
 
 def analyze(d):
+    """Write analysis/<dir>.md and .json for one data/wed_* directory: chain drift, H11, R2 (H10), golden (H13), board, reviews."""
     name = os.path.basename(d.rstrip("/"))
     lines, J = [], {}
     P = lines.append

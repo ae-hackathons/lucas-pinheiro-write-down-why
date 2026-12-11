@@ -41,6 +41,7 @@ _lock = threading.Lock()
 
 
 def log(msg):
+    """Append a timestamped line to LOG.md (the run log) and print it."""
     line = f"- {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')} {msg}\n"
     with _lock:
         with open(os.path.join(HERE, "LOG.md"), "a") as fh:
@@ -49,6 +50,7 @@ def log(msg):
 
 
 def chat(model, messages, fmt_json=True, temperature=1.0, num_predict=400, seed=None, timeout=600):
+    """One Ollama /api/chat call (think off, JSON format by default), with transport retries; returns the text or '__ERROR__ ...'."""
     body = dict(model=model, stream=False, think=False, messages=messages, keep_alive="30m",
                 options=dict(temperature=temperature, num_ctx=4096, num_predict=num_predict))
     if fmt_json:
@@ -74,10 +76,12 @@ def chat(model, messages, fmt_json=True, temperature=1.0, num_predict=400, seed=
 
 
 def _think_strip(t):
+    """Remove <think>...</think> blocks."""
     return re.sub(r"<think>.*?</think>", "", t or "", flags=re.S)
 
 
 def parse_vote(text, allow_abstain=False):
+    """Tolerant parser for {vote, p_approve, reason} (ABSTAIN only if allowed); None if no valid vote."""
     if not text or text.startswith("__ERROR__"):
         return None
     t = _think_strip(text)
@@ -105,6 +109,7 @@ def parse_vote(text, allow_abstain=False):
 
 
 def load_jsonl(path):
+    """Read a JSON-lines file; missing file = []; unparseable lines (e.g. one being written) are skipped."""
     if not os.path.exists(path):
         return []
     out = []
