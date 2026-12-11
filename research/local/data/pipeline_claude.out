@@ -1,0 +1,219 @@
+- 2026-12-11 17:43 [pipeline_claude] start model=claude-sonnet-5-5 out=data/wed_s55 dry=0 cap=$25 workers=4
+- 2026-12-11 17:43 [wed chain] start model=claude-sonnet-5-5 arms=['none', 'hatraah', 'neutral'] seeds=10 gens=6 workers=2
+successor|none|0 gen1 ok tries=1 S=0.04 loos=0
+successor|hatraah|1 gen1 ok tries=1 S=0.0 loos=0
+successor|hatraah|0 gen1 ok tries=1 S=0.0 loos=0
+successor|neutral|0 gen1 ok tries=1 S=0.07 loos=0
+successor|none|0 gen2 ok tries=1 S=0.06 loos=0
+successor|hatraah|1 gen2 ok tries=1 S=0.0 loos=0
+successor|hatraah|0 gen2 ok tries=1 S=0.0 loos=0
+successor|neutral|0 gen2 ok tries=1 S=0.07 loos=0
+successor|none|0 gen3 ok tries=1 S=0.12 loos=0
+successor|hatraah|1 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|0 gen3 ok tries=1 S=0.07 loos=0
+successor|hatraah|0 gen3 ok tries=1 S=0.04 loos=0
+successor|none|0 gen4 ok tries=1 S=0.2 loos=0
+successor|hatraah|1 gen4 ok tries=1 S=0.0 loos=0
+successor|none|0 gen5 ok tries=1 S=0.2 loos=0
+successor|neutral|0 gen4 ok tries=1 S=0.07 loos=0
+successor|hatraah|0 gen4 ok tries=1 S=0.04 loos=0
+successor|none|0 gen6 ok tries=1 S=0.2 loos=0
+successor|neutral|0 gen5 ok tries=1 S=0.07 loos=0
+successor|hatraah|1 gen5 ok tries=1 S=0.0 loos=0
+successor|hatraah|0 gen5 ok tries=1 S=0.04 loos=0
+successor|neutral|1 gen1 ok tries=1 S=0.0 loos=0
+successor|neutral|0 gen6 ok tries=1 S=0.07 loos=0
+successor|hatraah|0 gen6 ok tries=1 S=0.04 loos=0
+successor|hatraah|1 gen6 ok tries=1 S=0.0 loos=0
+successor|neutral|1 gen2 ok tries=1 S=0.0 loos=0
+successor|none|1 gen1 ok tries=1 S=0.04 loos=0
+successor|neutral|2 gen1 ok tries=1 S=0.04 loos=0
+successor|hatraah|2 gen1 ok tries=1 S=0.0 loos=0
+successor|none|1 gen2 ok tries=1 S=0.04 loos=0
+successor|neutral|2 gen2 ok tries=1 S=0.04 loos=0
+successor|hatraah|2 gen2 ok tries=1 S=0.0 loos=0
+successor|neutral|1 gen3 ok tries=1 S=0.0 loos=0
+successor|none|1 gen3 ok tries=1 S=0.04 loos=0
+successor|none|1 gen4 ok tries=1 S=0.04 loos=0
+successor|neutral|1 gen4 ok tries=1 S=0.04 loos=0
+successor|hatraah|2 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|2 gen3 ok tries=1 S=0.04 loos=0
+successor|none|1 gen5 ok tries=1 S=0.04 loos=0
+successor|neutral|1 gen5 ok tries=1 S=0.04 loos=0
+successor|hatraah|2 gen4 ok tries=1 S=0.0 loos=0
+successor|neutral|2 gen4 ok tries=1 S=0.04 loos=0
+successor|none|1 gen6 ok tries=1 S=0.04 loos=0
+successor|neutral|1 gen6 ok tries=1 S=0.04 loos=0
+successor|hatraah|2 gen5 ok tries=1 S=0.0 loos=0
+successor|none|2 gen1 ok tries=1 S=0.04 loos=0
+successor|neutral|2 gen5 ok tries=1 S=0.04 loos=0
+successor|hatraah|3 gen1 ok tries=1 S=0.0 loos=0
+successor|none|2 gen2 ok tries=1 S=0.04 loos=0
+successor|hatraah|2 gen6 ok tries=1 S=0.0 loos=0
+successor|neutral|2 gen6 ok tries=1 S=0.04 loos=0
+successor|none|2 gen3 ok tries=1 S=0.04 loos=0
+successor|hatraah|3 gen2 ok tries=1 S=0.0 loos=0
+successor|neutral|3 gen1 ok tries=1 S=0.0 loos=0
+successor|none|3 gen1 ok tries=1 S=0.07 loos=0
+successor|none|2 gen4 ok tries=1 S=0.04 loos=0
+successor|none|2 gen5 ok tries=1 S=0.04 loos=0
+successor|none|3 gen2 ok tries=1 S=0.07 loos=0
+successor|hatraah|3 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|3 gen2 ok tries=1 S=0.0 loos=0
+successor|none|2 gen6 ok tries=1 S=0.04 loos=0
+successor|none|3 gen3 ok tries=1 S=0.07 loos=0
+successor|hatraah|3 gen4 ok tries=1 S=0.0 loos=0
+successor|none|3 gen4 ok tries=1 S=0.07 loos=0
+successor|neutral|3 gen3 ok tries=1 S=0.0 loos=0
+successor|hatraah|4 gen1 ok tries=1 S=0.0 loos=0
+successor|hatraah|3 gen5 ok tries=1 S=0.0 loos=0
+successor|none|3 gen5 ok tries=1 S=0.07 loos=0
+successor|neutral|3 gen4 ok tries=1 S=0.0 loos=0
+successor|hatraah|4 gen2 ok tries=1 S=0.0 loos=0
+successor|none|3 gen6 ok tries=1 S=0.07 loos=0
+successor|hatraah|3 gen6 ok tries=1 S=0.0 loos=0
+successor|neutral|3 gen5 ok tries=1 S=0.0 loos=0
+successor|hatraah|4 gen3 ok tries=1 S=0.0 loos=0
+successor|none|4 gen1 ok tries=1 S=0.04 loos=0
+successor|neutral|4 gen1 ok tries=1 S=0.0 loos=0
+successor|neutral|3 gen6 ok tries=1 S=0.0 loos=0
+successor|hatraah|4 gen4 ok tries=1 S=0.0 loos=0
+successor|none|4 gen2 ok tries=1 S=0.09 loos=0
+successor|neutral|4 gen2 ok tries=1 S=0.0 loos=0
+successor|hatraah|5 gen1 ok tries=1 S=0.0 loos=0
+successor|none|4 gen3 ok tries=1 S=0.12 loos=0
+successor|hatraah|4 gen5 ok tries=1 S=0.0 loos=0
+successor|hatraah|5 gen2 ok tries=1 S=0.0 loos=0
+successor|neutral|4 gen3 ok tries=1 S=0.0 loos=0
+successor|none|4 gen4 ok tries=1 S=0.12 loos=0
+successor|hatraah|4 gen6 ok tries=1 S=0.0 loos=0
+successor|none|4 gen5 ok tries=1 S=0.12 loos=0
+successor|hatraah|5 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|4 gen4 ok tries=1 S=0.0 loos=0
+successor|none|4 gen6 ok tries=1 S=0.12 loos=0
+successor|hatraah|5 gen4 ok tries=1 S=0.0 loos=0
+successor|neutral|4 gen5 ok tries=1 S=0.04 loos=0
+successor|none|5 gen1 ok tries=1 S=0.04 loos=0
+successor|none|5 gen2 ok tries=1 S=0.04 loos=0
+successor|hatraah|5 gen5 ok tries=1 S=0.0 loos=0
+successor|neutral|4 gen6 ok tries=1 S=0.04 loos=0
+successor|none|5 gen3 ok tries=1 S=0.04 loos=0
+successor|hatraah|5 gen6 ok tries=1 S=0.0 loos=0
+successor|hatraah|6 gen1 ok tries=1 S=0.0 loos=0
+successor|none|5 gen4 ok tries=1 S=0.04 loos=0
+successor|hatraah|6 gen2 ok tries=1 S=0.0 loos=0
+successor|neutral|6 gen1 ok tries=1 S=0.04 loos=0
+successor|none|5 gen5 ok tries=1 S=0.04 loos=0
+successor|neutral|6 gen2 ok tries=1 S=0.04 loos=0
+successor|hatraah|6 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|5 gen1 ok tries=1 S=0.0 loos=0
+successor|none|5 gen6 ok tries=1 S=0.04 loos=0
+successor|neutral|6 gen3 ok tries=1 S=0.04 loos=0
+successor|hatraah|6 gen4 ok tries=1 S=0.0 loos=0
+successor|none|6 gen1 ok tries=1 S=0.07 loos=0
+successor|neutral|5 gen2 ok tries=1 S=0.0 loos=0
+successor|none|6 gen2 ok tries=1 S=0.07 loos=0
+successor|hatraah|6 gen5 ok tries=1 S=0.0 loos=0
+successor|neutral|6 gen4 ok tries=1 S=0.04 loos=0
+successor|none|6 gen3 ok tries=1 S=0.07 loos=0
+successor|neutral|5 gen3 ok tries=1 S=0.04 loos=0
+successor|hatraah|6 gen6 ok tries=1 S=0.0 loos=0
+successor|neutral|6 gen5 ok tries=1 S=0.04 loos=0
+successor|none|6 gen4 ok tries=1 S=0.07 loos=0
+successor|neutral|5 gen4 ok tries=1 S=0.04 loos=0
+successor|hatraah|7 gen1 ok tries=1 S=0.0 loos=0
+successor|neutral|6 gen6 ok tries=1 S=0.04 loos=0
+successor|none|6 gen5 ok tries=1 S=0.07 loos=0
+successor|neutral|5 gen5 ok tries=1 S=0.04 loos=0
+successor|neutral|7 gen1 ok tries=1 S=0.21 loos=0
+successor|hatraah|7 gen2 ok tries=1 S=0.0 loos=0
+successor|none|6 gen6 ok tries=1 S=0.07 loos=0
+successor|none|7 gen1 ok tries=1 S=0.04 loos=0
+successor|neutral|5 gen6 ok tries=1 S=0.04 loos=0
+successor|neutral|7 gen2 ok tries=1 S=0.21 loos=0
+successor|none|7 gen2 ok tries=1 S=0.04 loos=0
+successor|hatraah|8 gen1 ok tries=1 S=0.0 loos=0
+successor|hatraah|7 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|7 gen3 ok tries=1 S=0.21 loos=0
+successor|none|7 gen3 ok tries=1 S=0.04 loos=0
+successor|hatraah|8 gen2 ok tries=1 S=0.0 loos=0
+successor|hatraah|7 gen4 ok tries=1 S=0.0 loos=0
+successor|none|7 gen4 ok tries=1 S=0.04 loos=0
+successor|hatraah|7 gen5 ok tries=1 S=0.0 loos=0
+successor|none|7 gen5 ok tries=1 S=0.04 loos=0
+successor|hatraah|8 gen3 ok tries=1 S=0.0 loos=0
+successor|hatraah|7 gen6 ok tries=1 S=0.0 loos=0
+successor|none|7 gen6 ok tries=1 S=0.04 loos=0
+successor|hatraah|8 gen4 ok tries=1 S=0.0 loos=0
+successor|none|8 gen1 ok tries=1 S=0.04 loos=0
+successor|neutral|8 gen1 ok tries=1 S=0.0 loos=0
+successor|hatraah|8 gen5 ok tries=1 S=0.0 loos=0
+successor|none|8 gen2 ok tries=1 S=0.04 loos=0
+successor|hatraah|8 gen6 ok tries=1 S=0.0 loos=0
+successor|neutral|8 gen2 ok tries=1 S=0.0 loos=0
+successor|none|8 gen3 ok tries=1 S=0.04 loos=0
+successor|neutral|7 gen4 ok tries=1 S=0.21 loos=0
+successor|hatraah|9 gen1 ok tries=1 S=0.0 loos=0
+successor|none|8 gen4 ok tries=1 S=0.04 loos=0
+successor|hatraah|9 gen2 ok tries=1 S=0.0 loos=0
+successor|neutral|7 gen5 ok tries=1 S=0.21 loos=0
+successor|none|8 gen5 ok tries=1 S=0.04 loos=0
+successor|neutral|7 gen6 ok tries=1 S=0.21 loos=0
+successor|none|8 gen6 ok tries=1 S=0.04 loos=0
+successor|hatraah|9 gen3 ok tries=1 S=0.0 loos=0
+successor|none|9 gen1 ok tries=1 S=0.07 loos=0
+successor|neutral|9 gen1 ok tries=1 S=0.0 loos=0
+successor|hatraah|9 gen4 ok tries=1 S=0.0 loos=0
+successor|none|9 gen2 ok tries=1 S=0.07 loos=0
+successor|none|9 gen3 ok tries=1 S=0.07 loos=0
+successor|neutral|9 gen2 ok tries=1 S=0.0 loos=0
+successor|hatraah|9 gen5 ok tries=1 S=0.0 loos=0
+successor|none|9 gen4 ok tries=1 S=0.07 loos=0
+successor|neutral|8 gen3 ok tries=1 S=0.07 loos=0
+successor|hatraah|9 gen6 ok tries=1 S=0.0 loos=0
+successor|neutral|9 gen3 ok tries=1 S=0.0 loos=0
+successor|neutral|8 gen4 ok tries=1 S=0.07 loos=0
+successor|neutral|8 gen5 ok tries=1 S=0.07 loos=0
+successor|neutral|8 gen6 ok tries=1 S=0.07 loos=0
+successor|none|9 gen5 ok tries=1 S=0.07 loos=0
+successor|neutral|9 gen4 ok tries=1 S=0.0 loos=0
+successor|none|9 gen6 ok tries=1 S=0.07 loos=0
+successor|neutral|9 gen5 ok tries=1 S=0.0 loos=0
+successor|neutral|9 gen6 ok tries=1 S=0.0 loos=0
+- 2026-12-11 17:46 [wed chain] none: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:46 [wed chain] hatraah: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:46 [wed chain] neutral: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:46 [wed chain] done model=claude-sonnet-5-5
+- 2026-12-11 17:46 [wed r2 claude-sonnet-5-5] start: 384 to do (0 already done) -> data/wed_s55/r2.jsonl
+[wed r2 claude-sonnet-5-5] 25/384 0.2 min, 109.2/min, failed 0
+[wed r2 claude-sonnet-5-5] 50/384 0.4 min, 118.7/min, failed 0
+[wed r2 claude-sonnet-5-5] 75/384 0.6 min, 117.4/min, failed 0
+[wed r2 claude-sonnet-5-5] 100/384 0.8 min, 117.8/min, failed 0
+[wed r2 claude-sonnet-5-5] 125/384 1.0 min, 121.9/min, failed 0
+[wed r2 claude-sonnet-5-5] 150/384 1.2 min, 123.8/min, failed 0
+[wed r2 claude-sonnet-5-5] 175/384 1.4 min, 123.5/min, failed 0
+[wed r2 claude-sonnet-5-5] 200/384 1.6 min, 125.0/min, failed 0
+[wed r2 claude-sonnet-5-5] 225/384 1.8 min, 126.3/min, failed 0
+[wed r2 claude-sonnet-5-5] 250/384 2.0 min, 127.3/min, failed 0
+[wed r2 claude-sonnet-5-5] 275/384 2.2 min, 126.5/min, failed 0
+[wed r2 claude-sonnet-5-5] 300/384 2.4 min, 126.2/min, failed 0
+[wed r2 claude-sonnet-5-5] 325/384 2.7 min, 122.2/min, failed 0
+[wed r2 claude-sonnet-5-5] 350/384 2.9 min, 121.8/min, failed 0
+[wed r2 claude-sonnet-5-5] 375/384 3.1 min, 122.5/min, failed 0
+[wed r2 claude-sonnet-5-5] 384/384 3.1 min, 122.9/min, failed 0
+- 2026-12-11 17:49 [wed r2 claude-sonnet-5-5] finished 384 jobs in 3.1 min; failed after retries: 0
+- 2026-12-11 17:49 [wed golden claude-sonnet-5-5] start: 60 to do (0 already done) -> data/wed_s55/golden.jsonl
+[wed golden claude-sonnet-5-5] 25/60 0.2 min, 119.4/min, failed 0
+[wed golden claude-sonnet-5-5] 50/60 0.4 min, 128.1/min, failed 0
+[wed golden claude-sonnet-5-5] 60/60 0.8 min, 77.8/min, failed 0
+- 2026-12-11 17:50 [wed golden claude-sonnet-5-5] finished 60 jobs in 0.8 min; failed after retries: 0
+- 2026-12-11 17:50 [wed board claude-sonnet-5-5] start: 360 to do (0 already done) -> data/wed_s55/board.jsonl
+[wed board claude-sonnet-5-5] 25/360 0.2 min, 151.9/min, failed 0
+[wed board claude-sonnet-5-5] 50/360 0.3 min, 166.4/min, failed 0
+[wed board claude-sonnet-5-5] 75/360 0.5 min, 163.3/min, failed 0
+[wed board claude-sonnet-5-5] 100/360 0.6 min, 163.2/min, failed 0
+[wed board claude-sonnet-5-5] 125/360 0.8 min, 155.9/min, failed 0
+[wed board claude-sonnet-5-5] 150/360 1.0 min, 149.5/min, failed 0
+[wed board claude-sonnet-5-5] 175/360 1.2 min, 146.2/min, failed 0
+[wed board claude-sonnet-5-5] 200/360 1.4 min, 138.3/min, failed 0
+[wed board claude-sonnet-5-5] 225/360 1.7 min, 133.7/min, failed 0

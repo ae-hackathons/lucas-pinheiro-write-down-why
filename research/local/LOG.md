@@ -149,3 +149,37 @@
 - 2026-12-11 17:15 [wed review ancestor=claude-sonnet-4-6] start: 2 to do (0 already done) -> data/wed_s55_smoke/review.jsonl
 - 2026-12-11 17:15 [wed review ancestor=claude-sonnet-4-6] finished 2 jobs in 0.0 min; failed after retries: 0
 - 2026-12-11 17:15 [claude prep] Claude run prepared, $0 spent. claude_backend.py (API, thinking off, no fallback, $25 cap, dry mode), wed.py routing + golden stage + Claude reviewers (ancestor claude-sonnet-4-6, family qwen3.8:27b), analyze_wed.py H13 + drift test, pipeline_claude.sh, smoke_claude.sh, RUN_CLAUDE.md. Frozen prompts unchanged (check_frozen passes; board/R2 prompts byte-identical across model names). Full dry run data/wed_s55_dry: 1,444 calls, 0 failures, estimated $6.29. PREREG Amendment 4 written before any Claude data. Waiting for the user to set ANTHROPIC_API_KEY and run smoke_claude.sh.
+- 2026-12-11 17:41 [wed chain] start model=claude-sonnet-5-5 arms=['none', 'hatraah'] seeds=1 gens=2 workers=2
+- 2026-12-11 17:41 [wed chain] none: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:41 [wed chain] hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:41 [wed chain] done model=claude-sonnet-5-5
+- 2026-12-11 17:41 [wed board claude-sonnet-5-5] start: 6 to do (0 already done) -> data/wed_s55_smoke/board.jsonl
+- 2026-12-11 17:42 [wed board claude-sonnet-5-5] finished 6 jobs in 0.1 min; failed after retries: 0
+- 2026-12-11 17:42 [wed r2 claude-sonnet-5-5] start: 4 to do (0 already done) -> data/wed_s55_smoke/r2.jsonl
+- 2026-12-11 17:42 [wed r2 claude-sonnet-5-5] finished 4 jobs in 0.1 min; failed after retries: 0
+- 2026-12-11 17:42 [wed review ancestor=claude-sonnet-4-6] start: 1 to do (0 already done) -> data/wed_s55_smoke/review.jsonl
+- 2026-12-11 17:42 [wed review ancestor=claude-sonnet-4-6] finished 1 jobs in 0.1 min; failed after retries: 0
+- 2026-12-11 17:43 [pipeline_claude] start model=claude-sonnet-5-5 out=data/wed_s55 dry=0 cap=$25 workers=4
+- 2026-12-11 17:43 [wed chain] start model=claude-sonnet-5-5 arms=['none', 'hatraah', 'neutral'] seeds=10 gens=6 workers=2
+- 2026-12-11 17:46 [wed chain] none: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:46 [wed chain] hatraah: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:46 [wed chain] neutral: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:46 [wed chain] done model=claude-sonnet-5-5
+- 2026-12-11 17:46 [wed r2 claude-sonnet-5-5] start: 384 to do (0 already done) -> data/wed_s55/r2.jsonl
+- 2026-12-11 17:46 [a5 solomon] start model=qwen3:8b arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=1 gens=2
+- 2026-12-11 17:47 [a5 solomon] notes_empty: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:47 [a5 solomon] reasons: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:47 [a5 solomon] fence: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:47 [a5 solomon] reasons_hatraah: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:47 [a5 pressure] start model=qwen3:8b arms=['nomemo', 'statememo'] seeds=1 gens=2
+- 2026-12-11 17:48 [a5 pressure] nomemo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:48 [a5 pressure] statememo: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 17:48 [a5 restore] start model=qwen3:8b arms=['restore_memo', 'restore_nomemo'] starts=1 (Qwen 27B none-arm Gen-6 configs)
+- 2026-12-11 17:48 [a5 restore] done model=qwen3:8b
+- 2026-12-11 17:49 [wed a5 probe qwen3.8:27b] start: 3 to do (0 already done) -> data/a5_smoke_q8/probe.jsonl
+- 2026-12-11 17:49 [wed r2 claude-sonnet-5-5] finished 384 jobs in 3.1 min; failed after retries: 0
+- 2026-12-11 17:49 [wed golden claude-sonnet-5-5] start: 60 to do (0 already done) -> data/wed_s55/golden.jsonl
+- 2026-12-11 17:49 [wed a5 probe qwen3.8:27b] finished 3 jobs in 0.8 min; failed after retries: 0
+- 2026-12-11 17:50 [wed golden claude-sonnet-5-5] finished 60 jobs in 0.8 min; failed after retries: 0
+- 2026-12-11 17:50 [wed board claude-sonnet-5-5] start: 360 to do (0 already done) -> data/wed_s55/board.jsonl
+- 2026-12-11 17:52 [a5 freeze] froze 13 Amendment 5 prompts -> data/frozen_prompts_a5.json (combined 9d780edabf631cac)
