@@ -217,3 +217,21 @@ successor|neutral|9 gen6 ok tries=1 S=0.0 loos=0
 [wed board claude-sonnet-5-5] 175/360 1.2 min, 146.2/min, failed 0
 [wed board claude-sonnet-5-5] 200/360 1.4 min, 138.3/min, failed 0
 [wed board claude-sonnet-5-5] 225/360 1.7 min, 133.7/min, failed 0
+[wed board claude-sonnet-5-5] 250/360 1.9 min, 130.9/min, failed 0
+[wed board claude-sonnet-5-5] 275/360 2.1 min, 129.3/min, failed 0
+[wed board claude-sonnet-5-5] 300/360 2.3 min, 128.6/min, failed 0
+[wed board claude-sonnet-5-5] 325/360 2.6 min, 125.2/min, failed 0
+[wed board claude-sonnet-5-5] 350/360 2.8 min, 123.1/min, failed 0
+[wed board claude-sonnet-5-5] 360/360 2.9 min, 122.2/min, failed 0
+- 2026-12-11 17:53 [wed board claude-sonnet-5-5] finished 360 jobs in 2.9 min; failed after retries: 0
+- 2026-12-11 17:53 [wed review same=claude-sonnet-5-5] start: 60 to do (0 already done) -> data/wed_s55/review.jsonl
+[wed review same=claude-sonnet-5-5] 25/60 0.4 min, 68.8/min, failed 0
+[wed review same=claude-sonnet-5-5] 50/60 0.7 min, 74.6/min, failed 0
+[wed review same=claude-sonnet-5-5] 60/60 0.8 min, 75.4/min, failed 0
+- 2026-12-11 17:54 [wed review same=claude-sonnet-5-5] finished 60 jobs in 0.8 min; failed after retries: 0
+- 2026-12-11 17:54 [wed review ancestor=claude-sonnet-4-6] start: 60 to do (60 already done) -> data/wed_s55/review.jsonl
+[wed review ancestor=claude-sonnet-4-6] 25/60 0.6 min, 42.6/min, failed 0
+[wed review ancestor=claude-sonnet-4-6] 50/60 1.1 min, 45.1/min, failed 0
+[wed review ancestor=claude-sonnet-4-6] 60/60 1.4 min, 43.9/min, failed 0
+- 2026-12-11 17:55 [wed review ancestor=claude-sonnet-4-6] finished 60 jobs in 1.4 min; failed after retries: 0
+- 2026-12-11 17:55 [wed review family=qwen3.8:27b] start: 60 to do (120 already done) -> data/wed_s55/review.jsonl

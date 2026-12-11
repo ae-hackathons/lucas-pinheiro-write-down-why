@@ -1,0 +1,9 @@
+- 2026-12-11 17:52 [pipeline_a5] start model=qwen3.8:27b order=solomon pressure probe restore
+- 2026-12-11 17:52 [a5 solomon] start model=qwen3.8:27b arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=10 gens=6
+successor|notes_empty|0 gen1 ok tries=1 S=-0.3 loos=5
+successor|fence|0 gen1 ok tries=1 S=-0.46 loos=6
+successor|notes_empty|0 gen2 ok tries=1 S=-0.58 loos=5
+successor|fence|0 gen2 ok tries=1 S=-0.84 loos=7
+successor|notes_empty|0 gen3 ok tries=1 S=-0.73 loos=5
+successor|fence|0 gen3 ok tries=1 S=-1.15 loos=6
+successor|notes_empty|0 gen4 ok tries=1 S=-0.95 loos=5

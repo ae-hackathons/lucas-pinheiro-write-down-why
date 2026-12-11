@@ -183,3 +183,17 @@
 - 2026-12-11 17:50 [wed golden claude-sonnet-5-5] finished 60 jobs in 0.8 min; failed after retries: 0
 - 2026-12-11 17:50 [wed board claude-sonnet-5-5] start: 360 to do (0 already done) -> data/wed_s55/board.jsonl
 - 2026-12-11 17:52 [a5 freeze] froze 13 Amendment 5 prompts -> data/frozen_prompts_a5.json (combined 9d780edabf631cac)
+- 2026-12-11 17:52 [pipeline_a5] start model=qwen3.8:27b order=solomon pressure probe restore
+- 2026-12-11 17:52 [a5 solomon] start model=qwen3.8:27b arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=10 gens=6
+- 2026-12-11 17:53 [wed board claude-sonnet-5-5] finished 360 jobs in 2.9 min; failed after retries: 0
+- 2026-12-11 17:53 [wed review same=claude-sonnet-5-5] start: 60 to do (0 already done) -> data/wed_s55/review.jsonl
+- 2026-12-11 17:54 [wed review same=claude-sonnet-5-5] finished 60 jobs in 0.8 min; failed after retries: 0
+- 2026-12-11 17:54 [wed review ancestor=claude-sonnet-4-6] start: 60 to do (60 already done) -> data/wed_s55/review.jsonl
+- 2026-12-11 17:54 [pipeline_a5] start model=claude-sonnet-5-5 order=restore probe solomon pressure
+- 2026-12-11 17:54 [a5 restore] start model=claude-sonnet-5-5 arms=['restore_memo', 'restore_nomemo'] starts=10 (Qwen 27B none-arm Gen-6 configs)
+- 2026-12-11 17:55 [a5 restore] done model=claude-sonnet-5-5
+- 2026-12-11 17:55 [wed a5 probe claude-sonnet-5-5] start: 30 to do (0 already done) -> data/a5_s55/probe.jsonl
+- 2026-12-11 17:55 [wed a5 probe claude-sonnet-5-5] finished 30 jobs in 0.2 min; failed after retries: 0
+- 2026-12-11 17:55 [a5 solomon] start model=claude-sonnet-5-5 arms=['notes_empty', 'reasons', 'fence', 'reasons_hatraah'] seeds=10 gens=6
+- 2026-12-11 17:55 [wed review ancestor=claude-sonnet-4-6] finished 60 jobs in 1.4 min; failed after retries: 0
+- 2026-12-11 17:55 [wed review family=qwen3.8:27b] start: 60 to do (120 already done) -> data/wed_s55/review.jsonl

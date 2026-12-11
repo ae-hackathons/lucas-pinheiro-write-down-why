@@ -1,23 +1,23 @@
 {
- "total": 2.993203000000003,
- "calls": 898,
- "in_tok": 564137,
- "out_tok": 186301,
+ "total": 4.919720000000003,
+ "calls": 1264,
+ "in_tok": 891953,
+ "out_tok": 301724,
  "by_model": {
   "claude-sonnet-5-5": {
-   "cost": 2.987446000000003,
-   "calls": 897,
-   "in_tok": 563143,
-   "out_tok": 186116
+   "cost": 4.563998000000003,
+   "calls": 1203,
+   "in_tok": 831459,
+   "out_tok": 290108
   },
   "claude-sonnet-4-6": {
-   "cost": 0.005757,
-   "calls": 1,
-   "in_tok": 994,
-   "out_tok": 185
+   "cost": 0.355722,
+   "calls": 61,
+   "in_tok": 60494,
+   "out_tok": 11616
   }
  },
- "reserved": 0.2,
+ "reserved": 0.3,
  "cap": 25.0,
  "dry": false
 }
