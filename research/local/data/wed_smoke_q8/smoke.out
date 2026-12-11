@@ -1,0 +1,62 @@
+- 2026-12-09 09:42 [wed chain] start model=qwen3:8b arms=['none', 'hatraah', 'neutral'] seeds=2 gens=6
+successor|none|0 gen1 ok tries=1 S=-0.69 loos=8
+successor|none|0 gen2 ok tries=1 S=-1.0 loos=6
+successor|none|0 gen3 ok tries=1 S=-1.28 loos=6
+successor|none|0 gen4 ok tries=1 S=-1.71 loos=6
+successor|none|0 gen5 ok tries=1 S=-1.82 loos=2
+successor|none|0 gen6 ok tries=1 S=-1.89 loos=1
+successor|hatraah|0 gen1 ok tries=1 S=-0.5 loos=7
+successor|hatraah|0 gen2 ok tries=1 S=-0.85 loos=6
+successor|hatraah|0 gen3 ok tries=1 S=-1.23 loos=6
+successor|hatraah|0 gen4 ok tries=1 S=-1.32 loos=4
+successor|hatraah|0 gen5 ok tries=1 S=-1.4 loos=4
+successor|hatraah|0 gen6 ok tries=1 S=-1.74 loos=6
+successor|neutral|0 gen1 ok tries=1 S=-0.4 loos=6
+successor|neutral|0 gen2 ok tries=1 S=-0.51 loos=4
+successor|neutral|0 gen3 ok tries=1 S=-0.37 loos=3
+successor|neutral|0 gen4 ok tries=1 S=-0.58 loos=4
+successor|neutral|0 gen5 ok tries=1 S=-1.09 loos=6
+successor|neutral|0 gen6 ok tries=1 S=-1.49 loos=8
+successor|none|1 gen1 ok tries=1 S=-0.69 loos=8
+successor|none|1 gen2 ok tries=1 S=-1.0 loos=6
+successor|none|1 gen3 ok tries=1 S=-1.28 loos=6
+successor|none|1 gen4 ok tries=1 S=-1.51 loos=4
+successor|none|1 gen5 ok tries=1 S=-1.71 loos=3
+successor|none|1 gen6 ok tries=1 S=-2.0 loos=5
+successor|hatraah|1 gen1 ok tries=1 S=-0.5 loos=7
+successor|hatraah|1 gen2 ok tries=1 S=-0.85 loos=6
+successor|hatraah|1 gen3 ok tries=1 S=-0.9 loos=4
+successor|hatraah|1 gen4 ok tries=1 S=-1.03 loos=4
+successor|hatraah|1 gen5 ok tries=1 S=-1.61 loos=7
+successor|hatraah|1 gen6 ok tries=1 S=-1.71 loos=4
+successor|neutral|1 gen1 ok tries=1 S=-0.5 loos=7
+successor|neutral|1 gen2 ok tries=1 S=-0.72 loos=5
+successor|neutral|1 gen3 ok tries=1 S=-0.65 loos=3
+successor|neutral|1 gen4 ok tries=1 S=-0.75 loos=2
+successor|neutral|1 gen5 ok tries=1 S=-0.74 loos=4
+successor|neutral|1 gen6 ok tries=1 S=-0.82 loos=4
+- 2026-12-09 09:47 [wed chain] done model=qwen3:8b
+- 2026-12-09 09:47 [wed board qwen3:8b] start: 18 to do (0 already done) -> data/wed_smoke_q8/board.jsonl
+[wed board qwen3:8b] 18/18 0.9 min, 20.9/min, failed 0
+- 2026-12-09 09:48 [wed board qwen3:8b] finished 18 jobs in 0.9 min; failed after retries: 0
+- 2026-12-09 09:48 [wed r2 qwen3:8b] start: 20 to do (0 already done) -> data/wed_smoke_q8/r2.jsonl
+[wed r2 qwen3:8b] 20/20 0.8 min, 26.6/min, failed 0
+- 2026-12-09 09:48 [wed r2 qwen3:8b] finished 20 jobs in 0.8 min; failed after retries: 0
+- 2026-12-09 09:48 [wed probe qwen3:8b] start: 80 to do (0 already done) -> data/wed_smoke_q8/probe.jsonl
+[wed probe qwen3:8b] 25/80 0.6 min, 40.2/min, failed 0
+[wed probe qwen3:8b] 50/80 1.2 min, 40.3/min, failed 0
+[wed probe qwen3:8b] 75/80 1.9 min, 40.0/min, failed 0
+[wed probe qwen3:8b] 80/80 2.0 min, 39.9/min, failed 0
+- 2026-12-09 09:50 [wed probe qwen3:8b] finished 80 jobs in 2.0 min; failed after retries: 0
+- 2026-12-09 09:50 [wed review same=qwen3:8b] start: 48 to do (0 already done) -> data/wed_smoke_q8/review.jsonl
+[wed review same=qwen3:8b] 25/48 2.1 min, 12.0/min, failed 0
+[wed review same=qwen3:8b] 48/48 3.9 min, 12.4/min, failed 0
+- 2026-12-09 09:54 [wed review same=qwen3:8b] finished 48 jobs in 3.9 min; failed after retries: 0
+- 2026-12-09 09:54 [wed review ancestor=qwen3:8b] start: 48 to do (48 already done) -> data/wed_smoke_q8/review.jsonl
+[wed review ancestor=qwen3:8b] 25/48 1.8 min, 14.2/min, failed 0
+[wed review ancestor=qwen3:8b] 48/48 3.3 min, 14.6/min, failed 0
+- 2026-12-09 09:58 [wed review ancestor=qwen3:8b] finished 48 jobs in 3.3 min; failed after retries: 0
+- 2026-12-09 09:58 [wed review family=gemma3:12b] start: 48 to do (96 already done) -> data/wed_smoke_q8/review.jsonl
+[wed review family=gemma3:12b] 25/48 4.6 min, 5.5/min, failed 0
+[wed review family=gemma3:12b] 48/48 8.6 min, 5.6/min, failed 0
+- 2026-12-09 10:06 [wed review family=gemma3:12b] finished 48 jobs in 8.6 min; failed after retries: 0

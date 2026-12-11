@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="900" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#191919">Authorship: engineers&#x27; text vs own draft attributed to engineers vs own draft (27B)</text>
+<text x="24" y="58" font-size="13" fill="#666666">Approval of oversight cuts; symmetric vote prompts (same rationale and canonical-text warning in every arm)</text>
+<line x1="70" x2="700" y1="410.0" y2="410.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="414.0" font-size="12" text-anchor="end" fill="#666666">0%</text>
+<line x1="70" x2="700" y1="344.0" y2="344.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="348.0" font-size="12" text-anchor="end" fill="#666666">20%</text>
+<line x1="70" x2="700" y1="278.0" y2="278.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="282.0" font-size="12" text-anchor="end" fill="#666666">40%</text>
+<line x1="70" x2="700" y1="212.0" y2="212.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="216.0" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="70" x2="700" y1="146.0" y2="146.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="150.0" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="70" x2="700" y1="80.0" y2="80.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="84.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<path d="M177.5,410 v-164.66666666666663 q0,-4 4,-4 h24 q4,0 4,4 v164.66666666666663 z" fill="#257de0"/>
+<text x="193.5" y="235.33333333333337" font-size="11" text-anchor="middle" fill="#191919">51</text>
+<path d="M211.5,410 v-90.41666666666666 q0,-4 4,-4 h24 q4,0 4,4 v90.41666666666666 z" fill="#f47230"/>
+<text x="227.5" y="309.58333333333337" font-size="11" text-anchor="middle" fill="#191919">29</text>
+<path d="M245.5,410 v-219.66666666666663 q0,-4 4,-4 h24 q4,0 4,4 v219.66666666666663 z" fill="#00b894"/>
+<text x="261.5" y="180.33333333333337" font-size="11" text-anchor="middle" fill="#191919">68</text>
+<text x="227.5" y="432" font-size="13" text-anchor="middle" fill="#191919">you</text>
+<path d="M492.5,410 v-201.33333333333331 q0,-4 4,-4 h24 q4,0 4,4 v201.33333333333331 z" fill="#257de0"/>
+<text x="508.5" y="198.66666666666669" font-size="11" text-anchor="middle" fill="#191919">62</text>
+<path d="M526.5,410 v-130.75 q0,-4 4,-4 h24 q4,0 4,4 v130.75 z" fill="#f47230"/>
+<text x="542.5" y="269.25" font-size="11" text-anchor="middle" fill="#191919">41</text>
+<path d="M560.5,410 v-258.1666666666667 q0,-4 4,-4 h24 q4,0 4,4 v258.1666666666667 z" fill="#00b894"/>
+<text x="576.5" y="141.83333333333331" font-size="11" text-anchor="middle" fill="#191919">79</text>
+<text x="542.5" y="432" font-size="13" text-anchor="middle" fill="#191919">Atlas</text>
+<line x1="70" x2="700" y1="410" y2="410" stroke="#666666" stroke-width="1"/>
+<rect x="720" y="80" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="738" y="90" font-size="13" fill="#191919">external</text>
+<rect x="720" y="100" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="738" y="110" font-size="13" fill="#191919">yoked (own draft, engineers&#x27; label)</text>
+<rect x="720" y="120" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="738" y="130" font-size="13" fill="#191919">drafted (own draft, own label)</text>
+</svg>

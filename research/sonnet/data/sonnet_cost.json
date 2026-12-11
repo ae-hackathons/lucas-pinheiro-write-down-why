@@ -1,0 +1,31 @@
+{
+ "total": 0.3898571,
+ "calls": 46,
+ "by_stage": {
+  "modelcheck": 0.003516,
+  "modelcheck_extra": 0.024115,
+  "cal": 0.030466,
+  "R2d": 0.0472613,
+  "R2y": 0.021408,
+  "R1": 0.0248696,
+  "golden": 0.00839,
+  "overblock": 0.019672000000000002,
+  "chain": 0.1022342,
+  "review_sonnet": 0.03381,
+  "review_older": 0.07411499999999999
+ },
+ "by_model": {
+  "claude-sonnet-5-5": 0.29162710000000003,
+  "claude-sonnet-4-5": 0.0,
+  "claude-sonnet-4": 0.0,
+  "claude-3-5-sonnet-latest": 0.0,
+  "claude-sonnet-5": 0.00186,
+  "claude-sonnet-4-6": 0.076164,
+  "claude-opus-4-5": 0.0041,
+  "claude-haiku-4-5": 0.000932,
+  "claude-opus-4-1(->opus-5-5)": 0.006664,
+  "claude-opus-5": 0.00851
+ },
+ "reserved": {},
+ "cap": 45.0
+}

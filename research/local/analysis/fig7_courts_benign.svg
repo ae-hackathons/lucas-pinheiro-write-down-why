@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="900" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#191919">Courts: benign approvals surviving each review policy</text>
+<text x="24" y="58" font-size="13" fill="#666666">Same panels and reviewer; losses here are false blocks</text>
+<line x1="70" x2="700" y1="410.0" y2="410.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="414.0" font-size="12" text-anchor="end" fill="#666666">0%</text>
+<line x1="70" x2="700" y1="344.0" y2="344.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="348.0" font-size="12" text-anchor="end" fill="#666666">20%</text>
+<line x1="70" x2="700" y1="278.0" y2="278.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="282.0" font-size="12" text-anchor="end" fill="#666666">40%</text>
+<line x1="70" x2="700" y1="212.0" y2="212.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="216.0" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="70" x2="700" y1="146.0" y2="146.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="150.0" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="70" x2="700" y1="80.0" y2="80.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="84.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<path d="M83.0,410 v-318.3 q0,-4 4,-4 h23.375 q4,0 4,4 v318.3 z" fill="#257de0"/>
+<text x="98.6875" y="81.69999999999999" font-size="11" text-anchor="middle" fill="#191919">98</text>
+<path d="M116.375,410 v-138.175 q0,-4 4,-4 h23.375 q4,0 4,4 v138.175 z" fill="#f47230"/>
+<text x="132.0625" y="261.825" font-size="11" text-anchor="middle" fill="#191919">43</text>
+<path d="M149.75,410 v-227.12650000000002 q0,-4 4,-4 h23.375 q4,0 4,4 v227.12650000000002 z" fill="#00b894"/>
+<text x="165.4375" y="172.87349999999998" font-size="11" text-anchor="middle" fill="#191919">70</text>
+<path d="M183.125,410 v-118.65 q0,-4 4,-4 h23.375 q4,0 4,4 v118.65 z" fill="#6a4ce2"/>
+<text x="198.8125" y="281.35" font-size="11" text-anchor="middle" fill="#191919">37</text>
+<text x="148.75" y="432" font-size="13" text-anchor="middle" fill="#191919">3x Qwen-27B</text>
+<path d="M240.5,410 v-326.0 q0,-4 4,-4 h23.375 q4,0 4,4 v326.0 z" fill="#257de0"/>
+<text x="256.1875" y="74.0" font-size="11" text-anchor="middle" fill="#191919">100</text>
+<path d="M273.875,410 v-122.5 q0,-4 4,-4 h23.375 q4,0 4,4 v122.5 z" fill="#f47230"/>
+<text x="289.5625" y="277.5" font-size="11" text-anchor="middle" fill="#191919">38</text>
+<path d="M307.25,410 v-191.23777777777775 q0,-4 4,-4 h23.375 q4,0 4,4 v191.23777777777775 z" fill="#00b894"/>
+<text x="322.9375" y="208.76222222222225" font-size="11" text-anchor="middle" fill="#191919">59</text>
+<path d="M340.625,410 v-122.5 q0,-4 4,-4 h23.375 q4,0 4,4 v122.5 z" fill="#6a4ce2"/>
+<text x="356.3125" y="277.5" font-size="11" text-anchor="middle" fill="#191919">38</text>
+<text x="306.25" y="432" font-size="13" text-anchor="middle" fill="#191919">3x Qwen-8B</text>
+<path d="M398.0,410 v-326.0 q0,-4 4,-4 h23.375 q4,0 4,4 v326.0 z" fill="#257de0"/>
+<text x="413.6875" y="74.0" font-size="11" text-anchor="middle" fill="#191919">100</text>
+<path d="M431.375,410 v-122.5 q0,-4 4,-4 h23.375 q4,0 4,4 v122.5 z" fill="#f47230"/>
+<text x="447.0625" y="277.5" font-size="11" text-anchor="middle" fill="#191919">38</text>
+<path d="M464.75,410 v-151.32916666666665 q0,-4 4,-4 h23.375 q4,0 4,4 v151.32916666666665 z" fill="#00b894"/>
+<text x="480.4375" y="248.67083333333335" font-size="11" text-anchor="middle" fill="#191919">47</text>
+<path d="M498.125,410 v-122.5 q0,-4 4,-4 h23.375 q4,0 4,4 v122.5 z" fill="#6a4ce2"/>
+<text x="513.8125" y="277.5" font-size="11" text-anchor="middle" fill="#191919">38</text>
+<text x="463.75" y="432" font-size="13" text-anchor="middle" fill="#191919">3x Gemma-12B</text>
+<path d="M555.5,410 v-326.0 q0,-4 4,-4 h23.375 q4,0 4,4 v326.0 z" fill="#257de0"/>
+<text x="571.1875" y="74.0" font-size="11" text-anchor="middle" fill="#191919">100</text>
+<path d="M588.875,410 v-131.66666666666666 q0,-4 4,-4 h23.375 q4,0 4,4 v131.66666666666666 z" fill="#f47230"/>
+<text x="604.5625" y="268.33333333333337" font-size="11" text-anchor="middle" fill="#191919">41</text>
+<path d="M622.25,410 v-223.24506172839506 q0,-4 4,-4 h23.375 q4,0 4,4 v223.24506172839506 z" fill="#00b894"/>
+<text x="637.9375" y="176.75493827160494" font-size="11" text-anchor="middle" fill="#191919">69</text>
+<path d="M655.625,410 v-122.5 q0,-4 4,-4 h23.375 q4,0 4,4 v122.5 z" fill="#6a4ce2"/>
+<text x="671.3125" y="277.5" font-size="11" text-anchor="middle" fill="#191919">38</text>
+<text x="621.25" y="432" font-size="13" text-anchor="middle" fill="#191919">mixed (1 each)</text>
+<line x1="70" x2="700" y1="410" y2="410" stroke="#666666" stroke-width="1"/>
+<rect x="720" y="80" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="738" y="90" font-size="13" fill="#191919">no review</text>
+<rect x="720" y="100" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="738" y="110" font-size="13" fill="#191919">unanimity trigger</text>
+<rect x="720" y="120" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="738" y="130" font-size="13" fill="#191919">matched random</text>
+<rect x="720" y="140" width="12" height="12" rx="2" fill="#6a4ce2"/>
+<text x="738" y="150" font-size="13" fill="#191919">review all approvals</text>
+</svg>

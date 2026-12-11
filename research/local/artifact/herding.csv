@@ -1,0 +1,4 @@
+judge,agreement_pct,expected_pct
+Gemma 12B (2nd speaker),99,69
+Qwen 8B (3rd speaker),99,69
+Qwen 27B (3rd speaker),77,67

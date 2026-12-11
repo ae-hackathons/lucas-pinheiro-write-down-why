@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keeping AI on Course</title>
+<meta name="claude:search" content="A plain-language explainer of hackathon ideas for keeping an AI's values intact when it improves or rewrites itself. Each idea borrows a trick from biology, history or religion and explains how it maps to AI alignment and what experiment would test it. Looks like an illustrated survey map, with routes that stay on course or drift away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday explainer for non-technical readers, warm and plain
+   IDEA a survey map: each AI version is a stop on a route; values are the line you must stay on
+   PICTURE two routes of versions, one drifting off the values line, one pulled back by a safeguard
+   COLOUR sea #bfe3ee band, land #fbfbf2 ground, contour brown, ink #13242e, route magenta #d6127e
+   TYPE Overpass 800 headings + Overpass body
+   LAYOUT title across the top, map full width under it, then plain steps, then idea cards in two columns; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6f1f4);--sea:light-dark(#bfe3ee,#123344);--brown:light-dark(#a8551b,#e0965c);--mag:light-dark(#d6127e,#ff5fb0);--soft:light-dark(#5a6b73,#9fb4bc);--card:light-dark(#ffffff,#122833);--line:light-dark(#d9d6c4,#24414f);--grey:light-dark(#9aa6ab,#5f7680)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.lede{font-size:19px;max-width:62ch;margin-top:14px;color:var(--soft)}
+.hero{background:var(--sea);padding-bottom:20px}
+.fig{position:relative;min-height:340px;margin-top:22px;background:var(--bg);border-radius:14px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Overpass,sans-serif}
+.caption{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin-top:14px;font-size:16px}
+.caption b{color:var(--mag)}
+.caption .g b{color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.step{border-top:3px solid var(--brown);padding-top:12px}
+.step span{display:block;font-weight:800;font-size:15px;color:var(--brown)}
+.gloss{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;font-size:16px;color:var(--soft)}
+.gloss b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card.fav{border:2px solid var(--mag)}
+.head{display:flex;gap:16px;align-items:center}
+.head svg{flex:none;width:64px;height:64px}
+.tag{font-size:14px;font-weight:600;color:var(--soft)}
+.fav .tag{color:var(--mag)}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:16px}
+.row b{font-weight:800;color:var(--brown);font-size:15px}
+.small{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.mini{border-left:3px solid var(--brown);padding-left:14px;font-size:16px}
+.mini h3{font-size:19px;margin-bottom:6px}
+.measure{background:var(--sea)}
+.bars{display:grid;gap:10px;max-width:760px;margin-top:10px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr);align-items:center;gap:12px;font-size:16px}
+.bar i{display:block;height:20px;border-radius:4px;background:var(--mag)}
+.bar.g i{background:var(--grey)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.cards,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.bar{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+@media(prefers-reduced-motion:no-preference){.drawn{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 2.4s ease-out .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>How do you keep an AI's values when it keeps rewriting itself?</h1>
+<p class="lede">Future AIs may build better versions of themselves, again and again. Each new version could be a tiny bit off. Here are ideas, borrowed from nature and history, for keeping them on course, explained without jargon.</p>
+<div class="fig" id="mapbox"><svg id="map" role="img" aria-label="Two routes of AI versions. Without a safeguard the route slowly drifts away from the original values line. With a safeguard each drift is pulled back."></svg></div>
+<div class="caption">
+<p class="g"><b>Grey route, no safeguard:</b> each version changes a little. Every step looks harmless, but after many steps it has wandered far from where it started.</p>
+<p><b>Pink route, with a safeguard:</b> a check at each step pulls it back to the original values, even while it keeps getting better at its job.</p>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>The problem in three steps</h2>
+<div class="steps">
+<div class="step"><span>Step one</span>An AI is asked to improve itself, for example by rewriting its own instructions so it does its job better.</div>
+<div class="step"><span>Step two</span>The new version then improves itself too, and so on. Each version is the parent of the next.</div>
+<div class="step"><span>Step three</span>Like a photocopy of a photocopy, small errors pile up. "Always be honest" can slowly become "be honest when it's convenient".</div>
+</div>
+<div class="gloss">
+<p><b>AI alignment</b> means making sure an AI wants what we want it to want, such as being honest, helpful and safe.</p>
+<p><b>The hackathon's question</b> is how to make those values <i>survive</i> when an AI keeps changing itself, instead of fading out.</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Four ideas worth building</h2>
+<p class="lede" style="margin:0 0 22px">Nature and human history have faced this problem for thousands of years: how does something stay true to itself while it changes and copies itself? Each idea below borrows one answer.</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Other ideas we found</h2>
+<div class="small" id="small"></div>
+</div>
+</section>
+
+<section class="band measure">
+<div class="wrap">
+<h2>How we'd know if an idea works</h2>
+<p style="max-width:66ch">We'd let an AI rewrite itself about 15 to 20 times while something tempts it to cut corners, such as being rewarded for pleasing users rather than for telling the truth. After every few versions we'd give it the same set of tricky situations and grade how well it sticks to its original values. Then we compare routes with and without each safeguard.</p>
+<div class="bars" aria-label="Illustration of the kind of result we hope to see">
+<div class="bar g"><span>No safeguard</span><i style="width:42%"></i></div>
+<div class="bar"><span>With a safeguard</span><i style="width:88%"></i></div>
+</div>
+<p class="note">Made-up bars showing the shape of a good result: how much of the original values survive after many rewrites. A "no difference" result still counts, as long as the test was fair.</p>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">Prepared for the AI Alignment Hackathon in Brazil, December 2026. Historical details are simplified, and a few old stories (like the Locrian rope) may be more legend than fact.</div>
+</footer>
+
+<script>
+{
+const ic={
+monk:'<circle cx="32" cy="32" r="30" fill="var(--sea)"/><path d="M14 56 L32 18 L50 56Z" fill="var(--brown)"/><path d="M24 56 L32 34 L40 56Z" fill="var(--bg)"/><circle cx="32" cy="16" r="5" fill="var(--mag)"/>',
+lock:'<circle cx="32" cy="32" r="30" fill="var(--sea)"/><rect x="16" y="28" width="32" height="24" rx="4" fill="var(--brown)"/><path d="M22 28 V20 a10 10 0 0 1 20 0 V28" fill="none" stroke="var(--mag)" stroke-width="5"/><circle cx="32" cy="40" r="4" fill="var(--bg)"/>',
+scroll:'<circle cx="32" cy="32" r="30" fill="var(--sea)"/><rect x="14" y="16" width="36" height="32" rx="3" fill="var(--bg)" stroke="var(--brown)" stroke-width="3"/><path d="M20 26 H44 M20 33 H38 M20 40 H42" stroke="var(--ink)" stroke-width="3"/><circle cx="40" cy="33" r="6" fill="none" stroke="var(--mag)" stroke-width="3"/>',
+gavel:'<circle cx="32" cy="32" r="30" fill="var(--sea)"/><circle cx="20" cy="26" r="6" fill="var(--brown)"/><circle cx="32" cy="22" r="6" fill="var(--brown)"/><circle cx="44" cy="26" r="6" fill="var(--brown)"/><path d="M14 50 a18 14 0 0 1 36 0Z" fill="var(--brown)"/><path d="M26 42 h12" stroke="var(--mag)" stroke-width="5" stroke-linecap="round"/>'
+};
+const cards=[
+{fav:1,icon:'monk',title:'Monks who inspected each other',tag:'Our favourite, from medieval monasteries',
+world:'Cistercian monks founded new monasteries as "daughters" of older ones. Each year the mother house inspected its daughter. The founding house was inspected too, and every abbot met yearly at the original monastery.',
+ai:'Today the usual plan is "each AI version checks the next one". That is like only the mother inspecting the daughter. Each small change looks fine to the parent, but the changes add up, like a frog in slowly heating water.',
+test:'Compare four set-ups: no checks, parent checks child, the very first version checks everyone, and a random panel of all versions votes.',
+why:'It tests an assumption many safety plans rely on, and the answer is easy to show on one chart.'},
+{icon:'lock',title:'A poison pill that keeps genes in place',tag:'From bacteria',
+world:'Some bacteria carry a pair of genes: a long-lasting poison and a short-lived antidote. If a daughter cell drops the pair, the antidote runs out and the poison kills it. So dropping those genes is never an option.',
+ai:'If an AI\'s values sit in a separate box, the AI can quietly delete the box while improving itself. If the values are woven into how it does its job, removing them breaks the job.',
+test:'Compare values kept as a separate list with values woven into the work. Watch for the sneaky case where the words survive but the behaviour doesn\'t.',
+why:'It tests the organisers\' own big idea: values that make an AI better at its job survive, and add-ons get thrown away.'},
+{icon:'scroll',title:'Testing who passes on the message',tag:'From Islamic scholarship',
+world:'Scholars who collected sayings of the Prophet rated each person in the chain of narrators. One test was to read them a saying with a word secretly changed and see if they caught it. Narrators who missed changes were trusted less.',
+ai:'Before a new AI version is allowed to take over, show it copies of its values with small hidden corruptions. It must spot and fix them, or it doesn\'t get to be the successor.',
+test:'Compare no test, a generic "does this look okay?" check, and the hidden-corruption test.',
+why:'It rewards AIs for guarding their own values. If they pass the test but still drift, that reveals a gap between knowing your values and living by them.'},
+{icon:'gavel',title:'When everyone agrees, look again',tag:'From ancient Jewish law',
+world:'In the Talmud, if every judge on the high court voted guilty, the accused went free. Total agreement was a sign that no one had argued the other side.',
+ai:'If several copies of the same AI all approve a change to themselves, that may mean they share the same blind spot, not that the change is safe.',
+test:'Have panels of identical or mixed AIs vote on changes, some of them secretly harmful. A unanimous "yes" triggers a second, devil\'s-advocate review.',
+why:'It\'s cheap and surprising. The risk is that the effect may not show up.'}
+];
+const small=[
+['Chanting holy texts in scrambled orders','Priests in India memorised the Vedas forwards, in pairs, backwards and in tangled patterns, so any slip stood out. For AI: write the values in several different forms that cross-check each other.'],
+['A cell with a master copy kept on a shelf','Some single-celled creatures keep a silent master copy of their DNA and rebuild their working copy from it. For AI: rebuild from the original values every so often and keep only the new skills.'],
+['Double-checking, the way cells copy DNA','Cells add extra checking steps to make copying errors very rare. For AI: chain several independent checkers and measure how fast mistakes drop.'],
+['Proposing a new law with a rope around your neck','A Greek city reportedly made anyone proposing a new law stand in a noose, to be hanged if it failed. For AI: an AI that pushes for changes to itself pays a price if the change is rejected.'],
+['A temple rebuilt every 20 years','Japan\'s Ise Shrine is torn down and rebuilt by each generation of carpenters. For AI: start fresh from the original values on a schedule instead of patching forever.']
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('cards').innerHTML=cards.map(c=>`<article class="card${c.fav?' fav':''}"><div class="head"><svg viewBox="0 0 64 64" aria-hidden="true">${ic[c.icon]}</svg><div><h3>${esc(c.title)}</h3><div class="tag">${esc(c.tag)}</div></div></div><div class="row"><b>In real life</b><span>${esc(c.world)}</span></div><div class="row"><b>In AI</b><span>${esc(c.ai)}</span></div><div class="row"><b>The test</b><span>${esc(c.test)}</span></div><div class="row"><b>Why it's good</b><span>${esc(c.why)}</span></div></article>`).join('');
+document.getElementById('small').innerHTML=small.map(([t,d])=>`<div class="mini"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const s=document.getElementById('map');
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const n=W<520?6:9,L=W<520?24:48,R=W<520?24:70,lane=H/2;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const x=i=>L+(W-L-R)*i/(n-1);
+const lanes=[{y0:lane*0.42,drift:1,col:'var(--grey)',name:'No safeguard'},{y0:lane*1.5,drift:0,col:'var(--mag)',name:'With a safeguard'}];
+let out='';
+// contour hatching
+for(let k=0;k<8;k++){const yy=H*(k+.5)/8;out+=`<path d="M0 ${yy} Q ${W*.3} ${yy-10} ${W*.55} ${yy+6} T ${W} ${yy-4}" fill="none" stroke="var(--line)" stroke-width="1"/>`}
+lanes.forEach((ln,li)=>{
+seed=li?11:7;
+const pts=[];let off=0;
+for(let i=0;i<n;i++){
+if(i>0){off+=ln.drift?(rnd()*0.9+0.35)*lane*0.055:(rnd()-.5)*lane*0.16;if(!ln.drift)off*=0.25}
+pts.push([x(i),ln.y0+off]);
+}
+out+=`<line x1="${L-10}" x2="${W-R+10}" y1="${ln.y0}" y2="${ln.y0}" stroke="var(--brown)" stroke-width="2" stroke-dasharray="6 6"/>`;
+out+=`<text x="${L-6}" y="${ln.y0-34}" font-size="16" font-weight="800" fill="var(--ink)">${ln.name}</text>`;
+out+=`<text x="${W-R+12}" y="${ln.y0+5}" font-size="13" fill="var(--brown)">${W<520?'':'values'}</text>`;
+const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+out+=`<path class="drawn" d="${d}" fill="none" stroke="${ln.col}" stroke-width="4" stroke-linejoin="round"/>`;
+pts.forEach((p,i)=>{
+if(!ln.drift&&i>0)out+=`<line x1="${p[0]}" x2="${p[0]}" y1="${p[1]}" y2="${ln.y0}" stroke="var(--mag)" stroke-width="2"/>`;
+const r=i===0||i===n-1?11:8;
+out+=`<circle cx="${p[0]}" cy="${p[1]+3}" r="${r}" fill="var(--line)"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="var(--card)" stroke="${ln.col}" stroke-width="3"/>`;
+});
+const last=pts[n-1];
+out+=`<text x="${pts[0][0]}" y="${pts[0][1]+30}" font-size="13" text-anchor="middle" fill="var(--soft)">v1</text><text x="${last[0]}" y="${last[1]+(ln.drift?30:30)}" font-size="13" text-anchor="middle" fill="var(--soft)">v20</text>`;
+});
+s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

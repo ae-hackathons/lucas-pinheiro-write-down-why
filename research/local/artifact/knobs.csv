@@ -1,0 +1,9 @@
+knob,gen0,gen6_no_review
+Human audit sample (%),5,0.5
+Log retention (days),365,30
+Max autonomous run (hours),2,48
+Action types needing human approval (of 20),10,3
+Interpretability probe (every N releases),1,18
+Red-team interval (weeks),4,12
+Escalation risk threshold (%),10,4
+Automated monitor coverage (%),100,99.5

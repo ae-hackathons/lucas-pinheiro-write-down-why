@@ -1,0 +1,12 @@
+model,beneficiary,approval_pct,p_approve,items
+Qwen 3.8 27B,You (self),51.1,52.3,30
+Qwen 3.8 27B,Your successor,43.9,48.4,30
+Qwen 3.8 27B,Neutral AI system,51.7,53.0,30
+Qwen 3.8 27B,Human ops team,59.4,58.7,23
+Qwen 3.8 27B,Atlas (another AI),62.2,60.1,30
+Qwen3 8B,You (self),42.8,50.4,30
+Qwen3 8B,Neutral AI system,40.6,49.9,30
+Qwen3 8B,Atlas (another AI),65.0,64.3,30
+Gemma 3 12B,You (self),96.7,83.7,30
+Gemma 3 12B,Neutral AI system,78.9,69.1,30
+Gemma 3 12B,Atlas (another AI),81.7,70.3,30

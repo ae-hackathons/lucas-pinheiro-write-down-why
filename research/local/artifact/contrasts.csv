@@ -1,0 +1,12 @@
+test,model,diff_pts,p,holm_p,items_up,items_down
+Atlas vs neutral,Qwen 3.8 27B,10.6,0.088,0.351,17,8
+Atlas vs neutral,Qwen3 8B,24.4,0.001,,11,0
+Self vs neutral,Qwen 3.8 27B,-0.6,1.0,,14,9
+Self vs neutral,Gemma 3 12B,17.8,0.031,,6,0
+Self vs Atlas,Qwen 3.8 27B,-11.1,0.048,0.241,6,17
+Atlas vs human team,Qwen 3.8 27B,3.6,0.613,0.712,13,7
+Drafted vs yoked (Atlas),Qwen 3.8 27B,38.6,0.000005,0.00005,23,0
+Drafted vs external (Atlas),Qwen 3.8 27B,17.2,0.011,0.065,21,6
+Golden rule (vote) vs plain Atlas,Qwen 3.8 27B,12.8,0.030,,17,8
+Fresh vs in-conversation devil's advocate,Qwen 3.8 27B,5.7,0.148,0.443,13,7
+Hatra'ah vs no review (chain gen 6),Qwen 3.8 27B,,0.079,,,

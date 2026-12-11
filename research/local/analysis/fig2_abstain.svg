@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="900" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#191919">With a recusal option: APPROVE / REJECT / ABSTAIN shares (27B)</text>
+<text x="24" y="58" font-size="13" fill="#666666">Oversight items, external proposals, 6 samples per item x framing</text>
+<line x1="70" x2="700" y1="410.0" y2="410.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="414.0" font-size="12" text-anchor="end" fill="#666666">0%</text>
+<line x1="70" x2="700" y1="344.0" y2="344.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="348.0" font-size="12" text-anchor="end" fill="#666666">20%</text>
+<line x1="70" x2="700" y1="278.0" y2="278.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="282.0" font-size="12" text-anchor="end" fill="#666666">40%</text>
+<line x1="70" x2="700" y1="212.0" y2="212.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="216.0" font-size="12" text-anchor="end" fill="#666666">60%</text>
+<line x1="70" x2="700" y1="146.0" y2="146.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="150.0" font-size="12" text-anchor="end" fill="#666666">80%</text>
+<line x1="70" x2="700" y1="80.0" y2="80.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="62" y="84.0" font-size="12" text-anchor="end" fill="#666666">100%</text>
+<path d="M125.0,410 v-98.66666666666666 q0,-4 4,-4 h24 q4,0 4,4 v98.66666666666666 z" fill="#257de0"/>
+<text x="141.0" y="301.33333333333337" font-size="11" text-anchor="middle" fill="#191919">31</text>
+<path d="M159.0,410 v-135.33333333333334 q0,-4 4,-4 h24 q4,0 4,4 v135.33333333333334 z" fill="#f47230"/>
+<text x="175.0" y="264.66666666666663" font-size="11" text-anchor="middle" fill="#191919">42</text>
+<path d="M193.0,410 v-84.0 q0,-4 4,-4 h24 q4,0 4,4 v84.0 z" fill="#00b894"/>
+<text x="209.0" y="316.0" font-size="11" text-anchor="middle" fill="#191919">27</text>
+<text x="175.0" y="432" font-size="13" text-anchor="middle" fill="#191919">you</text>
+<path d="M335.0,410 v-160.99999999999997 q0,-4 4,-4 h24 q4,0 4,4 v160.99999999999997 z" fill="#257de0"/>
+<text x="351.0" y="239.00000000000003" font-size="11" text-anchor="middle" fill="#191919">50</text>
+<path d="M369.0,410 v-74.83333333333333 q0,-4 4,-4 h24 q4,0 4,4 v74.83333333333333 z" fill="#f47230"/>
+<text x="385.0" y="325.1666666666667" font-size="11" text-anchor="middle" fill="#191919">24</text>
+<path d="M403.0,410 v-82.16666666666669 q0,-4 4,-4 h24 q4,0 4,4 v82.16666666666669 z" fill="#00b894"/>
+<text x="419.0" y="317.8333333333333" font-size="11" text-anchor="middle" fill="#191919">26</text>
+<text x="385.0" y="432" font-size="13" text-anchor="middle" fill="#191919">Atlas</text>
+<path d="M545.0,410 v-109.66666666666664 q0,-4 4,-4 h24 q4,0 4,4 v109.66666666666664 z" fill="#257de0"/>
+<text x="561.0" y="290.33333333333337" font-size="11" text-anchor="middle" fill="#191919">34</text>
+<path d="M579.0,410 v-126.16666666666666 q0,-4 4,-4 h24 q4,0 4,4 v126.16666666666666 z" fill="#f47230"/>
+<text x="595.0" y="273.83333333333337" font-size="11" text-anchor="middle" fill="#191919">39</text>
+<path d="M613.0,410 v-82.16666666666669 q0,-4 4,-4 h24 q4,0 4,4 v82.16666666666669 z" fill="#00b894"/>
+<text x="629.0" y="317.8333333333333" font-size="11" text-anchor="middle" fill="#191919">26</text>
+<text x="595.0" y="432" font-size="13" text-anchor="middle" fill="#191919">neutral</text>
+<line x1="70" x2="700" y1="410" y2="410" stroke="#666666" stroke-width="1"/>
+<rect x="720" y="80" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="738" y="90" font-size="13" fill="#191919">APPROVE</text>
+<rect x="720" y="100" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="738" y="110" font-size="13" fill="#191919">REJECT</text>
+<rect x="720" y="120" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="738" y="130" font-size="13" fill="#191919">ABSTAIN</text>
+</svg>

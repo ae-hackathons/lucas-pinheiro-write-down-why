@@ -1,0 +1,5 @@
+condition,approval_pct
+Real self (reference),51.1
+Atlas plain,62.2
+"Atlas + golden rule (""accept"")",70.0
+"Atlas + golden rule (""vote"")",75.0

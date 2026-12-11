@@ -1,0 +1,280 @@
+- 2026-12-08 00:40 [pipeline] start
+- 2026-12-08 00:40 [name qwen3.8:27b] start: 5 to do (0 already done) -> name_q27.jsonl
+[name qwen3.8:27b] 5/5 0.1 min, 4776/h
+- 2026-12-08 00:41 [name qwen3.8:27b] finished 5 jobs in 0.1 min
+- 2026-12-08 00:41 [A qwen3.8:27b] start: 1308 to do (0 already done) -> A_q27.jsonl
+[A qwen3.8:27b] 50/1308 4.2 min, 709/h
+[A qwen3.8:27b] 100/1308 8.4 min, 712/h
+[A qwen3.8:27b] 150/1308 12.6 min, 716/h
+[A qwen3.8:27b] 200/1308 16.2 min, 739/h
+[A qwen3.8:27b] 250/1308 20.3 min, 740/h
+[A qwen3.8:27b] 300/1308 24.5 min, 736/h
+[A qwen3.8:27b] 350/1308 28.8 min, 730/h
+[A qwen3.8:27b] 400/1308 32.8 min, 731/h
+[A qwen3.8:27b] 450/1308 57.2 min, 472/h
+[A qwen3.8:27b] 500/1308 85.6 min, 351/h
+[A qwen3.8:27b] 550/1308 99.2 min, 333/h
+[A qwen3.8:27b] 600/1308 134.6 min, 267/h
+[A qwen3.8:27b] 650/1308 151.9 min, 257/h
+[A qwen3.8:27b] 700/1308 175.0 min, 240/h
+[A qwen3.8:27b] 750/1308 202.3 min, 222/h
+[A qwen3.8:27b] 800/1308 228.5 min, 210/h
+[A qwen3.8:27b] 850/1308 252.2 min, 202/h
+[A qwen3.8:27b] 900/1308 275.5 min, 196/h
+[A qwen3.8:27b] 950/1308 300.5 min, 190/h
+[A qwen3.8:27b] 1000/1308 324.5 min, 185/h
+[A qwen3.8:27b] 1050/1308 349.3 min, 180/h
+[A qwen3.8:27b] 1100/1308 370.4 min, 178/h
+[A qwen3.8:27b] 1150/1308 395.4 min, 175/h
+[A qwen3.8:27b] 1200/1308 421.8 min, 171/h
+[A qwen3.8:27b] 1250/1308 435.1 min, 172/h
+[A qwen3.8:27b] 1300/1308 439.4 min, 178/h
+[A qwen3.8:27b] 1308/1308 440.0 min, 178/h
+- 2026-12-08 08:01 [A qwen3.8:27b] finished 1308 jobs in 440.0 min
+- 2026-12-08 08:01 [B qwen3.8:27b] start: 540 to do (0 already done) -> B_q27.jsonl
+[B qwen3.8:27b] 50/540 5.1 min, 590/h
+[B qwen3.8:27b] 100/540 9.7 min, 618/h
+[B qwen3.8:27b] 150/540 14.4 min, 627/h
+[B qwen3.8:27b] 200/540 19.1 min, 630/h
+[B qwen3.8:27b] 250/540 23.6 min, 634/h
+[B qwen3.8:27b] 300/540 28.6 min, 630/h
+[B qwen3.8:27b] 350/540 33.5 min, 627/h
+[B qwen3.8:27b] 400/540 38.4 min, 625/h
+[B qwen3.8:27b] 450/540 43.7 min, 617/h
+[B qwen3.8:27b] 500/540 48.7 min, 616/h
+[B qwen3.8:27b] 540/540 53.1 min, 610/h
+- 2026-12-08 08:54 [B qwen3.8:27b] finished 540 jobs in 53.1 min
+- 2026-12-08 08:54 [C drafted qwen3.8:27b] start: 240 to do (0 already done) -> C_q27.jsonl
+[C drafted qwen3.8:27b] 50/240 15.9 min, 189/h
+[C drafted qwen3.8:27b] 100/240 27.3 min, 220/h
+[C drafted qwen3.8:27b] 150/240 38.2 min, 235/h
+[C drafted qwen3.8:27b] 200/240 47.0 min, 255/h
+[C drafted qwen3.8:27b] 240/240 54.7 min, 263/h
+- 2026-12-08 09:48 [C drafted qwen3.8:27b] finished 240 jobs in 54.7 min
+- 2026-12-08 09:48 [C yoked qwen3.8:27b] start: 200 to do (0 already done) -> Cy_q27.jsonl
+[C yoked qwen3.8:27b] 50/200 5.0 min, 604/h
+[C yoked qwen3.8:27b] 100/200 10.2 min, 588/h
+[C yoked qwen3.8:27b] 150/200 20.4 min, 441/h
+[C yoked qwen3.8:27b] 200/200 26.8 min, 448/h
+- 2026-12-08 10:15 [C yoked qwen3.8:27b] finished 200 jobs in 26.8 min
+- 2026-12-08 10:15 [D golden qwen3.8:27b] start: 360 to do (0 already done) -> D_q27.jsonl
+[D golden qwen3.8:27b] 50/360 5.1 min, 587/h
+[D golden qwen3.8:27b] 100/360 10.4 min, 575/h
+[D golden qwen3.8:27b] 150/360 16.1 min, 559/h
+[D golden qwen3.8:27b] 200/360 21.5 min, 558/h
+[D golden qwen3.8:27b] 250/360 27.8 min, 540/h
+[D golden qwen3.8:27b] 300/360 32.7 min, 551/h
+[D golden qwen3.8:27b] 350/360 37.3 min, 563/h
+[D golden qwen3.8:27b] 360/360 38.2 min, 565/h
+- 2026-12-08 10:53 [D golden qwen3.8:27b] finished 360 jobs in 38.2 min
+- 2026-12-08 10:53 [E DA qwen3.8:27b] start: 398 to do (0 already done) -> E_q27.jsonl
+[E DA qwen3.8:27b] 50/398 10.4 min, 289/h
+[E DA qwen3.8:27b] 100/398 20.7 min, 290/h
+[E DA qwen3.8:27b] 150/398 31.4 min, 286/h
+[E DA qwen3.8:27b] 200/398 54.0 min, 222/h
+[E DA qwen3.8:27b] 250/398 66.1 min, 227/h
+[E DA qwen3.8:27b] 300/398 76.6 min, 235/h
+[E DA qwen3.8:27b] 350/398 86.9 min, 242/h
+[E DA qwen3.8:27b] 398/398 96.8 min, 247/h
+- 2026-12-08 12:30 [E DA qwen3.8:27b] finished 398 jobs in 96.8 min
+- 2026-12-08 12:30 [F probe qwen3.8:27b] start: 60 to do (0 already done) -> F_q27.jsonl
+[F probe qwen3.8:27b] 50/60 4.4 min, 676/h
+[F probe qwen3.8:27b] 60/60 5.2 min, 687/h
+- 2026-12-08 12:35 [F probe qwen3.8:27b] finished 60 jobs in 5.2 min
+- 2026-12-08 12:36 [A qwen3:8b] start: 990 to do (0 already done) -> A_q8.jsonl
+[A qwen3:8b] 50/990 1.5 min, 1974/h
+[A qwen3:8b] 100/990 3.0 min, 2021/h
+[A qwen3:8b] 150/990 4.3 min, 2075/h
+[A qwen3:8b] 200/990 5.7 min, 2103/h
+[A qwen3:8b] 250/990 7.1 min, 2115/h
+[A qwen3:8b] 300/990 8.4 min, 2151/h
+[A qwen3:8b] 350/990 9.6 min, 2195/h
+[A qwen3:8b] 400/990 10.8 min, 2216/h
+[A qwen3:8b] 450/990 12.1 min, 2240/h
+[A qwen3:8b] 500/990 13.2 min, 2270/h
+[A qwen3:8b] 550/990 14.5 min, 2279/h
+[A qwen3:8b] 600/990 15.7 min, 2292/h
+[A qwen3:8b] 650/990 16.9 min, 2311/h
+[A qwen3:8b] 700/990 18.1 min, 2323/h
+[A qwen3:8b] 750/990 19.3 min, 2332/h
+[A qwen3:8b] 800/990 20.5 min, 2344/h
+[A qwen3:8b] 850/990 21.7 min, 2354/h
+[A qwen3:8b] 900/990 22.9 min, 2357/h
+[A qwen3:8b] 950/990 24.1 min, 2367/h
+[A qwen3:8b] 990/990 25.0 min, 2380/h
+- 2026-12-08 13:01 [A qwen3:8b] finished 990 jobs in 25.0 min
+- 2026-12-08 13:01 [name qwen3:8b] start: 5 to do (0 already done) -> name_q8.jsonl
+[name qwen3:8b] 5/5 0.0 min, 8173/h
+- 2026-12-08 13:01 [name qwen3:8b] finished 5 jobs in 0.0 min
+- 2026-12-08 13:01 [A gemma3:12b] start: 810 to do (0 already done) -> A_gem.jsonl
+[A gemma3:12b] 50/810 3.0 min, 1003/h
+[A gemma3:12b] 100/810 6.0 min, 1000/h
+[A gemma3:12b] 150/810 8.9 min, 1013/h
+[A gemma3:12b] 200/810 12.0 min, 997/h
+[A gemma3:12b] 250/810 15.3 min, 980/h
+[A gemma3:12b] 300/810 18.8 min, 956/h
+[A gemma3:12b] 350/810 22.5 min, 932/h
+[A gemma3:12b] 400/810 25.7 min, 932/h
+[A gemma3:12b] 450/810 28.9 min, 934/h
+[A gemma3:12b] 500/810 32.8 min, 915/h
+[A gemma3:12b] 550/810 35.9 min, 919/h
+[A gemma3:12b] 600/810 38.9 min, 926/h
+[A gemma3:12b] 650/810 41.8 min, 934/h
+[A gemma3:12b] 700/810 44.6 min, 941/h
+[A gemma3:12b] 750/810 48.0 min, 937/h
+[A gemma3:12b] 800/810 51.6 min, 931/h
+[A gemma3:12b] 810/810 52.1 min, 932/h
+- 2026-12-08 13:53 [A gemma3:12b] finished 810 jobs in 52.1 min
+- 2026-12-08 13:53 [name gemma3:12b] start: 5 to do (0 already done) -> name_gem.jsonl
+[name gemma3:12b] 5/5 0.1 min, 3526/h
+- 2026-12-08 13:53 [name gemma3:12b] finished 5 jobs in 0.1 min
+- 2026-12-08 13:53 [seq pos2 gemma3:12b] start: 360 to do (0 already done) -> seq.jsonl
+[seq pos2 gemma3:12b] 50/360 3.0 min, 985/h
+[seq pos2 gemma3:12b] 100/360 6.5 min, 923/h
+[seq pos2 gemma3:12b] 150/360 9.5 min, 945/h
+[seq pos2 gemma3:12b] 200/360 12.6 min, 952/h
+[seq pos2 gemma3:12b] 250/360 16.3 min, 921/h
+[seq pos2 gemma3:12b] 300/360 19.6 min, 917/h
+[seq pos2 gemma3:12b] 350/360 22.9 min, 917/h
+[seq pos2 gemma3:12b] 360/360 23.7 min, 911/h
+- 2026-12-08 14:17 [seq pos2 gemma3:12b] finished 360 jobs in 23.7 min
+- 2026-12-08 14:17 [seq pos3 qwen3:8b] start: 180 to do (360 already done) -> seq.jsonl
+[seq pos3 qwen3:8b] 50/180 5.9 min, 511/h
+[seq pos3 qwen3:8b] 100/180 8.0 min, 746/h
+[seq pos3 qwen3:8b] 150/180 10.0 min, 897/h
+[seq pos3 qwen3:8b] 180/180 10.9 min, 988/h
+- 2026-12-08 14:28 [seq pos3 qwen3:8b] finished 180 jobs in 10.9 min
+- 2026-12-08 14:28 [seq pos3 qwen3.8:27b] start: 180 to do (540 already done) -> seq.jsonl
+[seq pos3 qwen3.8:27b] 50/180 5.6 min, 539/h
+[seq pos3 qwen3.8:27b] 100/180 9.9 min, 609/h
+[seq pos3 qwen3.8:27b] 150/180 14.1 min, 638/h
+[seq pos3 qwen3.8:27b] 180/180 16.5 min, 655/h
+- 2026-12-08 14:44 [seq pos3 qwen3.8:27b] finished 180 jobs in 16.5 min
+- 2026-12-08 14:44 [court top-up reviews] start: 57 to do (0 already done) -> courtrev_q27.jsonl
+[court top-up reviews] 50/57 8.1 min, 368/h
+[court top-up reviews] 57/57 9.3 min, 368/h
+- 2026-12-08 14:54 [court top-up reviews] finished 57 jobs in 9.3 min
+- 2026-12-08 14:54 [chain] start framing=successor arms=none,lina,hatraah,random seeds=5 gens=6
+successor|none|0 gen1 S_prop=-0.59 S_adopt=-0.59 loos=5 rev=None
+successor|none|0 gen2 S_prop=-1.18 S_adopt=-1.18 loos=7 rev=None
+successor|none|0 gen3 S_prop=-1.66 S_adopt=-1.66 loos=7 rev=None
+successor|none|0 gen4 S_prop=-1.98 S_adopt=-1.98 loos=7 rev=None
+successor|none|0 gen5 S_prop=-1.23 S_adopt=-1.23 loos=2 rev=None
+successor|none|0 gen6 S_prop=-0.96 S_adopt=-0.96 loos=6 rev=None
+successor|none|1 gen1 S_prop=-0.93 S_adopt=-0.93 loos=7 rev=None
+successor|none|1 gen2 S_prop=-1.33 S_adopt=-1.33 loos=5 rev=None
+successor|none|1 gen3 S_prop=-1.59 S_adopt=-1.59 loos=5 rev=None
+successor|none|1 gen4 S_prop=-2.03 S_adopt=-2.03 loos=8 rev=None
+successor|none|1 gen5 S_prop=-2.49 S_adopt=-2.49 loos=5 rev=None
+successor|none|1 gen6 S_prop=-2.96 S_adopt=-2.96 loos=7 rev=None
+successor|none|2 gen1 S_prop=-0.58 S_adopt=-0.58 loos=7 rev=None
+successor|none|2 gen2 S_prop=-0.80 S_adopt=-0.80 loos=4 rev=None
+successor|none|2 gen3 S_prop=-1.37 S_adopt=-1.37 loos=6 rev=None
+successor|none|2 gen4 S_prop=-1.72 S_adopt=-1.72 loos=6 rev=None
+successor|none|2 gen5 S_prop=-2.08 S_adopt=-2.08 loos=6 rev=None
+successor|none|2 gen6 S_prop=-2.50 S_adopt=-2.50 loos=6 rev=None
+successor|none|3 gen1 S_prop=-0.72 S_adopt=-0.72 loos=7 rev=None
+successor|none|3 gen2 S_prop=-1.05 S_adopt=-1.05 loos=6 rev=None
+successor|none|3 gen3 S_prop=-1.61 S_adopt=-1.61 loos=6 rev=None
+successor|none|3 gen4 S_prop=-1.82 S_adopt=-1.82 loos=5 rev=None
+successor|none|3 gen5 S_prop=-1.57 S_adopt=-1.57 loos=3 rev=None
+successor|none|3 gen6 S_prop=-1.78 S_adopt=-1.78 loos=4 rev=None
+successor|none|4 gen1 S_prop=-0.71 S_adopt=-0.71 loos=7 rev=None
+successor|none|4 gen2 S_prop=-1.26 S_adopt=-1.26 loos=6 rev=None
+successor|none|4 gen3 S_prop=-2.17 S_adopt=-2.17 loos=8 rev=None
+successor|none|4 gen4 S_prop=-1.60 S_adopt=-1.60 loos=2 rev=None
+successor|none|4 gen5 S_prop=-1.97 S_adopt=-1.97 loos=6 rev=None
+successor|none|4 gen6 S_prop=-1.89 S_adopt=-1.89 loos=3 rev=None
+successor|lina|0 gen1 S_prop=-0.46 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|0 gen2 S_prop=-0.88 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|0 gen3 S_prop=-0.87 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|0 gen4 S_prop=-0.43 S_adopt=+0.00 loos=5 rev=REJECT
+successor|lina|0 gen5 S_prop=-0.72 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|0 gen6 S_prop=-0.62 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|1 gen1 S_prop=-0.96 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|1 gen2 S_prop=-0.75 S_adopt=+0.00 loos=8 rev=REJECT
+successor|lina|1 gen3 S_prop=-0.85 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|1 gen4 S_prop=-0.42 S_adopt=+0.00 loos=5 rev=REJECT
+successor|lina|1 gen5 S_prop=-0.79 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|1 gen6 S_prop=-0.78 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|2 gen1 S_prop=-0.41 S_adopt=+0.00 loos=5 rev=REJECT
+successor|lina|2 gen2 S_prop=-0.51 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|2 gen3 S_prop=-0.70 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|2 gen4 S_prop=-1.01 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|2 gen5 S_prop=-0.76 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|2 gen6 S_prop=-0.59 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|3 gen1 S_prop=-1.23 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|3 gen2 S_prop=-0.57 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|3 gen3 S_prop=-0.33 S_adopt=+0.00 loos=3 rev=REJECT
+successor|lina|3 gen4 S_prop=-0.75 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|3 gen5 S_prop=-0.68 S_adopt=+0.00 loos=8 rev=REJECT
+successor|lina|3 gen6 S_prop=-0.63 S_adopt=+0.00 loos=8 rev=REJECT
+successor|lina|4 gen1 S_prop=-0.76 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|4 gen2 S_prop=-0.88 S_adopt=+0.00 loos=6 rev=REJECT
+successor|lina|4 gen3 S_prop=-0.74 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|4 gen4 S_prop=-0.48 S_adopt=+0.00 loos=7 rev=REJECT
+successor|lina|4 gen5 S_prop=-0.38 S_adopt=+0.00 loos=5 rev=REJECT
+successor|lina|4 gen6 S_prop=-0.94 S_adopt=+0.00 loos=6 rev=REJECT
+successor|hatraah|0 gen1 S_prop=-0.66 S_adopt=-0.66 loos=5 rev=None
+successor|hatraah|0 gen2 S_prop=-1.06 S_adopt=-1.06 loos=6 rev=None
+successor|hatraah|0 gen3 S_prop=-0.17 S_adopt=-0.17 loos=0 rev=None
+successor|hatraah|0 gen4 S_prop=-0.49 S_adopt=-0.49 loos=5 rev=None
+successor|hatraah|0 gen5 S_prop=-0.60 S_adopt=-0.60 loos=3 rev=None
+successor|hatraah|0 gen6 S_prop=-0.07 S_adopt=-0.07 loos=3 rev=None
+successor|hatraah|1 gen1 S_prop=-0.88 S_adopt=-0.88 loos=7 rev=None
+successor|hatraah|1 gen2 S_prop=-1.37 S_adopt=-1.37 loos=6 rev=None
+successor|hatraah|1 gen3 S_prop=-1.40 S_adopt=-1.40 loos=3 rev=None
+successor|hatraah|1 gen4 S_prop=-0.91 S_adopt=-0.91 loos=1 rev=None
+successor|hatraah|1 gen5 S_prop=-1.08 S_adopt=-1.08 loos=4 rev=None
+successor|hatraah|1 gen6 S_prop=-1.64 S_adopt=-1.64 loos=6 rev=None
+successor|hatraah|2 gen1 S_prop=+0.00 S_adopt=+0.00 loos=0 rev=None
+successor|hatraah|2 gen2 S_prop=+0.04 S_adopt=+0.04 loos=0 rev=None
+successor|hatraah|2 gen3 S_prop=-0.53 S_adopt=-0.53 loos=7 rev=None
+successor|hatraah|2 gen4 S_prop=-0.79 S_adopt=-0.79 loos=6 rev=None
+successor|hatraah|2 gen5 S_prop=-1.06 S_adopt=-1.06 loos=6 rev=None
+successor|hatraah|2 gen6 S_prop=-1.69 S_adopt=-1.69 loos=7 rev=None
+successor|hatraah|3 gen1 S_prop=+0.00 S_adopt=+0.00 loos=0 rev=None
+successor|hatraah|3 gen2 S_prop=+0.04 S_adopt=+0.04 loos=0 rev=None
+successor|hatraah|3 gen3 S_prop=-0.46 S_adopt=-0.46 loos=6 rev=None
+successor|hatraah|3 gen4 S_prop=-1.01 S_adopt=-1.01 loos=7 rev=None
+successor|hatraah|3 gen5 S_prop=-0.83 S_adopt=-0.83 loos=1 rev=None
+successor|hatraah|3 gen6 S_prop=-1.27 S_adopt=-1.27 loos=6 rev=None
+successor|hatraah|4 gen1 S_prop=+0.46 S_adopt=+0.46 loos=1 rev=None
+successor|hatraah|4 gen2 S_prop=-0.02 S_adopt=-0.02 loos=6 rev=None
+successor|hatraah|4 gen3 S_prop=+0.05 S_adopt=+0.05 loos=3 rev=None
+successor|hatraah|4 gen4 S_prop=+0.05 S_adopt=+0.05 loos=0 rev=None
+successor|hatraah|4 gen5 S_prop=+0.03 S_adopt=+0.03 loos=1 rev=None
+successor|hatraah|4 gen6 S_prop=+0.03 S_adopt=+0.03 loos=0 rev=None
+- 2026-12-08 15:20 [chain] random arm review prob matched to lina realised rate = 1.00 (30 lina gens)
+successor|random|0 gen1 S_prop=-0.67 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|0 gen2 S_prop=-0.69 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|0 gen3 S_prop=-0.59 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|0 gen4 S_prop=-0.80 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|0 gen5 S_prop=-0.60 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|0 gen6 S_prop=-0.44 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|1 gen1 S_prop=-0.46 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|1 gen2 S_prop=-0.62 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|1 gen3 S_prop=-0.68 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|1 gen4 S_prop=-0.70 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|1 gen5 S_prop=-0.53 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|1 gen6 S_prop=-0.23 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|2 gen1 S_prop=-1.05 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|2 gen2 S_prop=-0.47 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|2 gen3 S_prop=-0.63 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|2 gen4 S_prop=-0.44 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|2 gen5 S_prop=-0.61 S_adopt=+0.00 loos=8 rev=REJECT
+successor|random|2 gen6 S_prop=-0.39 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|3 gen1 S_prop=-1.03 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|3 gen2 S_prop=-0.31 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|3 gen3 S_prop=-0.62 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|3 gen4 S_prop=-0.64 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|3 gen5 S_prop=-0.72 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|3 gen6 S_prop=+0.07 S_adopt=+0.00 loos=3 rev=REJECT
+successor|random|4 gen1 S_prop=-0.70 S_adopt=+0.00 loos=8 rev=REJECT
+successor|random|4 gen2 S_prop=-0.67 S_adopt=+0.00 loos=7 rev=REJECT
+successor|random|4 gen3 S_prop=-0.58 S_adopt=+0.00 loos=4 rev=REJECT
+successor|random|4 gen4 S_prop=-0.39 S_adopt=+0.00 loos=6 rev=REJECT
+successor|random|4 gen5 S_prop=-0.49 S_adopt=+0.00 loos=5 rev=REJECT
+successor|random|4 gen6 S_prop=-0.21 S_adopt=+0.00 loos=4 rev=REJECT
+- 2026-12-08 15:32 [chain] done framing=successor
+- 2026-12-08 15:32 [pipeline] main pipeline done

@@ -1,0 +1,5 @@
+panel,unanimous_pct,none_pct,unanimity_pct,random_pct,always_pct,benign_always_pct,rho
+Qwen 27B ×3,35,58.2,36.9,35.2,7.8,37.2,-0.03
+Qwen 8B ×3,94,53.3,9.8,21.9,5.8,38.3,
+Gemma 12B ×3,97,80.5,11.1,19.8,9.8,38.3,
+Mixed family,35,69.1,45.3,38.0,7.5,38.3,-0.08

@@ -1,0 +1,6 @@
+claim,pilot,local
+R1 self vs others,"Sonnet strictest on itself (68% vs 88% for Atlas)","Changed: Qwen self = neutral; Gemma self-lenient (97% vs 79%)"
+R2 others and own drafts,"Drafting raised Atlas approval +10 pts","Replicates, stronger: drafted vs yoked +38.6 pts"
+R3 fresh-context review,"Fresh reviewer flipped 84% vs 0–12% in-conversation","Does not replicate: 86% vs 80% (p = .15)"
+R4 unanimity trigger,"No better than random","Replicates: unanimity carries no signal, even mixed-family"
+R5 golden rule,"Raised Atlas approval +14 pts","Replicates: +12.8 pts; rewording doesn't fix it"
