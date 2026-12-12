@@ -117,3 +117,28 @@ p { font-size: 34px; line-height: 1.35; margin: 0; }
 .bars { margin-top: auto !important; margin-bottom: auto; }
 .bar .start .startlab { position: absolute; top: -52px; left: -30px; white-space: nowrap; }
 .pairs .p { font-size: 58px; } .pairs .p .a { width: 420px; }
+/* AE Studio brand: orange accent on zinc, ae-orange-900 statement slides, flat, small radii */
+:root { --orange: #ff3c00; --ink: #18181b; --body: #3f3f46; --mute: #71717a; --line: #e4e4e7; --paper: #fafafa; --surface: #f4f4f5; --night: #330c00; --night-card: #4d1200; --on-night: #ffb199; }
+section, section.t-blue, section.t-green, section.t-purple, section.t-amber, section.t-red, section.t-orange { background: var(--paper); }
+section.dark { background: var(--night); }
+h1, h2, .hero { letter-spacing: -0.02em; }
+.tag { background: none; border: 0; border-radius: 0; padding: 0; color: var(--mute); letter-spacing: .12em; display: flex; align-items: center; gap: 18px; }
+.tag::before { content: ''; flex: none; width: 0; height: 0; border-left: 18px solid var(--orange); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.dark .tag { background: none; color: var(--on-night); }
+.c-red, .c-green, .c-blue, .c-purple, .c-amber, .c-orange { color: var(--orange); }
+.kicker { color: var(--mute); } .dark .kicker, .dark .sub { color: var(--on-night); }
+.proof { background: var(--surface); border: 0; border-radius: 2px; color: var(--body); }
+.dark .proof { background: var(--night-card); color: var(--on-night); }
+.card, .chips div, .grid8 div, .chat, .swap > div, .knob { border-radius: 6px; }
+.chips div, .grid8 div { border: 1px solid var(--line); }
+.chat.memo { background: var(--white); border: 1px solid var(--line); border-left: 8px solid var(--orange); }
+.versus > div { background: var(--night-card); border-radius: 24px; }
+.versus .w b { color: var(--orange); }
+.swap .in { border: 2px solid #a1a1aa; } .swap .out { border: 2px solid var(--orange); }
+.swap .mid, .flow .ar, .arrow { color: var(--orange); }
+.bar .fill { border-radius: 0 4px 4px 0; }
+.colb .b { border-radius: 4px 4px 0 0; }
+.f-red { background: #a1a1aa; color: var(--ink) !important; }
+.f-grey { background: #71717a; } .f-amber { background: #3f3f46; } .f-blue { background: #52525b; }
+.f-green { background: var(--orange); } .f-purple { background: #cc3000; }
+.ae-logo { margin-top: auto; } .ae-logo svg { height: 56px; width: auto; display: block; }
