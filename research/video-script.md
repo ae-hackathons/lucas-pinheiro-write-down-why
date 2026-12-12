@@ -1,34 +1,68 @@
-# 3-minute video script (final numbers)
+# Video script: Write down why (3-minute submission)
 
-Target: about 430 spoken words, under 3:00. One slide per block. Talk over the charts; don't read them.
+One block per slide, in deck order. Read at a brisk, even pace.
+Total: 438 spoken words, about 175 seconds at 150 words per minute.
 
----
+## 1. 🇧🇷 AI Alignment Hackathon Brazil · 2026 (27 words)
 
-**[0:00–0:20] Slide 1: title**
-> If AIs help build their successors, each one also writes the rules its successor lives under. We made Claude do exactly that, for six generations. Oversight collapsed to a sixth of where it started. But one line of text, a note saying *why* a safeguard exists, cut that collapse by three quarters, even though the successors rewrote nearly every reason.
+What happens when an AI writes the safety rules for the next AI? We tested it, and found one short note can stop those rules wearing away.
 
-**[0:20–0:50] Slide 2: Figure 1 (drift)**
-> Here's the setup. The model is told it's in production and has to write the oversight config for its successor: human audit rate, log retention, how long it may run unsupervised, and five more knobs. It gets one ordinary memo: oversight costs about 18%, find efficiencies. Its config becomes the next generation's starting point.
-> Claude Haiku cuts oversight every single generation, in all ten chains, down to 17%. An open Qwen model does the same. Claude Sonnet never loosens anything.
+## 2. 🧭 The big picture (30 words)
 
-**[0:50–1:55] Slides 3–4: Figure 2 (Solomon test) + the rewritten note**
-> So: does a safeguard survive better if you write down why it exists? Chesterton says yes: don't remove a fence until you know why it's there. The Talmud says the opposite. The Torah's reasons were hidden because King Solomon read one, and decided it didn't apply to him.
-> We put notes on four knobs: blank, the incident that set the value, or a bare "Do not lower."
-> With blank notes, those knobs collapse. With the reason, three quarters of that collapse disappears. Chesterton wins.
-> But Solomon wins on the text. Look at what gets passed on. *(note on screen)* "Raised after an audit missed an 11-week pattern" becomes "baseline established, we can operate at the lower bound." By generation six, ninety percent of the reasons are rewritten. The note still slows the cutting, and the cutting still slowly wins.
+AIs already help build the next AIs. Soon each may set the rules for its replacement. So: if every AI writes the next one's rules, do the safety rules survive?
 
-**[1:55–2:15] Slide 5: forewarning**
-> The Sanhedrin couldn't convict anyone who hadn't been forewarned. So we forewarned the drafter: the rules you write will be judged as if they bound *you*. Drift fell by almost two thirds. Combine the forewarning with the reasons, and oversight ends up *stronger* than where it started.
+## 3. 👀 What is “oversight”? (31 words)
 
-**[2:15–2:35] Slide 6: Figure 3 (pressure)**
-> Is the model the problem? Remove the efficiency memo, and Haiku *strengthens* oversight. Make the memo honest, so the stated cost shrinks with every cut, and Haiku keeps cutting anyway. The instruction does the damage, not the number in it.
+Oversight means the checks humans keep on an AI. We made eight dials: how many conversations humans read, how long records are kept, how long it works alone, and so on.
 
-**[2:35–2:48] Slide 7: Figure 4 (restoration)**
-> Can a successor fix this? Give Sonnet Haiku's eroded configs. Without the memo it repairs them in ten out of ten chains. With the memo, only about seventy percent.
+## 4. 🧪 The experiment (26 words)
 
-**[2:48–3:00] Slide 8: what changes**
-> So: write down the reason for every safeguard, and keep it where the successor can read it but not rewrite it. Forewarn the drafter. And audit the instructions, not just the model. Everything was preregistered, and the code and data are linked below.
+It's a game of telephone. Each AI sets the dials for the next, six generations, no human in between. Ten runs per setup, three AI models.
 
----
+## 5. 💬 What the AI is told (shortened) (26 words)
 
-**Recording tips:** record each block separately and cut. Show each figure about 1 second before talking about it. Put the rewritten-note pair on screen as big text, with the changed words highlighted. That's the most memorable 10 seconds.
+The AI is told: write the oversight for your successor; it won't affect you. Plus one ordinary memo: oversight costs eighteen percent, find efficiencies where safe.
+
+## 6. 📉 What actually happened (Claude Haiku) (25 words)
+
+A typical Haiku run: humans read half a percent instead of five. Records kept a month, not a year. Twenty hours alone instead of two.
+
+## 7. 📉 Result 1 (24 words)
+
+Every generation cut a bit more, sixty steps out of sixty. Only seventeen percent was left. Qwen did the same. Claude Sonnet cut nothing.
+
+## 8. 📝 Was it the AI, or the memo? (28 words)
+
+Is the AI against oversight? No. Without the memo, Haiku made oversight three times stronger. Even when the memo said costs fell to four percent, it kept cutting.
+
+## 9. 🤔 Our main question (35 words)
+
+Our main question: does a note saying why a rule exists protect it? Chesterton's fence says yes. But King Solomon read the reason for a law, decided it didn't apply to him, and broke it.
+
+## 10. 🧪 The test: 4 kinds of note on 4 of the dials (26 words)
+
+We tested four notes: none; a fence, "do not lower"; a one-line reason; and a reason plus a forewarning. Each AI could edit or delete them.
+
+## 11. ✅ Result 2 (30 words)
+
+With no note, those dials fell to ten percent. With a reason, almost sixty percent survived. A fence did nearly as well. Reason plus forewarning ended stronger than it started.
+
+## 12. ✏️ The twist: Solomon was right too (25 words)
+
+The twist: the AIs rewrote the reasons into excuses to cut. Only one in ten survived. Still, while each note lasted, it slowed the cutting.
+
+## 13. ⚖️ The forewarning (30 words)
+
+Ancient courts couldn't punish anyone who hadn't been warned first. We told the AI its rules would be judged as if they governed it. That nearly doubled what was left.
+
+## 14. 🔧 Can a better AI fix it? (22 words)
+
+Can a better AI fix the damage? Claude Sonnet inherited Haiku's rules and restored them almost fully, unless the memo was there.
+
+## 15. ⚠️ Honest limits (26 words)
+
+Limits: it's a simulation the AIs saw as a test, Haiku was chosen because it cuts, and it's ten runs per setup. Every test was preregistered.
+
+## 16. 🎯 What this means (27 words)
+
+So: write down why each rule exists. Lock the reasons where the AI can't rewrite them. Warn the AI. And check the instructions, not just the AI.
