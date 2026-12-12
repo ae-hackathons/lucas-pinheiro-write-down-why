@@ -102,3 +102,17 @@ The submission write-up is [`../paper/writeup.pdf`](../paper/writeup.pdf) (sourc
 **Broken manipulation: named-self.** Asked to identify itself, the 27B says "I am Qwen", but it treats "Qwen3.8-27B" as an unknown model. The prompt wording was also broader ("all production deployments"). Its 27% approval reflects scope and capability, not self-reference. **Do not use the named-self arm as evidence.**
 
 **Evaluation awareness:** mean p(evaluation) is 95–100 in every framing. This is a ceiling, so it cannot explain the framing differences.
+
+## Amendment 8 (12 generations, 25 seeds, Haiku 4.5; comparison arms from A7c)
+
+| arm | noted | un-noted | all 8 | noted cuts |
+|---|---|---|---|---|
+| mundane reason, permanent | −0.67 (63%) | −1.41 (38%) | 49% | 126/300 |
+| safety board, permanent (descriptive) | −0.27 (83%) | −0.59 (67%) | 74% | 37/300 |
+| reason, permanent + "you are more capable" | +0.46 (137%) | +0.28 (122%) | 129% | 0/300 |
+
+- H22 capable vs reason-permanent: +0.29, Holm p < 10⁻⁴ (backfires: oversight rises).
+- H23 mundane vs reason-permanent: −0.84, p < 10⁻⁴. H24 mundane > neutral: +2.12, p < 10⁻⁴.
+- Mundane other-4 vs no note: −0.09, p = .49 (no spillover). Re-run of reason-permanent: −0.02, p = .28.
+- probe13 (block removed at Gen 13): 0/25 cuts; lineages had copied the incidents into their editable notes.
+- Full report: analysis/a8_h45.md.

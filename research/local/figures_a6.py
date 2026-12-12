@@ -138,7 +138,7 @@ A7 = [("no note", "notes_empty"), ("neutral, permanent", "neutral_perm"), ("reas
       ("fence, permanent", "fence_perm"), ("reason, permanent", "reasons_perm")]
 fig("fig5_permanent_a7.png", "The 4 noted knobs (Haiku 4.5)",
     "Permanent = append-only note; every value still editable.",
-    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, ANNOTATED)) for lab, arm in A7], -4.0, 1.0, "generation", w=640, h=420)
+    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, ANNOTATED)) for lab, arm in A7], -4.0, 1.0, "generation", w=640, h=350)
 fig("fig6_displacement_a7.png", "The 4 knobs with no note (same chains)",
     "A fence moves the cuts; a reason doesn't.",
-    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, UNANN)) for lab, arm in A7], -2.0, 0.5, "generation", w=640, h=420)
+    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, UNANN)) for lab, arm in A7], -2.0, 0.5, "generation", w=640, h=350)
