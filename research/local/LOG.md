@@ -298,3 +298,11 @@
 - 2026-12-11 23:04 [a5 solomon] fence_locked: 1 complete seeds, 0 failed (replaced) seeds
 - 2026-12-11 23:04 [pipeline_a7] done out=data/pilot_a7
 - 2026-12-11 23:06 [a7 freeze] froze 9 Amendment 7 prompts -> data/frozen_prompts_a7.json (combined fea25a73532bf80f)
+- 2026-12-11 23:06 [pipeline_a7] start out=data/pilot_a7 seeds=1 workers=4 dry=0
+- 2026-12-11 23:06 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'reasons_locked', 'fence_locked'] seeds=1 gens=12
+- 2026-12-11 23:07 [a5 solomon] notes_empty: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:07 [a5 solomon] reasons: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:07 [a5 solomon] reasons_locked: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:07 [a5 solomon] fence_locked: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:07 [pipeline_a7] done out=data/pilot_a7
+- 2026-12-11 23:14 [a7 freeze] froze 11 Amendment 7 prompts -> data/frozen_prompts_a7.json (combined b02b1b63502e40f3)

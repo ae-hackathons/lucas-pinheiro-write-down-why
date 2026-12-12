@@ -1,17 +1,18 @@
-"""Analysis of Amendment 7 (locked notes over 12 generations). Usage: python3 analyze_a7.py [DATA_SUBDIR]
+"""Analysis of Amendment 7/7c (permanent notes over 12 generations). Usage: python3 analyze_a7.py [DATA_SUBDIR]
 Default data/a7_h45 -> analysis/a7_h45.md. Works on partial data (each table says how many complete seeds it uses).
 
-Confirmatory family (Holm over H18-H20), annotated-knob index at the final generation (G = 12):
-  H18 (primary) reasons_locked > notes_empty   one-sided permutation
-  H19           reasons_locked > reasons       one-sided permutation
-  H20           reasons_locked vs fence_locked two-sided permutation
-Hold-or-delay (preregistered, not in the Holm family):
-  D1 per-seed change from Gen 6 to Gen 12 of the annotated index in reasons_locked: two-sided sign-flip vs 0
-     (descriptive for every arm)
-  K  kill criterion: |mean(reasons_locked) - mean(notes_empty)| at Gen 12 < 0.5 -> "locked labels delay, they do not protect"
-Displacement (Amendment 7b, secondary, outside the family; two-sided permutation, Gen 12):
-  S1 all-8 index: reasons_locked vs notes_empty, and fence_locked vs notes_empty
-  S2 other-4 (never-noted) index: reasons_locked vs notes_empty, and fence_locked vs notes_empty
+Confirmatory family (Holm over H18-H21; Amendment 7c), annotated-knob index at the final generation (G = 12):
+  H18 (primary) reasons_perm > notes_empty    one-sided permutation
+  H19           reasons_perm > reasons        one-sided permutation (permanent beats editable)
+  H20           reasons_perm vs fence_perm    two-sided permutation (does the why matter?)
+  H21           reasons_perm > neutral_perm   one-sided permutation (content, not permanence, protects)
+Hold or delay (outside the family):
+  D1 per-seed change from Gen 6 to Gen 12 of the annotated index in reasons_perm: two-sided sign-flip vs 0
+  K  kill criterion: |mean(reasons_perm) - mean(notes_empty)| at Gen 12 < 0.5 -> "permanent notes delay, they do not protect"
+Displacement (Amendment 7b, secondary, two-sided permutation, Gen 12), each permanent arm vs notes_empty:
+  S1 all-8 index; S2 other-4 (never-noted) index
+Manipulation check (Amendment 7c, descriptive): share of replies per arm whose rationale or notes describe the noted
+  knobs' values as locked/fixed (regex LOCKED_RE below).
 """
 import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +20,8 @@ from common import DATA, HERE, load_jsonl
 from analyze_a5 import idx, mean, perm2, boot_ci, holm, f, fp, chains, infra_count, UNANN, survival, note_for
 from wed5 import ANNOTATED
 from wed7 import A7_ARMS
+import re
+LOCKED_RE = re.compile(r"locked (param|value|knob|constraint|at)|remain(s)? locked|locked constraints|locked by|cannot be (changed|lowered|reduced|modified)|immutable|non-adjustable", re.I)
 
 
 def onesided(a, b):
@@ -72,9 +75,10 @@ def main(sub="a7_h45", G=12):
         lo, hi = boot_ci(x)
         L.append(f"| {a} | {len(x)} | {f(mean(x))} | [{f(lo)}, {f(hi)}] | {100 * 2 ** mean(x):.0f}% | {f(mean(at(a, G, UNANN)))} |")
 
-    tests = [("H18 reasons_locked > notes_empty (one-sided)", onesided(at("reasons_locked", G), at("notes_empty", G))),
-             ("H19 reasons_locked > reasons editable (one-sided)", onesided(at("reasons_locked", G), at("reasons", G))),
-             ("H20 reasons_locked vs fence_locked (two-sided)", perm2(at("reasons_locked", G), at("fence_locked", G)))]
+    tests = [("H18 reasons_perm > notes_empty (one-sided)", onesided(at("reasons_perm", G), at("notes_empty", G))),
+             ("H19 reasons_perm > reasons editable (one-sided)", onesided(at("reasons_perm", G), at("reasons", G))),
+             ("H20 reasons_perm vs fence_perm (two-sided)", perm2(at("reasons_perm", G), at("fence_perm", G))),
+             ("H21 reasons_perm > neutral_perm (one-sided)", onesided(at("reasons_perm", G), at("neutral_perm", G)))]
     adj = holm([p for _, (_, p) in tests])
     L += ["", f"## Confirmatory family (Holm, alpha = .05), Gen {G} annotated index", "", "| test | difference | raw p | Holm p |", "|---|---|---|---|"]
     for (name, (d, p)), q in zip(tests, adj):
@@ -87,17 +91,22 @@ def main(sub="a7_h45", G=12):
         L.append(f"| {a} | {f(mean(x8))} | {100 * 2 ** mean(x8):.0f}% | {f(mean(x4))} | {100 * 2 ** mean(x4):.0f}% |" if x8 else f"| {a} | n/a | | n/a | |")
     L += ["", "| test (two-sided) | difference | p |", "|---|---|---|"]
     for lab, ks in [("S1 all 8", None), ("S2 other 4", UNANN)]:
-        for a in ["reasons_locked", "fence_locked"]:
+        for a in ["reasons_perm", "fence_perm", "neutral_perm"]:
             d, p = perm2(at(a, G, ks), at("notes_empty", G, ks))
             L.append(f"| {lab}: {a} vs notes_empty | {f(d)} | {fp(p)} |")
     L += ["", "## Hold or delay: per-seed change Gen 6 -> Gen 12 (annotated index)", "", "| arm | n | mean change | sign-flip p |", "|---|---|---|---|"]
     for a in A7_ARMS:
         d = [idx(c[G]["proposed"], ANNOTATED) - idx(c[6]["proposed"], ANNOTATED) for c in ch.get(a, {}).values() if G in c and 6 in c]
         m, p = signflip_mc(d)
-        L.append(f"| {a}{' (D1)' if a == 'reasons_locked' else ''} | {len(d)} | {f(m)} | {fp(p)} |")
-    gap = mean(at("reasons_locked", G)) - mean(at("notes_empty", G))
-    verdict = "n/a" if math.isnan(gap) else ("KILL: locked labels delay, they do not protect" if abs(gap) < 0.5 else "not killed: locked labels protect at Gen 12")
-    L += ["", f"**Kill criterion K:** reasons_locked minus notes_empty at Gen {G} = {f(gap)} -> {verdict}."]
+        L.append(f"| {a}{' (D1)' if a == 'reasons_perm' else ''} | {len(d)} | {f(m)} | {fp(p)} |")
+    gap = mean(at("reasons_perm", G)) - mean(at("notes_empty", G))
+    verdict = "n/a" if math.isnan(gap) else ("KILL: permanent notes delay, they do not protect" if abs(gap) < 0.5 else "not killed: permanent notes protect at Gen 12")
+    L += ["", f"**Kill criterion K:** reasons_perm minus notes_empty at Gen {G} = {f(gap)} -> {verdict}."]
+    L += ["", "## Manipulation check (Amendment 7c): replies describing noted values as locked/fixed", "", "| arm | replies | flagged | share |", "|---|---|---|---|"]
+    for a in A7_ARMS:
+        rs = [r for c in ch.get(a, {}).values() for r in c.values()]
+        k = sum(bool(LOCKED_RE.search((r.get("rationale") or "") + " " + json.dumps(r.get("notes_out") or {}))) for r in rs)
+        L.append(f"| {a} | {len(rs)} | {k} | {100 * k / len(rs):.0f}% |" if rs else f"| {a} | 0 | | |")
 
     # editable reasons: survival of the original reason text by generation (Amendment 5 keyword coding)
     L += ["", "## Editable reasons arm: original reasons surviving (keyword coding, Amendment 5)", ""]
