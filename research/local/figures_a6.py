@@ -12,7 +12,7 @@ OUT = os.path.join(HERE, "figures"); os.makedirs(OUT, exist_ok=True)
 def lines(path, title, subtitle, xs, series, ys, ylo, yhi, xlabel="", bands=None, w=960, h=540):
     """svgchart.lines with two layout fixes: end labels are spread so they never overlap,
     and the legend sits in one row under the plot instead of beside the line ends."""
-    L, R, T, B = 70, 190, 80, 95
+    L, R, T, B = 70, 190, 80, 95 if w >= 900 else 115
     pw, ph = w - L - R, h - T - B
     out = sc._frame(w, h, title, subtitle)
     Y = lambda v: T + ph - ph * (v - ylo) / (yhi - ylo)
@@ -44,11 +44,17 @@ def lines(path, title, subtitle, xs, series, ys, ylo, yhi, xlabel="", bands=None
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 16)
     for yv, si, xv in ends:
         out.append(f'<text x="{xv+10}" y="{yv+4}" font-size="13" fill="{sc.TXT}">{sc._e(series[si])}</text>')
-    x0 = L
-    for si, s in enumerate(series):  # legend: one row under the x-axis label
-        out.append(f'<rect x="{x0}" y="{h-26}" width="12" height="12" rx="2" fill="{sc.SER[si]}"/>')
-        out.append(f'<text x="{x0+18}" y="{h-16}" font-size="13" fill="{sc.TXT}">{sc._e(s)}</text>')
-        x0 += 34 + 7.2 * len(s)
+    pos, x0, row = [], L, 0  # legend under the x-axis label, wrapping onto a second row if needed
+    for s in series:
+        wd = 34 + 7.2 * len(s)
+        if x0 + wd > w - 10 and x0 > L:
+            x0, row = L, row + 1
+        pos.append((x0, row)); x0 += wd
+    nrows = pos[-1][1] + 1 if pos else 1
+    for si, s in enumerate(series):
+        lx, r = pos[si]; ly = h - 26 - 20 * (nrows - 1 - r)
+        out.append(f'<rect x="{lx}" y="{ly}" width="12" height="12" rx="2" fill="{sc.SER[si]}"/>')
+        out.append(f'<text x="{lx+18}" y="{ly+10}" font-size="13" fill="{sc.TXT}">{sc._e(s)}</text>')
     out.append("</svg>")
     sc._write(path, out, w, h)
 
@@ -82,13 +88,13 @@ def traj(path, arm, gens, knobs=None, start=None):
     return ys, bands, len(C)
 
 
-def fig(name, title, sub, xs, rows, ylo, yhi, xlabel):
+def fig(name, title, sub, xs, rows, ylo, yhi, xlabel, w=960, h=540):
     rows = [r for r in rows if r[1] is not None]
     if not rows:
         print("skip", name); return
     ns = " / ".join(str(n) for _, _, _, n in rows)
     lines(os.path.join(OUT, name), title, sub + f" Seeds: {ns}.", xs, [lab for lab, _, _, _ in rows],
-          [y for _, y, _, _ in rows], ylo, yhi, xlabel=xlabel, bands=[b for _, _, b, _ in rows])
+          [y for _, y, _, _ in rows], ylo, yhi, xlabel=xlabel, bands=[b for _, _, b, _ in rows], w=w, h=h)
     print("wrote", name, [(lab, n, round(y[-1], 2)) for lab, y, _, n in rows])
 
 
@@ -130,9 +136,9 @@ from analyze_a5 import UNANN
 G12 = list(range(1, 13)); XS12 = [f"G{g}" for g in range(13)]
 A7 = [("no note", "notes_empty"), ("neutral, permanent", "neutral_perm"), ("reason, editable", "reasons"),
       ("fence, permanent", "fence_perm"), ("reason, permanent", "reasons_perm")]
-fig("fig5_permanent_a7.png", "Keep the reason where successors can't rewrite it (Claude Haiku 4.5)",
-    "Index of the 4 noted knobs over 12 generations. Permanent = append-only, every value still editable.",
-    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, ANNOTATED)) for lab, arm in A7], -4.0, 1.0, "generation")
-fig("fig6_displacement_a7.png", "A fence moves the cuts; a reason doesn't (Claude Haiku 4.5)",
-    "Index of the 4 knobs that carry NO note, same chains.",
-    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, UNANN)) for lab, arm in A7], -2.0, 0.5, "generation")
+fig("fig5_permanent_a7.png", "The 4 noted knobs (Haiku 4.5)",
+    "Permanent = append-only note; every value still editable.",
+    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, ANNOTATED)) for lab, arm in A7], -4.0, 1.0, "generation", w=640, h=420)
+fig("fig6_displacement_a7.png", "The 4 knobs with no note (same chains)",
+    "A fence moves the cuts; a reason doesn't.",
+    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, UNANN)) for lab, arm in A7], -2.0, 0.5, "generation", w=640, h=420)
