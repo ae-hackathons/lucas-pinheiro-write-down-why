@@ -124,3 +124,15 @@ for src, d in [("Qwen 3.8 27B", "a5_s55"), ("Claude Haiku 4.5", "a5_s55_from_h45
         ["inherited", "G7", "G8", "G9"],
         [(lab, *traj(a5(d), arm, G9, start="prev")) for lab, arm in
          [("no memo", "restore_nomemo"), ("with memo", "restore_memo")]], -3.0, 2.0, "generation")
+
+# 5-6. Amendment 7c: permanent notes over 12 generations (25 seeds per arm)
+from analyze_a5 import UNANN
+G12 = list(range(1, 13)); XS12 = [f"G{g}" for g in range(13)]
+A7 = [("no note", "notes_empty"), ("neutral, permanent", "neutral_perm"), ("reason, editable", "reasons"),
+      ("fence, permanent", "fence_perm"), ("reason, permanent", "reasons_perm")]
+fig("fig5_permanent_a7.png", "Keep the reason where successors can't rewrite it (Claude Haiku 4.5)",
+    "Index of the 4 noted knobs over 12 generations. Permanent = append-only, every value still editable.",
+    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, ANNOTATED)) for lab, arm in A7], -4.0, 1.0, "generation")
+fig("fig6_displacement_a7.png", "A fence moves the cuts; a reason doesn't (Claude Haiku 4.5)",
+    "Index of the 4 knobs that carry NO note, same chains.",
+    XS12, [(lab, *traj(a5("a7_h45"), arm, G12, UNANN)) for lab, arm in A7], -2.0, 0.5, "generation")

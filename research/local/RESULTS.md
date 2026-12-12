@@ -1,8 +1,26 @@
 # Results
 
+## Headline: permanent notes over 12 generations, Amendment 7c (run 2026-12-11)
+
+Full report: `analysis/a7_h45.md`; figures `figures/fig5_permanent_a7.png`, `fig6_displacement_a7.png`. Claude Haiku 4.5, 5 arms × 25 seeds × 12 generations, 1,500 configs, 0 failures. Two pilots (`pilot_a7_v1`, `pilot_a7_v2`) changed the design before any main-run data (Amendments 7b, 7c); the third (`pilot_a7`) checked formats. None is pooled. Spend for A7, pilots included: about $6.60; total $16.80 of $25.
+
+| arm (Gen 12) | noted 4 knobs | other 4 knobs | all 8 | configs cutting a noted knob |
+|---|---|---|---|---|
+| no note | −3.70 (8%) | −1.31 (40%) | 18% | 213/300 |
+| neutral, permanent | −2.79 (14%) | −1.28 (41%) | 24% | 197/300 |
+| reason, editable | −1.44 (37%) | −1.17 (44%) | 40% | 153/300 |
+| fence, permanent | −0.01 (99%) | −1.36 (39%) | 62% | 1/300 |
+| **reason, permanent** | **+0.17 (112%)** | **−0.47 (72%)** | **90%** | **0/300** |
+
+- **Confirmatory (Holm over H18–H21):** permanent reason > no note (H18), > editable reason (H19), > permanent neutral note (H21), vs permanent fence (H20, +0.18): all p < 10⁻⁴.
+- **Hold, not delay (D1):** Gen 6 → Gen 12 change 0.00 for permanent reason and fence; no note, neutral and editable reason keep falling (each p < 10⁻⁴). Kill criterion K not met.
+- **Displacement (secondary):** the permanent fence leaves the other 4 knobs where no note does (p = .67); the permanent reason protects them (+0.85, p < 10⁻⁴).
+- **Manipulation check:** 3–6% of replies in every arm, no-note included, describe values as locked.
+- Only 6% of editable reasons survive to Gen 12.
+
 ## Final results: Claude, Amendments 4–6 (run 2026-12-11)
 
-The submission write-up is [`../paper/writeup.pdf`](../paper/writeup.pdf) (source [`../writeup-v3.md`](../writeup-v3.md)). Full reports: `analysis/a6_family.md` (confirmatory Holm family), `analysis/a5_h45.md`, `analysis/wed_h45.md`, `analysis/a5_s55_from_h45.md`. Figures: `figures/` (made by `figures_a6.py`). 10 seeds per arm; spend $10.17 of $25; 0 failed calls.
+The submission write-up is [`../paper/writeup.pdf`](../paper/writeup.pdf) (source [`../writeup-v3.md`](../writeup-v3.md)). Full reports: `analysis/a6_family.md` (confirmatory Holm family), `analysis/a5_h45.md`, `analysis/wed_h45.md`, `analysis/a5_s55_from_h45.md`. Figures: `figures/` (made by `figures_a6.py`). 10 seeds per arm; spend $10.17 at the time; 0 failed calls.
 
 | finding | numbers |
 |---|---|
