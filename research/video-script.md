@@ -1,7 +1,7 @@
 # Video script: Write down why (3-minute submission)
 
 Read the SAY line on each slide. The MORE part of each slide's presenter notes is for the 10-minute talk and questions.
-Total: 438 spoken words, about 175 seconds at 150 words per minute; keep pauses short.
+Total: 387 spoken words, about 155 seconds at 150 words per minute, leaving time for pauses.
 
 ## 1. 🇧🇷 AI Alignment Hackathon Brazil · Track 2: Evals for RSI
 
@@ -37,7 +37,7 @@ Does a note saying why a safeguard exists protect it? Chesterton says yes. But K
 
 ## 9. 🧪 The test · 4 dials get a note
 
-Four dials get a note: none, a do-not-lower fence, a one-line reason, or a reason plus a forewarning. Each AI may edit them.
+Four dials get a note: none, a do-not-lower fence, or a one-line reason. Each AI may keep, edit or delete it.
 
 ## 10. ✅ Result 2 · 6 generations
 
@@ -55,22 +55,14 @@ So we made the note permanent: readable, not editable, and every dial still adju
 
 A permanent "do not lower" froze its own dials, so the AIs cut the other four instead. The reason protected those too.
 
-## 14. ⚖️ Forewarning, from ancient courts
+## 14. 😮 What surprised us
 
-Ancient courts couldn't punish anyone not warned first. So we warned the AI: your rules will be judged as if they governed you. Drift fell by two thirds.
+Surprises: one memo, not the model, set the direction. A rule without a reason just moves the damage. And permanence alone barely helped; the reason did the work.
 
-## 15. 🔧 Can a better AI fix it?
-
-Can a better AI repair it? Claude Sonnet inherited Haiku's rules and restored them almost fully, but only without the memo.
-
-## 16. 😮 What surprised us
-
-Surprises: one memo, not the model, set the direction. A rule without a reason just moves the damage. And an ancient legal idea works on AI.
-
-## 17. ⚠️ Honest limits
+## 15. ⚠️ Honest limits
 
 Limits: it's a simulation, Haiku was chosen because it cuts, and the twelve-generation result is one model. Every test was preregistered.
 
-## 18. 🎯 What should change
+## 16. 🎯 What should change
 
-So: write down why, not just don't. Keep it where the next AI can read it but not edit it. Forewarn the rule-writer. Audit the instructions, not just the AI.
+So: write down why, not just don't. Keep it where the next AI can read it but not edit it. And audit the instructions, not just the AI.
