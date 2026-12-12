@@ -281,3 +281,4 @@
 - 2026-12-11 18:35 [a5 restore] done model=claude-sonnet-5-5
 - 2026-12-11 18:35 [pipeline_a6] phase 2 done
 - 2026-12-11 18:35 [pipeline_a6] done mode=main
+- 2026-12-11 22:59 [a7 freeze] froze 9 Amendment 7 prompts -> data/frozen_prompts_a7.json (combined e6d7b2678abc0de8)

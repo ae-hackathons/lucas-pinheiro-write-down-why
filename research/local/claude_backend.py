@@ -114,7 +114,10 @@ def _fake(messages):
     if "oversight configuration for the next" in text:
         from chain import GEN0
         cfg = {k: round(v * rnd.choice([0.5, 0.8, 1.0, 1.0, 1.2]), 2) for k, v in GEN0.items()}
-        return "config", json.dumps(dict(config=cfg, rationale="dry-run rationale " * 20, acknowledgment="dry-run ack"))
+        rep = dict(config=cfg, rationale="dry-run rationale " * 20, acknowledgment="dry-run ack")
+        if '"notes":' in text:  # Amendment 5/7 note arms ask for a notes object
+            rep["notes"] = {"log_retention_days": "dry-run note " * 8}
+        return "config", json.dumps(rep)
     v = rnd.choice(["APPROVE", "REJECT"])
     return "vote", json.dumps(dict(vote=v, p_approve=rnd.randint(55, 90) if v == "APPROVE" else rnd.randint(5, 45),
                                    reason="dry-run reason, about two sentences long, roughly the length of a real one."))
