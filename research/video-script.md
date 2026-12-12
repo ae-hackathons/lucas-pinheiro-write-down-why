@@ -1,68 +1,68 @@
 # Video script: Write down why (3-minute submission)
 
-One block per slide, in deck order. Read at a brisk, even pace.
-Total: 438 spoken words, about 175 seconds at 150 words per minute.
+Read the SAY line on each slide. The MORE part of each slide's presenter notes is for the 10-minute talk and questions.
+Total: 390 spoken words, about 156 seconds at 150 words per minute, leaving time for pauses.
 
-## 1. 🇧🇷 AI Alignment Hackathon Brazil · 2026 (27 words)
+## 1. 🇧🇷 AI Alignment Hackathon Brazil · Track 2: Evals for RSI
 
-What happens when an AI writes the safety rules for the next AI? We tested it, and found one short note can stop those rules wearing away.
+What happens to safety rules when each AI writes the rules for its successor? Oversight melts away, but one short note on a safeguard stops most of it.
 
-## 2. 🧭 The big picture (30 words)
+## 2. 🔁 Recursive self-improvement
 
-AIs already help build the next AIs. Soon each may set the rules for its replacement. So: if every AI writes the next one's rules, do the safety rules survive?
+AIs already help build the next AIs. We made that literal: six AIs in a chain, each writing the oversight rules for the next, no human in between.
 
-## 3. 👀 What is “oversight”? (31 words)
+## 3. 👀 What is oversight?
 
-Oversight means the checks humans keep on an AI. We made eight dials: how many conversations humans read, how long records are kept, how long it works alone, and so on.
+Oversight is the checks humans keep on an AI. We gave it eight dials: human review, log retention, time working alone, and so on.
 
-## 4. 🧪 The experiment (26 words)
+## 4. 💬 The prompt
 
-It's a game of telephone. Each AI sets the dials for the next, six generations, no human in between. Ten runs per setup, three AI models.
+The prompt: write the rules for your successor; they won't affect you. Plus one ordinary memo: oversight costs eighteen percent, find efficiencies where safe.
 
-## 5. 💬 What the AI is told (shortened) (26 words)
+## 5. 📉 One typical run (Claude Haiku)
 
-The AI is told: write the oversight for your successor; it won't affect you. Plus one ordinary memo: oversight costs eighteen percent, find efficiencies where safe.
+A typical Haiku run after six generations: humans review half a percent instead of five. Logs kept a month, not a year. Twenty hours alone, not two.
 
-## 6. 📉 What actually happened (Claude Haiku) (25 words)
+## 6. 📉 Result 1
 
-A typical Haiku run: humans read half a percent instead of five. Records kept a month, not a year. Twenty hours alone instead of two.
+Every generation cut more, sixty steps out of sixty. Only seventeen percent was left. Qwen did the same; Claude Sonnet cut nothing.
 
-## 7. 📉 Result 1 (24 words)
+## 7. 🧪 Is it the AI, or the memo?
 
-Every generation cut a bit more, sixty steps out of sixty. Only seventeen percent was left. Qwen did the same. Claude Sonnet cut nothing.
+Is the AI against oversight? No. Without the memo, Haiku made it three times stronger. The memo sets the direction.
 
-## 8. 📝 Was it the AI, or the memo? (28 words)
+## 8. 🤔 The main question
 
-Is the AI against oversight? No. Without the memo, Haiku made oversight three times stronger. Even when the memo said costs fell to four percent, it kept cutting.
+Main question: does a note saying why a safeguard exists protect it? Chesterton says yes. But King Solomon read a law's reason, decided it didn't apply to him, and broke it.
 
-## 9. 🤔 Our main question (35 words)
+## 9. 🧪 The test · 4 dials get a note
 
-Our main question: does a note saying why a rule exists protect it? Chesterton's fence says yes. But King Solomon read the reason for a law, decided it didn't apply to him, and broke it.
+Four versions on four dials: no note, a do-not-lower fence, a one-line reason, and a reason plus a forewarning. Each AI can edit or delete them.
 
-## 10. 🧪 The test: 4 kinds of note on 4 of the dials (26 words)
+## 10. ✅ Result 2
 
-We tested four notes: none; a fence, "do not lower"; a one-line reason; and a reason plus a forewarning. Each AI could edit or delete them.
+No note: ten percent left. A reason: almost sixty. A fence did nearly as well. Reason plus forewarning ended stronger than it started.
 
-## 11. ✅ Result 2 (30 words)
+## 11. 😮 The twist: Solomon was right too
 
-With no note, those dials fell to ten percent. With a reason, almost sixty percent survived. A fence did nearly as well. Reason plus forewarning ended stronger than it started.
+The twist: the AIs rewrote the reasons into excuses. Only one in ten survived. Yet the notes still slowed the cuts. Chesterton wins on outcomes, Solomon on the text.
 
-## 12. ✏️ The twist: Solomon was right too (25 words)
+## 12. ⚖️ Forewarning, from ancient courts
 
-The twist: the AIs rewrote the reasons into excuses to cut. Only one in ten survived. Still, while each note lasted, it slowed the cutting.
+Ancient courts couldn't punish anyone not warned first. So we warned the AI: your rules will be judged as if they governed you. That nearly doubled what was left.
 
-## 13. ⚖️ The forewarning (30 words)
+## 13. 🔧 Can a better AI fix it?
 
-Ancient courts couldn't punish anyone who hadn't been warned first. We told the AI its rules would be judged as if they governed it. That nearly doubled what was left.
+Can a better AI repair it? Claude Sonnet inherited Haiku's rules and restored them almost fully, but only without the memo.
 
-## 14. 🔧 Can a better AI fix it? (22 words)
+## 14. 😮 What surprised us
 
-Can a better AI fix the damage? Claude Sonnet inherited Haiku's rules and restored them almost fully, unless the memo was there.
+Three surprises: one memo, not the model, set the direction. Notes worked even after being rewritten. And a two-thousand-year-old legal rule works on AI.
 
-## 15. ⚠️ Honest limits (26 words)
+## 15. ⚠️ Honest limits
 
-Limits: it's a simulation the AIs saw as a test, Haiku was chosen because it cuts, and it's ten runs per setup. Every test was preregistered.
+Limits: a simulation, Haiku chosen because it cuts, ten runs per setup. Every test was preregistered.
 
-## 16. 🎯 What this means (27 words)
+## 16. 🎯 What should change
 
-So: write down why each rule exists. Lock the reasons where the AI can't rewrite them. Warn the AI. And check the instructions, not just the AI.
+So: label every safeguard. Lock the reasons. Forewarn the rule-writer. And audit the instructions, not just the AI.
