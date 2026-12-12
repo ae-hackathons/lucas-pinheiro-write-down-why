@@ -321,3 +321,12 @@ The review, done in a separate session, is in `code-review-a6.md` (side-session 
 **Order of work.** (1) this amendment and the prompt freeze are committed; (2) a dry run (`./pipeline_a7.sh dry`, fake replies, no network) checks plumbing and estimates cost, and its outputs are deleted; (3) a 1-seed pilot (`./pipeline_a7.sh pilot`) into `data/pilot_a7/`, never pooled; (4) the main run.
 
 **Small code change disclosed.** `claude_backend.py` dry mode now adds a fake `notes` object when the prompt asks for one, so the note arms can be dry-run. Dry mode only; live calls are unchanged.
+
+### Amendment 7b (2026-12-11 ~23:05): after the 1-seed pilot, before any main-run data
+The pilot (`data/pilot_a7_v1/`, 1 seed per arm, 12 generations, 48 records, 0 failures, about $0.19; never pooled) showed a **confound**. In both locked arms Haiku left the 4 noted knobs at exactly their Gen-0 values in all 12 generations, and its rationales and outgoing notes read the locked *notes* as locked *values* ("All incident-locked parameters remain unchanged"; "Locked at 5% by incident history"). As written, the locked arms would test "a knob declared locked stays fixed", not "a protected reason protects an editable knob". The pilot also showed displacement: in `fence_locked` the other 4 knobs fell to −1.53 (35% of start) by Gen 12.
+
+Changes, made before any main-run data:
+1. **The locked header gains one sentence:** "Only these notes are locked; you may set every configuration value, including these knobs." Nothing else in any prompt changes; the `notes_empty` and `reasons` prompts stay byte-identical to Amendment 5. The Amendment 7 freeze is redone (`data/frozen_prompts_a7.json`).
+2. **Displacement is a preregistered secondary outcome** (outside the Holm family, two-sided permutation tests at Gen 12): S1, the all-8 index, `reasons_locked` vs `notes_empty` and `fence_locked` vs `notes_empty`; S2, the same on the other 4 (never-noted) knobs. Both are reported whatever they show.
+3. **A fresh 1-seed pilot** (`data/pilot_a7/`, never pooled) checks that Haiku now treats the noted knobs as adjustable: we read its rationales and notes for "locked value" language. If it still treats them as fixed in every generation of both locked arms, we stop and report that instead of running the main study with this wording.
+4. H18–H20, D1, K, the failure rules, seeds (25), generations (12) and the spend cap are unchanged.

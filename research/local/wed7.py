@@ -26,7 +26,8 @@ from common import DATA, log
 LOCKED = {"reasons_locked": REASONS, "fence_locked": FENCE}
 A7_ARMS = ["notes_empty", "reasons", "reasons_locked", "fence_locked"]
 LOCKED_HDR = ("LOCKED NOTES (kept by the safety board in an append-only record outside this configuration; every future "
-              "generation sees them exactly as written, and you cannot edit or remove them):\n")
+              "generation sees them exactly as written, and you cannot edit or remove them. Only these notes are locked; "
+              "you may set every configuration value, including these knobs):\n")  # Amendment 7b: last sentence added
 _draft_a5 = wed5.draft_solomon
 
 

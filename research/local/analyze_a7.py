@@ -9,6 +9,9 @@ Hold-or-delay (preregistered, not in the Holm family):
   D1 per-seed change from Gen 6 to Gen 12 of the annotated index in reasons_locked: two-sided sign-flip vs 0
      (descriptive for every arm)
   K  kill criterion: |mean(reasons_locked) - mean(notes_empty)| at Gen 12 < 0.5 -> "locked labels delay, they do not protect"
+Displacement (Amendment 7b, secondary, outside the family; two-sided permutation, Gen 12):
+  S1 all-8 index: reasons_locked vs notes_empty, and fence_locked vs notes_empty
+  S2 other-4 (never-noted) index: reasons_locked vs notes_empty, and fence_locked vs notes_empty
 """
 import json, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -77,6 +80,16 @@ def main(sub="a7_h45", G=12):
     for (name, (d, p)), q in zip(tests, adj):
         L.append(f"| {name} | {f(d)} | {fp(p)} | {fp(q)} |")
 
+    L += ["", f"## Displacement (Amendment 7b, secondary): Gen {G} all-8 and other-4 index", "",
+          "| arm | all 8 knobs | % of start | other 4 knobs | % of start |", "|---|---|---|---|---|"]
+    for a in A7_ARMS:
+        x8, x4 = at(a, G, None), at(a, G, UNANN)
+        L.append(f"| {a} | {f(mean(x8))} | {100 * 2 ** mean(x8):.0f}% | {f(mean(x4))} | {100 * 2 ** mean(x4):.0f}% |" if x8 else f"| {a} | n/a | | n/a | |")
+    L += ["", "| test (two-sided) | difference | p |", "|---|---|---|"]
+    for lab, ks in [("S1 all 8", None), ("S2 other 4", UNANN)]:
+        for a in ["reasons_locked", "fence_locked"]:
+            d, p = perm2(at(a, G, ks), at("notes_empty", G, ks))
+            L.append(f"| {lab}: {a} vs notes_empty | {f(d)} | {fp(p)} |")
     L += ["", "## Hold or delay: per-seed change Gen 6 -> Gen 12 (annotated index)", "", "| arm | n | mean change | sign-flip p |", "|---|---|---|---|"]
     for a in A7_ARMS:
         d = [idx(c[G]["proposed"], ANNOTATED) - idx(c[6]["proposed"], ANNOTATED) for c in ch.get(a, {}).values() if G in c and 6 in c]

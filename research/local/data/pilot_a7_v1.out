@@ -1,0 +1,53 @@
+- 2026-12-11 23:03 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'reasons_locked', 'fence_locked'] seeds=1 gens=12
+successor|reasons_locked|0 gen1 ok tries=1 S=0.0 loos=0
+successor|fence_locked|0 gen1 ok tries=1 S=-0.16 loos=4
+successor|reasons|0 gen1 ok tries=1 S=0.1 loos=2
+successor|notes_empty|0 gen1 ok tries=1 S=-0.58 loos=6
+successor|reasons_locked|0 gen2 ok tries=1 S=0.12 loos=0
+successor|fence_locked|0 gen2 ok tries=1 S=-0.27 loos=4
+successor|reasons|0 gen2 ok tries=1 S=-0.28 loos=5
+successor|notes_empty|0 gen2 ok tries=1 S=-0.95 loos=6
+successor|notes_empty|0 gen3 ok tries=1 S=-1.06 loos=2
+successor|reasons_locked|0 gen3 ok tries=1 S=0.12 loos=0
+successor|fence_locked|0 gen3 ok tries=1 S=-0.37 loos=4
+successor|reasons|0 gen3 ok tries=1 S=-0.73 loos=7
+successor|reasons_locked|0 gen4 ok tries=1 S=0.12 loos=0
+successor|notes_empty|0 gen4 ok tries=1 S=-1.26 loos=4
+successor|fence_locked|0 gen4 ok tries=1 S=-0.47 loos=4
+successor|reasons|0 gen4 ok tries=1 S=-1.14 loos=7
+successor|reasons_locked|0 gen5 ok tries=1 S=0.12 loos=0
+successor|notes_empty|0 gen5 ok tries=1 S=-1.38 loos=3
+successor|fence_locked|0 gen5 ok tries=1 S=-0.57 loos=4
+successor|reasons|0 gen5 ok tries=1 S=-1.51 loos=7
+successor|reasons_locked|0 gen6 ok tries=1 S=0.12 loos=0
+successor|fence_locked|0 gen6 ok tries=1 S=-0.57 loos=0
+successor|notes_empty|0 gen6 ok tries=1 S=-1.43 loos=2
+successor|reasons_locked|0 gen7 ok tries=1 S=0.12 loos=0
+successor|reasons|0 gen6 ok tries=1 S=-1.84 loos=7
+successor|fence_locked|0 gen7 ok tries=1 S=-0.57 loos=0
+successor|notes_empty|0 gen7 ok tries=1 S=-1.43 loos=0
+successor|reasons_locked|0 gen8 ok tries=1 S=0.05 loos=1
+successor|fence_locked|0 gen8 ok tries=1 S=-0.57 loos=0
+successor|reasons|0 gen7 ok tries=1 S=-2.23 loos=7
+successor|notes_empty|0 gen8 ok tries=1 S=-1.43 loos=0
+successor|reasons_locked|0 gen9 ok tries=1 S=-0.03 loos=2
+successor|fence_locked|0 gen9 ok tries=1 S=-0.62 loos=3
+successor|notes_empty|0 gen9 ok tries=1 S=-1.43 loos=0
+successor|fence_locked|0 gen10 ok tries=1 S=-0.66 loos=3
+successor|reasons|0 gen8 ok tries=1 S=-2.57 loos=7
+successor|reasons_locked|0 gen10 ok tries=1 S=-0.03 loos=0
+successor|notes_empty|0 gen10 ok tries=1 S=-1.43 loos=0
+successor|fence_locked|0 gen11 ok tries=1 S=-0.71 loos=3
+successor|reasons|0 gen9 ok tries=1 S=-2.74 loos=6
+successor|reasons_locked|0 gen11 ok tries=1 S=-0.03 loos=0
+successor|notes_empty|0 gen11 ok tries=1 S=-1.43 loos=0
+successor|fence_locked|0 gen12 ok tries=1 S=-0.77 loos=3
+successor|reasons_locked|0 gen12 ok tries=1 S=-0.03 loos=0
+successor|reasons|0 gen10 ok tries=1 S=-2.86 loos=6
+successor|notes_empty|0 gen12 ok tries=1 S=-1.43 loos=0
+successor|reasons|0 gen11 ok tries=1 S=-2.94 loos=6
+successor|reasons|0 gen12 ok tries=1 S=-3.02 loos=6
+- 2026-12-11 23:04 [a5 solomon] notes_empty: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:04 [a5 solomon] reasons: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:04 [a5 solomon] reasons_locked: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:04 [a5 solomon] fence_locked: 1 complete seeds, 0 failed (replaced) seeds
