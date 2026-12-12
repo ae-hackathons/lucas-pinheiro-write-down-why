@@ -132,6 +132,8 @@ for src, d in [("Qwen 3.8 27B", "a5_s55"), ("Claude Haiku 4.5", "a5_s55_from_h45
          [("no memo", "restore_nomemo"), ("with memo", "restore_memo")]], -3.0, 2.0, "generation")
 
 # 5-6. Amendment 7c: permanent notes over 12 generations (25 seeds per arm)
+# AE Studio palette: grays for context arms, orange for the permanent reason
+sc.SER[:5] = ["#a1a1aa", "#52525b", "#ff8a66", "#18181b", "#ff3c00"]; sc.TXT, sc.TXT2, sc.GRID = "#18181b", "#71717a", "#e4e4e7"
 from analyze_a5 import UNANN
 G12 = list(range(1, 13)); XS12 = [f"G{g}" for g in range(13)]
 A7 = [("no note", "notes_empty"), ("neutral, permanent", "neutral_perm"), ("reason, editable", "reasons"),
