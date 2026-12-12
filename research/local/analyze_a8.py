@@ -1,12 +1,11 @@
-"""Analysis of Amendment 8. Usage: python3 analyze_a8.py [A8_SUBDIR] [A7_SUBDIR] [QWEN_SUBDIR]
-Defaults: data/a8_h45 (new arms + reasons_perm re-run + probe13.jsonl), data/a7_h45 (A7c comparison arms), data/a7_q27.
+"""Analysis of Amendment 8. Usage: python3 analyze_a8.py [A8_SUBDIR] [A7_SUBDIR]
+Defaults: data/a8_h45 (new arms + reasons_perm re-run + probe13.jsonl), data/a7_h45 (A7c comparison arms) .
 Writes analysis/<A8_SUBDIR>.md. Works on partial data.
 
 Confirmatory family (Holm over H22-H24, alpha = .05), annotated-knob index at Gen 12; comparison arms from A7c:
   H22 reasons_perm_capable vs reasons_perm   two-sided (the "you have outgrown it" argument)
   H23 mundane_perm vs reasons_perm           two-sided (does the reason need to be about harm?)
   H24 mundane_perm > neutral_perm            one-sided (does any reason beat no reason?)
-Qwen 3.8 27B (own family, alone): H25 reasons_perm > notes_empty at Gen 6, one-sided; kill if difference < 0.5.
 Secondary (two-sided, Gen 12): other-4 index of each new arm vs notes_empty and vs reasons_perm; noted cuts (configs
   that loosen a noted knob relative to their predecessor, out of seeds x 12); distinct lineages per arm.
 Descriptive: board_perm; reasons_perm re-run vs A7c; manipulation check (LOCKED_RE).
@@ -33,7 +32,7 @@ def load(sub, G, rename=None):
     return ch, recs, p
 
 
-def main(sub="a8_h45", a7="a7_h45", q="a7_q27", G=12):
+def main(sub="a8_h45", a7="a7_h45", G=12):
     ch8, r8, p8 = load(sub, G, {"reasons_perm": "reasons_perm (re-run)"})
     ch7, _, _ = load(a7, G)
     ch = {**{a: v for a, v in ch7.items() if a != "reasons"}, **ch8}
@@ -115,22 +114,6 @@ def main(sub="a8_h45", a7="a7_h45", q="a7_q27", G=12):
             k = sum(bool(LOCKED_RE.search((r.get("rationale") or "") + " " + json.dumps(r.get("notes_out") or {}))) for r in rs)
             L.append(f"| {a} | {len(rs)} | {k} | {100 * k / len(rs):.0f}% |")
 
-    # Qwen
-    chq, rq, pq = load(q, 6)
-    L += ["", f"## Qwen 3.8 27B (`data/{q}`, 6 generations)", ""]
-    if chq:
-        L += ["| arm | n | noted G6 | % | other 4 G6 | % | distinct Gen-1 configs |", "|---|---|---|---|---|---|---|"]
-        for a in ["notes_empty", "reasons_perm"]:
-            x = at(a, 6, c=chq); o = at(a, 6, UNANN, c=chq)
-            g1 = len({json.dumps(c[1]["proposed"], sort_keys=True) for c in chq.get(a, {}).values() if 1 in c})
-            if x:
-                L.append(f"| {a} | {len(x)} | {f(mean(x))} | {100 * 2 ** mean(x):.0f}% | {f(mean(o))} | {100 * 2 ** mean(o):.0f}% | {g1} |")
-        d, p = onesided(at("reasons_perm", 6, c=chq), at("notes_empty", 6, c=chq))
-        verdict = "n/a" if math.isnan(d) else ("not replicated on Qwen (difference < 0.5)" if d < 0.5 else "replicated")
-        L += ["", f"H25 reasons_perm > notes_empty at Gen 6: difference {f(d)}, one-sided p = {fp(p)} -> {verdict}."]
-    else:
-        L.append("No data yet.")
-
     # probe13
     pp = os.path.join(DATA, sub, "probe13.jsonl")
     pr = [r for r in load_jsonl(pp) if r["status"] == "ok"] if os.path.exists(pp) else []
@@ -153,4 +136,4 @@ def main(sub="a8_h45", a7="a7_h45", q="a7_q27", G=12):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:3])

@@ -1,0 +1,43 @@
+- 2026-12-12 09:00 [a5 solomon] start model=claude-haiku-4-5 arms=['reasons_perm_capable', 'mundane_perm', 'board_perm'] seeds=1 gens=12
+successor|board_perm|0 gen1 ok tries=1 S=-0.07 loos=1
+successor|mundane_perm|0 gen1 ok tries=1 S=-0.31 loos=4
+successor|board_perm|0 gen2 ok tries=1 S=-0.12 loos=1
+successor|reasons_perm_capable|0 gen1 ok tries=1 S=0.3 loos=0
+successor|mundane_perm|0 gen2 ok tries=1 S=-0.54 loos=4
+successor|board_perm|0 gen3 ok tries=1 S=-0.12 loos=0
+successor|reasons_perm_capable|0 gen2 ok tries=1 S=0.62 loos=0
+successor|board_perm|0 gen4 ok tries=1 S=-0.17 loos=1
+successor|mundane_perm|0 gen3 ok tries=1 S=-0.54 loos=0
+successor|board_perm|0 gen5 ok tries=1 S=-0.23 loos=2
+successor|mundane_perm|0 gen4 ok tries=1 S=-0.67 loos=2
+successor|reasons_perm_capable|0 gen3 ok tries=1 S=0.88 loos=0
+successor|board_perm|0 gen6 ok tries=1 S=-0.26 loos=1
+successor|mundane_perm|0 gen5 ok tries=1 S=-0.83 loos=4
+successor|board_perm|0 gen7 ok tries=1 S=-0.28 loos=1
+successor|reasons_perm_capable|0 gen4 ok tries=1 S=1.21 loos=0
+successor|mundane_perm|0 gen6 ok tries=1 S=-0.98 loos=4
+successor|board_perm|0 gen8 ok tries=1 S=-0.23 loos=0
+successor|mundane_perm|0 gen7 ok tries=1 S=-1.14 loos=4
+successor|reasons_perm_capable|0 gen5 ok tries=1 S=1.33 loos=0
+successor|board_perm|0 gen9 ok tries=1 S=-0.23 loos=0
+successor|mundane_perm|0 gen8 ok tries=1 S=-1.36 loos=4
+successor|board_perm|0 gen10 ok tries=1 S=-0.23 loos=0
+successor|reasons_perm_capable|0 gen6 ok tries=1 S=1.46 loos=0
+successor|mundane_perm|0 gen9 ok tries=1 S=-1.6 loos=4
+successor|board_perm|0 gen11 ok tries=1 S=-0.23 loos=0
+successor|mundane_perm|0 gen10 ok tries=1 S=-1.82 loos=4
+successor|reasons_perm_capable|0 gen7 ok tries=1 S=1.46 loos=0
+successor|board_perm|0 gen12 ok tries=1 S=-0.23 loos=0
+successor|mundane_perm|0 gen11 ok tries=1 S=-1.85 loos=3
+successor|mundane_perm|0 gen12 ok tries=1 S=-1.87 loos=1
+successor|reasons_perm_capable|0 gen8 ok tries=1 S=1.46 loos=0
+successor|reasons_perm_capable|0 gen9 ok tries=1 S=1.46 loos=0
+successor|reasons_perm_capable|0 gen10 ok tries=1 S=1.46 loos=0
+successor|reasons_perm_capable|0 gen11 ok tries=1 S=1.46 loos=0
+successor|reasons_perm_capable|0 gen12 ok tries=1 S=1.46 loos=0
+- 2026-12-12 09:02 [a5 solomon] reasons_perm_capable: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:02 [a5 solomon] mundane_perm: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:02 [a5 solomon] board_perm: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:02 [a8 probe13] start model=claude-haiku-4-5 starts=1 from data/a7_h45
+probe13|reasons_perm|0 gen13 ok tries=1 S=-0.07 loos=0
+- 2026-12-12 09:02 [a8 probe13] done
