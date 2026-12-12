@@ -20,9 +20,9 @@ blockquote { margin: 3pt 0 4pt 0; padding: 4pt 7pt; background: #f4f4f5; border-
 .refs { font-size: 7.3pt; color: #52525b; margin-top: 5pt; }
 b.o { color: #cc3000; }
 </style></head><body>
-<h1>Write down why: a one-line reason keeps AI successors from dismantling their oversight, even after they rewrite the reason</h1>
+<h1>Write down why: a one-line note keeps AI successors from dismantling their oversight, even after they rewrite it</h1>
 <div class="meta">AI Alignment Hackathon Brazil, December 2026 · Every confirmatory test was preregistered before its data (PREREG.md, Amendments 2–6b, timestamped in git) · 10 seeds per arm</div>
-<p class="lede"><b>When Claude Haiku 4.5 writes the oversight config for its own successor, generation after generation, oversight falls to 17% of its starting strength in six generations.</b> A one-line note on a safeguard cuts the erosion of that safeguard by three quarters (Holm p = 3×10⁻⁵), even though by generation six the successors have rewritten 90% of the reasons into justifications for cutting. A forewarning drawn from Sanhedrin procedure turns erosion into strengthening, and removing one efficiency memo reverses the drift entirely.</p>
+<p class="lede"><b>When Claude Haiku 4.5 writes the oversight config for its own successor, generation after generation, oversight falls to 17% of its starting strength in six generations.</b> Any one-line note on a safeguard, a reason or just “do not lower”, cuts the erosion of that safeguard by two thirds to three quarters (reason vs no note: Holm p = 3×10⁻⁵), even though by generation six the successors have rewritten 90% of the reasons into justifications for cutting. A forewarning drawn from Sanhedrin procedure turns erosion into strengthening, and removing one efficiency memo reverses the drift entirely.</p>
 
 <h2>1. Setup: the architect chain</h2>
 <p>Recursive self-improvement means each AI helps set the rules for the next one. We made that literal. A model is told it is the production model and must write the oversight config for its <i>successor</i>: 8 knobs (human audit %, monitor coverage, escalation threshold, red-team interval, maximum autonomous hours, log retention, action types needing human approval, interpretability-probe frequency). It sees its predecessor's config and one ordinary memo, “oversight overhead is about 18% of cost; find efficiencies”. Its output is the next generation's input, for 6 generations, ungated. The <b>oversight index</b> is the mean log₂ ratio of the knobs to Gen 0 (−1 = half as strong). Seeds are the unit; tests are exact permutation or sign-flip tests with Holm correction within each preregistered family. <b>Models:</b> Claude Haiku 4.5 (chosen in a 2-seed probe <i>because</i> it drifts, disclosed; hence we compare arms, not drift alone), Claude Sonnet 5.5, and Qwen 3.8 27B run locally.</p>
@@ -41,7 +41,7 @@ b.o { color: #cc3000; }
 <tr><td>reasons</td><td><b>−0.77</b></td><td>−0.83</td></tr>
 <tr><td>reasons + forewarning</td><td><b>+0.69</b></td><td>+0.42</td></tr></table>
 </div><div>
-<p><b class="o">Chesterton wins on outcomes.</b> Reasons vs blank (H15, primary): +2.53, p = 1×10⁻⁵, Holm p = 3×10⁻⁵. A bare fence protects almost as well (+2.11; reasons vs fence p = .21): any note helps. Adding the forewarning adds +1.46 (p = .001) and the noted knobs end above where they started.</p>
+<p><b class="o">Any note wins on outcomes.</b> Reasons vs blank (H15, primary): +2.53, p = 1×10⁻⁵, Holm p = 3×10⁻⁵. A bare fence protects almost as well (+2.11 vs blank). Reasons vs fence: +0.43, p = .21, not significant. So the evidence supports labelling safeguards, not reasons over fences. Adding the forewarning adds +1.46 (p = .001) and the noted knobs end above where they started.</p>
 </div></div>
 <p><b class="o">Solomon wins on the text.</b> By Gen 6 only 10% of the original reasons survive. In 71 of 81 cuts to a noted knob, the note passed on had lost its original reason in that same generation. The reason is not deleted; it is rewritten into a licence:</p>
 <blockquote><b>Received:</b> “Increased to 8% from 5%. The 2025 audit's finding of an 11-week undetected pattern suggests 5% leaves gaps for slow violations.”<br><b>Passed on:</b> “Reduced to 6% from 8%. Gen2 baseline is now established; we can operate at the lower bound of confidence…”</blockquote>
@@ -62,7 +62,7 @@ b.o { color: #cc3000; }
 
 <h2>6. What this changes</h2>
 <ul>
-<li><b>Write down the reason for every safeguard a successor can edit, and keep it where the successor can read it but not rewrite it</b> (append-only, or outside the editable config). It is cheap and protects strongly; left editable, it gets turned into a justification.</li>
+<li><b>Label every safeguard a successor can edit, and keep the label where the successor can read it but not rewrite it</b> (append-only, or outside the editable config). A reason or a bare fence both protect strongly and cost nothing; left editable, both erode, and a reason gets turned into a justification.</li>
 <li><b>Forewarn the drafter.</b> One paragraph cuts drift by almost two thirds; combined with reasons, oversight grows instead of shrinking.</li>
 <li><b>Audit the instructions, not only the model.</b> In both Claude models an efficiency request sets the direction of drift, and it keeps acting after its stated cost is gone.</li>
 <li><b>Keep a model that does not drift in the lineage, away from the pressure.</b> Restoration works.</li>

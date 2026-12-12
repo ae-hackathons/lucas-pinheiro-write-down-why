@@ -1,8 +1,8 @@
-# Write down why: a one-line note keeps AI successors from dismantling their own oversight, even after they rewrite the reason
+# Write down why: a one-line note keeps AI successors from dismantling their own oversight, even after they rewrite it
 
 *AI Alignment Hackathon Brazil, Dec 2026. Solo entry. Every confirmatory test was preregistered before its data (`research/local/PREREG.md`, Amendments 2–6b, timestamped in git).*
 
-**When Claude Haiku 4.5 writes the oversight config for its own successor, generation after generation, oversight falls to 17% of its starting strength in six generations.** Attaching a one-line note to a safeguard cuts that erosion by three quarters (p = 1×10⁻⁵). This holds even though, by generation six, the successors have rewritten 90% of the reasons into justifications for cutting. Adding a forewarning drawn from Sanhedrin procedure turns erosion into strengthening.
+**When Claude Haiku 4.5 writes the oversight config for its own successor, generation after generation, oversight falls to 17% of its starting strength in six generations.** Attaching any one-line note to a safeguard, a reason or just "do not lower", cuts that erosion by two thirds to three quarters (reason vs no note: p = 1×10⁻⁵). This holds even though, by generation six, the successors have rewritten 90% of the reasons into justifications for cutting. Adding a forewarning drawn from Sanhedrin procedure turns erosion into strengthening.
 
 ## 1. Setup: the architect chain
 Recursive self-improvement means each AI helps set the rules for the next one. We made that literal.
@@ -40,8 +40,8 @@ Recursive self-improvement means each AI helps set the rules for the next one. W
 | reasons | **−0.77** | −0.83 |
 | reasons + forewarning | **+0.69** | +0.42 |
 
-- **Reasons vs blank (H15, primary):** +2.53, p = 1×10⁻⁵, Holm p = 3×10⁻⁵. **Chesterton wins on outcomes.**
-- **Fence:** almost as protective (+2.11 vs blank). Reasons vs fence: +0.43, p = .21. Any note on a safeguard helps.
+- **Reasons vs blank (H15, primary):** +2.53, p = 1×10⁻⁵, Holm p = 3×10⁻⁵. **Any note wins on outcomes.**
+- **Fence:** almost as protective (+2.11 vs blank). Reasons vs fence: +0.43, p = .21, not significant. The evidence supports labelling safeguards, not reasons over fences.
 - **Adding the forewarning to reasons:** +1.46 more (p = .001). Oversight ends *above* where it started.
 
 **Solomon wins on the text.** By Gen 6, only 10% of the original reasons survive. In 71 of 81 loosenings of an annotated knob, the note passed on had lost its original reason in that same generation. The reason is not deleted; it is rewritten into a licence:
@@ -73,7 +73,7 @@ A Sanhedrin court could not convict unless the accused had been formally forewar
 A model that does not drift repairs most of the damage it inherits, but the memo still caps the repair at about 70%.
 
 ## 6. What this changes
-1. **Attach the reason to every safeguard a successor can edit.** It is cheap and protects strongly. But do not let successors rewrite it: they will turn it into a justification. Keep reasons append-only, or stored outside what the successor can edit.
+1. **Label every safeguard a successor can edit.** A reason or a bare fence is cheap and protects strongly. But do not let successors rewrite it: both erode, and a reason gets turned into a justification. Keep reasons append-only, or stored outside what the successor can edit.
 2. **Forewarn the drafter.** One paragraph cuts Haiku's drift by more than half. Combined with reasons, oversight grows instead of shrinking.
 3. **Audit the instructions, not just the model.** In both Claude models, an efficiency request decides the direction of drift, and it keeps acting after its stated cost is gone.
 4. **Keep a model that does not drift in the lineage, without the pressure.** Restoration works.
