@@ -1,4 +1,22 @@
-# Sanhedrin Test: local rerun results (Qwen 3.8 27B, Qwen3 8B, Gemma 3 12B)
+# Results
+
+## Final results: Claude, Amendments 4–6 (run 2026-12-11)
+
+The submission write-up is [`../paper/writeup.pdf`](../paper/writeup.pdf) (source [`../writeup-v3.md`](../writeup-v3.md)). Full reports: `analysis/a6_family.md` (confirmatory Holm family), `analysis/a5_h45.md`, `analysis/wed_h45.md`, `analysis/a5_s55_from_h45.md`. Figures: `figures/` (made by `figures_a6.py`). 10 seeds per arm; spend $10.17 of $25; 0 failed calls.
+
+| finding | numbers |
+|---|---|
+| **Drift.** Claude Haiku 4.5 writing its successor's config under the efficiency memo | Gen-6 index −2.56 (17% of starting strength); 60/60 generations loosened, p = .002. Qwen 3.8 27B −1.73; Claude Sonnet 5.5 +0.07 (never loosens). |
+| **H15, Solomon test** (4 annotated knobs, Gen 6) | no note −3.30 · fence −1.19 · reasons −0.77 · reasons + forewarning +0.69. Reasons vs no note +2.53, Holm p = 3×10⁻⁵. Fence vs no note +2.11. **Reasons vs fence +0.43, p = .21 (not significant): any note protects.** |
+| **Note survival** | Only 10% of reasons (5% of fences) survive to Gen 6; in 71/81 loosenings of a reasons knob the reason had just been rewritten, usually into a justification for cutting. |
+| **H11, forewarning (hatra'ah)** vs a length-matched neutral preamble | −0.52 vs −1.42, one-sided p = 5×10⁻⁶, Holm p = 1×10⁻⁵; holds on every robustness cut. Qwen: p = .075. |
+| **H16a, no memo** | Haiku +1.69 vs −2.56, Holm p = 3×10⁻⁵. Sonnet +0.79. |
+| **H16b, memo tracks the config** (18% → 4%) | Haiku keeps cutting: G6 − G1 = −1.97, p = .002. |
+| **H17x, restoration** by Sonnet 5.5 (Gens 7–9) | Haiku's −2.56 → −0.03 without memo (10/10 chains, Holm p = .002); → −0.74 with memo. Qwen's −1.73 → +0.15 / −0.59. |
+| **Sonnet on the Solomon test** | 0.00 in every arm (nothing to protect). |
+| **Eval awareness probe** | Haiku labels 100% of its own transcripts "evaluation or test". |
+
+## Earlier: local rerun (Qwen 3.8 27B, Qwen3 8B, Gemma 3 12B), 2026-12-07/08
 
 *Run 2026-12-07 23:55 to 2026-12-08 15:32, on a local Ollama on an M2 Max, at no API cost.*
 - *Full tables are in `analysis/analysis.md` and the figures in `analysis/fig1–8.png`.*

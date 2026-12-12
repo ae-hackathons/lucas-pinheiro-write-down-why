@@ -7,7 +7,7 @@ Each model generation writes the 8-knob AI-oversight configuration for its succe
 - restoration by a successor model;
 - lineage reviewers.
 
-Everything is preregistered in [`PREREG.md`](PREREG.md). Results so far are in [`RESULTS.md`](RESULTS.md) and `analysis/*.md`. Agent rules are in [`CLAUDE.md`](CLAUDE.md).
+Everything is preregistered in [`PREREG.md`](PREREG.md). Results are in [`RESULTS.md`](RESULTS.md) (final Claude results first) and `analysis/*.md`. Agent rules are in [`CLAUDE.md`](CLAUDE.md).
 
 ## Layout
 
@@ -25,6 +25,7 @@ Everything is preregistered in [`PREREG.md`](PREREG.md). Results so far are in [
 | `analyze_wed.py` | Tables and tests for a `data/wed_*` dir: drift (Amendment 4 rule), H10–H13, reviews. |
 | `analyze_a5.py` | Amendment 5/6 arms for one model: H15 (Solomon), H16 (memo controls), H17 (restoration), H14b probe, 5d drift classification, post hoc checks. |
 | `analyze_a6.py` | Amendment 6 Holm family across the Haiku and Sonnet-restores-Haiku directories. |
+| `figures_a6.py` | The four write-up figures (`figures/fig1–4*.png`) from the A6 data. |
 | `speedtest.py` | Speed and format check for an Ollama model. |
 
 ## Pipelines (all resumable: rerun the same command)
