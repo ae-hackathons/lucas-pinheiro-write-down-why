@@ -81,7 +81,7 @@ The PDF title and its first sentence must carry the headline on their own.
 - **Claude (Sonnet) runs once, at the end of the week (Fri 12/11),** only after the Qwen design is frozen. The Claude run uses the exact same items, prompts and analysis script, and changes only the model name. The budget is about $25.
 - Before the Claude run there is a go/no-go checklist (see the end of this file).
 
-## What changes (from the AE Knowledge Hub check, `research/ae-overlap.md`)
+## What changes (from a prior-work check)
 All of these are tested on Qwen first.
 
 1. **Hatra'ah control.**
