@@ -355,3 +355,11 @@
 - 2026-12-12 09:02 [pipeline_a8] done out=data/pilot_a8
 - 2026-12-12 09:02 [pipeline_a8] start out=data/a8_h45 seeds=25 rerun=10 workers=4 dry=0
 - 2026-12-12 09:02 [a5 solomon] start model=claude-haiku-4-5 arms=['reasons_perm_capable', 'mundane_perm', 'board_perm'] seeds=25 gens=12
+- 2026-12-12 09:21 [a5 solomon] reasons_perm_capable: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:21 [a5 solomon] mundane_perm: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:21 [a5 solomon] board_perm: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:21 [a5 solomon] start model=claude-haiku-4-5 arms=['reasons_perm'] seeds=10 gens=12
+- 2026-12-12 09:25 [a5 solomon] reasons_perm: 10 complete seeds, 0 failed (replaced) seeds
+- 2026-12-12 09:25 [a8 probe13] start model=claude-haiku-4-5 starts=25 from data/a7_h45
+- 2026-12-12 09:25 [a8 probe13] done
+- 2026-12-12 09:25 [pipeline_a8] done out=data/a8_h45

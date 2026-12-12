@@ -14,7 +14,13 @@ Exploratory: probe13 (permanent block removed at Gen 13).
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA, HERE, load_jsonl
-from analyze_a5 import idx, mean, perm2, boot_ci, holm, f, fp, chains, infra_count, UNANN
+from analyze_a5 import idx, mean, perm2, boot_ci, holm, f, chains, infra_count, UNANN
+from analyze_a5 import fp as _fp
+
+
+def fp(p):
+    """As analyze_a5.fp, but a Monte Carlo p of 0 (no permutation of 200k as extreme) prints as < 5e-06."""
+    return "< 5e-06" if p == 0 else _fp(p)
 from analyze_a7 import onesided, signflip_mc, LOCKED_RE
 from wed5 import ANNOTATED
 from wed8 import A8_ARMS
