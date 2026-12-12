@@ -1,7 +1,7 @@
 # Video script: Write down why (3-minute submission)
 
 Read the SAY line on each slide. The MORE part of each slide's presenter notes is for the 10-minute talk and questions.
-Total: 416 spoken words, about 166 seconds at 150 words per minute, leaving time for pauses.
+Total: 408 spoken words, about 163 seconds at 150 words per minute, leaving time for pauses.
 
 ## 1. 🇧🇷 AI Alignment Hackathon Brazil · Track 2: Evals for RSI
 
@@ -25,7 +25,7 @@ A typical run after six generations: humans review half a percent instead of fiv
 
 ## 6. 📉 Result 1
 
-Every generation cut more, sixty steps out of sixty. Only seventeen percent was left. Qwen did the same; Claude Sonnet cut nothing.
+Every generation cut more, sixty steps out of sixty. Only seventeen percent was left.
 
 ## 7. 🧪 Is it the AI, or the memo?
 
