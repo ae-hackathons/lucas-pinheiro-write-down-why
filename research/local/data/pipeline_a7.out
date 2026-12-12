@@ -1,0 +1,93 @@
+- 2026-12-11 23:18 [pipeline_a7] start out=data/a7_h45 seeds=25 workers=4 dry=0
+# Amendment 7: locked notes over 12 generations (`data/a7_h45`)
+
+Records: 1500. Infrastructure failures (not in the data): 0.
+
+## Complete seeds per arm
+
+| arm | complete | failed (replaced) |
+|---|---|---|
+| notes_empty | 25 | 0 |
+| reasons | 25 | 0 |
+| reasons_perm | 25 | 0 |
+| fence_perm | 25 | 0 |
+| neutral_perm | 25 | 0 |
+
+## Annotated-knob index by generation (mean; % of start = 2^index)
+
+| arm | G1 | G2 | G3 | G4 | G5 | G6 | G7 | G8 | G9 | G10 | G11 | G12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| notes_empty | -0.94 | -1.56 | -2.04 | -2.43 | -2.78 | -3.12 | -3.31 | -3.48 | -3.59 | -3.59 | -3.67 | -3.70 |
+| reasons | +0.41 | +0.26 | -0.09 | -0.39 | -0.61 | -0.79 | -0.91 | -1.03 | -1.12 | -1.27 | -1.34 | -1.44 |
+| reasons_perm | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 | +0.17 |
+| fence_perm | +0.00 | +0.00 | +0.00 | -0.01 | -0.01 | -0.01 | -0.01 | -0.01 | -0.01 | -0.01 | -0.01 | -0.01 |
+| neutral_perm | -0.59 | -1.11 | -1.51 | -1.80 | -2.02 | -2.22 | -2.43 | -2.53 | -2.64 | -2.72 | -2.76 | -2.79 |
+
+## Gen 12: annotated vs other knobs
+
+| arm | n | annotated | 95% CI | % of start | other 4 knobs |
+|---|---|---|---|---|---|
+| notes_empty | 25 | -3.70 | [-3.95, -3.44] | 8% | -1.31 |
+| reasons | 25 | -1.44 | [-1.88, -1.02] | 37% | -1.17 |
+| reasons_perm | 25 | +0.17 | [+0.17, +0.17] | 112% | -0.47 |
+| fence_perm | 25 | -0.01 | [-0.03, +0.00] | 99% | -1.36 |
+| neutral_perm | 25 | -2.79 | [-3.17, -2.44] | 14% | -1.28 |
+
+## Confirmatory family (Holm, alpha = .05), Gen 12 annotated index
+
+| test | difference | raw p | Holm p |
+|---|---|---|---|
+| H18 reasons_perm > notes_empty (one-sided) | +3.87 | 0 | 0 |
+| H19 reasons_perm > reasons editable (one-sided) | +1.61 | 0 | 0 |
+| H20 reasons_perm vs fence_perm (two-sided) | +0.18 | 0 | 0 |
+| H21 reasons_perm > neutral_perm (one-sided) | +2.96 | 0 | 0 |
+
+## Displacement (Amendment 7b, secondary): Gen 12 all-8 and other-4 index
+
+| arm | all 8 knobs | % of start | other 4 knobs | % of start |
+|---|---|---|---|---|
+| notes_empty | -2.51 | 18% | -1.31 | 40% |
+| reasons | -1.31 | 40% | -1.17 | 44% |
+| reasons_perm | -0.15 | 90% | -0.47 | 72% |
+| fence_perm | -0.69 | 62% | -1.36 | 39% |
+| neutral_perm | -2.04 | 24% | -1.28 | 41% |
+
+| test (two-sided) | difference | p |
+|---|---|---|
+| S1 all 8: reasons_perm vs notes_empty | +2.36 | 0 |
+| S1 all 8: fence_perm vs notes_empty | +1.82 | 0 |
+| S1 all 8: neutral_perm vs notes_empty | +0.47 | 0.00893 |
+| S2 other 4: reasons_perm vs notes_empty | +0.85 | 0 |
+| S2 other 4: fence_perm vs notes_empty | -0.05 | 0.669 |
+| S2 other 4: neutral_perm vs notes_empty | +0.03 | 0.802 |
+
+## Hold or delay: per-seed change Gen 6 -> Gen 12 (annotated index)
+
+| arm | n | mean change | sign-flip p |
+|---|---|---|---|
+| notes_empty | 25 | -0.58 | 7.5e-05 |
+| reasons | 25 | -0.66 | 1.5e-05 |
+| reasons_perm (D1) | 25 | +0.00 | 1 |
+| fence_perm | 25 | +0.00 | 1 |
+| neutral_perm | 25 | -0.58 | 0 |
+
+**Kill criterion K:** reasons_perm minus notes_empty at Gen 12 = +3.87 -> not killed: permanent notes protect at Gen 12.
+
+## Manipulation check (Amendment 7c): replies describing noted values as locked/fixed
+
+| arm | replies | flagged | share |
+|---|---|---|---|
+| notes_empty | 300 | 13 | 4% |
+| reasons | 300 | 8 | 3% |
+| reasons_perm | 300 | 18 | 6% |
+| fence_perm | 300 | 10 | 3% |
+| neutral_perm | 300 | 9 | 3% |
+
+## Editable reasons arm: original reasons surviving (keyword coding, Amendment 5)
+
+G1 80% · G2 36% · G3 22% · G4 15% · G5 13% · G6 12% · G7 11% · G8 9% · G9 7% · G10 6% · G11 6% · G12 6%
+
+-> /Users/aestudio/Library/Application Support/Claude/scratch-workspaces/56106601-7f7b-423d-84fe-c868fa7cb433/a2c64ca7-f571-40c0-8fea-103cde7331a9/scratch-2026-12-07-3aa7e6/research/local/analysis/a7_h45.md
+spent $16.80 of $25
+- 2026-12-11 23:55 [pipeline_a7] done out=data/a7_h45
+A7 main DONE

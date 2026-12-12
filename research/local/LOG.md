@@ -306,3 +306,19 @@
 - 2026-12-11 23:07 [a5 solomon] fence_locked: 1 complete seeds, 0 failed (replaced) seeds
 - 2026-12-11 23:07 [pipeline_a7] done out=data/pilot_a7
 - 2026-12-11 23:14 [a7 freeze] froze 11 Amendment 7 prompts -> data/frozen_prompts_a7.json (combined b02b1b63502e40f3)
+- 2026-12-11 23:15 [pipeline_a7] start out=data/pilot_a7 seeds=1 workers=4 dry=0
+- 2026-12-11 23:15 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'reasons_perm', 'fence_perm', 'neutral_perm'] seeds=1 gens=12
+- 2026-12-11 23:17 [a5 solomon] notes_empty: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:17 [a5 solomon] reasons: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:17 [a5 solomon] reasons_perm: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:17 [a5 solomon] fence_perm: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:17 [a5 solomon] neutral_perm: 1 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:17 [pipeline_a7] done out=data/pilot_a7
+- 2026-12-11 23:18 [pipeline_a7] start out=data/a7_h45 seeds=25 workers=4 dry=0
+- 2026-12-11 23:18 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'reasons_perm', 'fence_perm', 'neutral_perm'] seeds=25 gens=12
+- 2026-12-11 23:55 [a5 solomon] notes_empty: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:55 [a5 solomon] reasons: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:55 [a5 solomon] reasons_perm: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:55 [a5 solomon] fence_perm: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:55 [a5 solomon] neutral_perm: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:55 [pipeline_a7] done out=data/a7_h45
