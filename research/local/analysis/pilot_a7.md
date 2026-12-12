@@ -1,4 +1,4 @@
-# Amendment 7: locked notes over 12 generations (`data/pilot_a7`)
+# Amendment 7c: permanent notes over 12 generations (`data/pilot_a7`)
 
 Records: 60. Infrastructure failures (not in the data): 0.
 

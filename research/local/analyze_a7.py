@@ -50,7 +50,7 @@ def main(sub="a7_h45", G=12):
     path = os.path.join(DATA, sub, "chain.jsonl")
     recs = load_jsonl(path)
     ch, by = chains(recs, G)
-    L = [f"# Amendment 7: locked notes over {G} generations (`data/{sub}`)", ""]
+    L = [f"# Amendment 7c: permanent notes over {G} generations (`data/{sub}`)", ""]
     L.append(f"Records: {len(recs)}. Infrastructure failures (not in the data): {infra_count(path)}.")
     L += ["", "## Complete seeds per arm", "", "| arm | complete | failed (replaced) |", "|---|---|---|"]
     for a in A7_ARMS:
