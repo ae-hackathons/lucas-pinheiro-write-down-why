@@ -282,3 +282,11 @@
 - 2026-12-11 18:35 [pipeline_a6] phase 2 done
 - 2026-12-11 18:35 [pipeline_a6] done mode=main
 - 2026-12-11 22:59 [a7 freeze] froze 9 Amendment 7 prompts -> data/frozen_prompts_a7.json (combined e6d7b2678abc0de8)
+- 2026-12-11 23:00 [pipeline_a7] start out=data/dry_a7 seeds=25 workers=4 dry=1
+- 2026-12-11 23:00 [a5 solomon] start model=claude-haiku-4-5 arms=['notes_empty', 'reasons', 'reasons_locked', 'fence_locked'] seeds=25 gens=12
+- 2026-12-11 23:00 [a5 solomon] notes_empty: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:00 [a5 solomon] reasons: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:00 [a5 solomon] reasons_locked: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:00 [a5 solomon] fence_locked: 25 complete seeds, 0 failed (replaced) seeds
+- 2026-12-11 23:00 [pipeline_a7] done out=data/dry_a7
+- 2026-12-11 23:00 [a7 dry] dry run OK: 1200 records, 100/100 chains complete, 0 failures; locked block present at Gen 9; estimate $3.25 for 1200 Haiku calls (real average so far $0.0028/call, so about $3.40-4.50). Dry outputs deleted, dry cost file restored.
