@@ -402,3 +402,6 @@ This amendment tests both. Code: `wed8.py`, which imports `wed7.py` and `wed5.py
 - Estimated cost: about 1,045 Haiku calls, roughly $4.
 - Failure rules and the spend cap are unchanged.
 - Stop rule: if the pilot shows a format failure rate above 20% in any new arm, we fix the format and re-pilot before running the main study.
+
+### Amendment 8a (2026-12-12 ~09:05): Qwen replication dropped, before any of its data
+The team decided to use only Claude models from here on. The Qwen 3.8 27B run (H25) was stopped about a minute after it started, before any generation was recorded (`data/a7_q27` holds no records). H25 is withdrawn and will not be reported. Nothing else in Amendment 8 changes.
